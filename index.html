@@ -132,11 +132,13 @@ section{margin:0 0 54px}
 .part-art{display:flex;align-items:center;gap:12px}
 .part-art svg{flex:0 0 96px}
 .draw{margin-top:16px;perspective:900px}
-.qcard{position:relative;height:150px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.qcard{position:relative;height:196px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
 .qcard.flipped{transform:rotateY(180deg)}
 .qface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px 18px;border:2.5px solid var(--ink);border-radius:var(--wobble2);box-shadow:3px 4px 0 var(--ink)}
 .qface.front{background:repeating-linear-gradient(45deg,#fff 0 12px,#fbe9e5 12px 24px);font-size:18px;cursor:pointer}
 .qface.back{background:#fff;transform:rotateY(180deg);font-size:18px;line-height:1.5}
+.qface.back .qm{font-size:18px}
+.qface.back .qf{font-size:15px;color:var(--green);margin-top:8px;padding-top:8px;border-top:1.5px dashed rgba(58,42,34,.3)}
 .qface.back::before{content:"Q.";position:absolute;top:6px;left:12px;font-family:var(--xmas);font-weight:700;color:var(--red);font-size:24px}
 .draw-row{display:flex;justify-content:center;margin-top:14px}
 .credit{text-align:center;font-family:var(--scrawl);font-size:22px;margin-top:8px}
@@ -577,18 +579,18 @@ const ITEMS = [
   {key:"other",   zh:"其他",          en:"Anything Else",   limit:0, ph:"例如：沙拉、水果、甜點", hint:"沙拉、水果、甜點都歡迎", note:"🍳 我們有完整的廚房，需要簡單下廚可以用"},
 ];
 
-const QUESTIONS = [
-  "今年你學會的一件新技能是什麼？",
-  "今年買過最沒用、但很開心的東西是什麼？",
-  "今年做過最「不像自己」的一件事是什麼？",
-  "今年最後悔沒有早點買的東西是什麼？",
-  "今年第一次做的一件事是什麼？",
-  "今年一時衝動做的決定，結果怎麼樣？",
-  "今年發現自己意外很有天分（或很沒天分）的一件事？",
-  "今年被誰說服，做了原本不會做的事？",
-  "今年換掉了哪個用了很久的東西或習慣？",
-  "今年花最多時間、但其實沒必要的一件事是什麼？",
-  "明年一定要做的一件事是什麼？",
+const QUESTIONS = [   // [主題目, 追問]；沒有追問就留空字串
+  ["今年你學會的一件新技能是什麼？", "怎麼開始學的？"],
+  ["今年買過最沒用、但很開心的東西是什麼？", "它現在在哪裡？"],
+  ["今年做過最「不像自己」的一件事是什麼？", "身邊的人有什麼反應？"],
+  ["今年最後悔沒有早點買的東西是什麼？", ""],
+  ["今年第一次做的一件事是什麼？", "還會繼續做嗎？"],
+  ["今年一時衝動做的決定，結果怎麼樣？", ""],
+  ["今年發現自己意外很有天分（或很沒天分）的一件事？", ""],
+  ["今年被誰說服，做了原本不會做的事？", "對方說了什麼打動你？"],
+  ["今年換掉了哪個用了很久的東西或習慣？", "換了之後，生活哪裡不一樣？"],
+  ["今年花最多時間、但其實沒必要的一件事是什麼？", "如果能把那些時間拿回來，你會拿去做什麼？"],
+  ["明年一定要做的一件事是什麼？", ""],
 ];
 
 /* ---------- food artwork ---------- */
@@ -781,14 +783,18 @@ function tick(){
 
 /* ---------- question draw ---------- */
 let lastQ = -1;
+function fillQ(i){
+  const b = $("#qback"), [m, f] = QUESTIONS[i]; b.textContent = "";
+  const w = el("div"); w.append(el("div","qm",m)); if(f) w.append(el("div","qf",f)); b.append(w);
+}
 function drawQ(){
   let i; do{ i = Math.floor(Math.random()*QUESTIONS.length); } while(i === lastQ && QUESTIONS.length > 1);
   lastQ = i;
   const card = $("#qcard");
   if(card.classList.contains("flipped")){
     card.classList.remove("flipped");
-    setTimeout(()=>{ $("#qback").textContent = QUESTIONS[i]; card.classList.add("flipped"); }, 380);
-  } else { $("#qback").textContent = QUESTIONS[i]; card.classList.add("flipped"); }
+    setTimeout(()=>{ fillQ(i); card.classList.add("flipped"); }, 380);
+  } else { fillQ(i); card.classList.add("flipped"); }
   $("#qagain").hidden = false;
 }
 $("#qfront").addEventListener("click", drawQ);
