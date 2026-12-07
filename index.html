@@ -129,17 +129,21 @@ section{margin:0 0 54px}
 .part h3{margin:8px 0 2px;font-size:24px;line-height:1.3;font-weight:400;color:var(--red);letter-spacing:.04em}
 .part.naughty h3{color:var(--green)}
 .part p{margin:6px 0 0}
+.games{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.games span{font-size:14px;padding:2px 10px;background:#eaf4ec;border:1.8px solid var(--ink);border-radius:var(--wobble)}
+.games span:last-child{background:none;border-style:dashed;color:var(--ink-soft)}
 .part-art{display:flex;align-items:center;gap:12px}
 .part-art svg{flex:0 0 80px}
 .draw{margin-top:16px;perspective:900px}
-.qcard{position:relative;height:196px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.qcard{position:relative;height:158px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
 .qcard.flipped{transform:rotateY(180deg)}
-.qface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px 18px;border:2.5px solid var(--ink);border-radius:var(--wobble2);box-shadow:3px 4px 0 var(--ink)}
+.qface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 16px;border:2.5px solid var(--ink);border-radius:var(--wobble2);box-shadow:3px 4px 0 var(--ink)}
 .qface.front{background:repeating-linear-gradient(45deg,#fff 0 12px,#fbe9e5 12px 24px);font-size:18px;cursor:pointer}
 .qface.back{background:#fff;transform:rotateY(180deg);font-size:18px;line-height:1.5}
 .qface.back .qm{font-size:18px}
 .qface.back .qf{font-size:15px;color:var(--green);margin-top:8px;padding-top:8px;border-top:1.5px dashed rgba(58,42,34,.3)}
-.qface.back::before{content:"Q.";position:absolute;top:6px;left:12px;font-family:var(--xmas);font-weight:700;color:var(--red);font-size:24px}
+.qface.back{padding-top:26px}
+.qface.back::before{content:"Q.";position:absolute;top:2px;left:12px;font-family:var(--xmas);font-weight:700;color:var(--red);font-size:20px}
 .draw-row{display:flex;justify-content:center;margin-top:14px}
 .credit{text-align:center;font-family:var(--scrawl);font-size:22px;margin-top:8px}
 .credit b{color:var(--red);font-weight:600}
@@ -448,6 +452,7 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
           <span class="tagline" style="background:#a9d3b5">Part 2 · Brain Off</span>
           <h3 id="t2name">集體降智挑戰賽</h3>
           <p>多半是搞笑團體遊戲，有推薦的也可以發給我們！</p>
+          <div class="games"><span>🙉 聾啞盲猜謎</span><span>🎵 猜歌</span><span>…還有更多</span></div>
         </div>
       </div>
     </div>
@@ -568,7 +573,7 @@ const CONFIG = {
   INVITED: 10,                       // 邀請人數
   START: "2026-12-26T18:00:00+08:00",
   END:   "2026-12-26T22:00:00+08:00",
-  EGG_MSG: "你找到彩蛋了！🦌 今晚的遊戲你先贏一半",
+  EGG_MSG: "恭喜找到彩蛋！🦌",
 };
 
 const ITEMS = [
