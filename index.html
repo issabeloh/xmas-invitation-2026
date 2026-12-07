@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2f6a4d">
+<title>Christmas Game Night 聖誕遊戲夜 · 12/26</title>
+<meta name="description" content="12/26（六）18:00 聖誕遊戲夜。點開認領餐點、回覆出席！">
+<meta property="og:title" content="🎄 Christmas Game Night 聖誕遊戲夜">
+<meta property="og:description" content="12/26（六）18:00｜Dress code：聖誕風｜點開認領餐點、回覆出席">
+<meta property="og:image" content="https://issabeloh.github.io/xmas-invitation-2026/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://issabeloh.github.io/xmas-invitation-2026/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iansui@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/mountains-of-christmas@5/latin-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5/latin-600.css">
+<style>
+:root{
+  --paper:#f7f0e3; --cream:#fffaf0; --ink:#3a2a22; --ink-soft:#6b5a50;
+  --red:#c8423b; --red-d:#9e2f2b; --green:#2f6a4d; --green-l:#5f9b6e;
+  --gold:#e5b24c; --pink:#f1b6a6; --blue:#6aa7c9; --kraft:#d4a373;
+  --hand:'Iansui','PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif;
+  --xmas:'Mountains of Christmas','Caveat',cursive;
+  --scrawl:'Caveat','Iansui',cursive;
+  --wobble:255px 18px 225px 18px/18px 225px 18px 255px;
+  --wobble2:18px 225px 18px 255px/255px 18px 225px 18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html.locked,html.locked body{overflow:hidden;height:100%}
+body{
+  font-family:var(--hand); color:var(--ink); line-height:1.6; font-size:16px;
+  background-color:var(--paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .16 0 0 0 0 .13 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 20% 10%, rgba(229,178,76,.10), transparent 40%),
+    radial-gradient(circle at 80% 60%, rgba(200,66,59,.06), transparent 45%);
+}
+button,input,textarea{font-family:inherit;color:inherit}
+svg{display:block}
+[hidden]{display:none!important}
+.ink{stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sk{filter:url(#rough)}
+
+/* ---------- snow ---------- */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+
+/* ---------- page ---------- */
+main{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:0 18px 40px}
+section{margin:0 0 54px}
+.sec-head{text-align:center;margin-bottom:18px}
+.sec-head .en{font-family:var(--xmas);font-weight:700;font-size:38px;line-height:1.05;color:var(--red);text-shadow:2px 2px 0 rgba(58,42,34,.18)}
+.sec-head .zh{font-size:18px;color:var(--ink-soft);margin-top:2px}
+.sec-head .squiggle{width:120px;height:14px;margin:6px auto 0}
+
+.card{
+  position:relative;background:var(--cream);border:2.5px solid var(--ink);
+  border-radius:var(--wobble);box-shadow:4px 5px 0 var(--ink);padding:20px 18px;
+}
+.card.alt{border-radius:var(--wobble2)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:17px;padding:11px 20px;min-height:48px;cursor:pointer;
+  background:var(--red);color:#fff;border:2.5px solid var(--ink);
+  border-radius:var(--wobble);box-shadow:3px 3px 0 var(--ink);
+  transition:transform .12s, box-shadow .12s;text-decoration:none;
+}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.green{background:var(--green)}
+.btn.ghost{background:var(--cream);color:var(--ink)}
+.btn.small{font-size:14px;padding:6px 12px;min-height:36px;box-shadow:2px 2px 0 var(--ink)}
+.btn[disabled]{background:#d9d0c2;color:#8a7c70;cursor:not-allowed;box-shadow:2px 2px 0 #8a7c70;border-color:#8a7c70}
+
+/* ---------- hero ---------- */
+.hero{padding-top:6px;text-align:center}
+.lights-top{width:calc(100% + 36px);margin:0 -18px;height:auto}
+.hero .invite{font-family:var(--scrawl);font-size:24px;color:var(--green);margin-top:6px;transform:rotate(-2deg)}
+.hero h1{margin:0;font-family:var(--xmas);font-weight:700;color:var(--red);font-size:58px;line-height:.98;text-shadow:3px 3px 0 rgba(58,42,34,.22)}
+.hero h1 span{display:block}
+.hero .zh-title{font-size:24px;letter-spacing:.18em;margin-top:8px}
+.hero-tree{width:230px;margin:10px auto 0}
+.dates-strip{display:flex;justify-content:center;gap:18px;margin-top:6px;font-size:18px;align-items:baseline}
+.dates-strip b{font-size:22px;color:var(--green)}
+
+/* countdown */
+.countdown{display:flex;justify-content:center;gap:10px;margin:22px 0 6px}
+.cd{width:68px;padding:8px 0 4px;background:var(--cream);border:2.5px solid var(--ink);border-radius:var(--wobble2);box-shadow:3px 3px 0 var(--ink)}
+.cd:nth-child(2n){transform:rotate(2deg)} .cd:nth-child(2n+1){transform:rotate(-2deg)}
+.cd .n{font-size:30px;line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
+.cd .l{font-size:13px;color:var(--ink-soft)}
+.cd-note{font-family:var(--scrawl);font-size:20px;color:var(--ink-soft)}
+
+/* details */
+.details{display:grid;gap:14px}
+.drow{display:flex;gap:14px;align-items:flex-start}
+.drow .ic{flex:0 0 44px;height:44px}
+.drow .k{font-family:var(--scrawl);font-size:20px;color:var(--red);line-height:1.1}
+.drow .v{font-size:17px}
+.drow .v small{display:block;color:var(--ink-soft);font-size:14px}
+.cal-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.tip{font-size:13px;color:var(--ink-soft);text-align:center;margin-top:10px}
+
+/* ---------- RSVP ---------- */
+.garland{width:100%;margin:-6px 0 4px}
+.stats{display:flex;justify-content:center;gap:12px;margin:6px 0 18px}
+.stat{flex:1;max-width:170px;text-align:center;padding:10px 6px;border:2.5px dashed var(--ink);border-radius:var(--wobble)}
+.stat .num{font-size:40px;line-height:1;color:var(--green)}
+.stat.pending .num{color:var(--gold)}
+.stat .lab{font-size:14px}
+.field{display:block;margin:0 0 12px}
+.field span{display:block;font-size:15px;margin-bottom:4px}
+.field input,.field textarea{
+  width:100%;font-size:16px;padding:12px 14px;background:#fff;
+  border:2.5px solid var(--ink);border-radius:var(--wobble2);outline:none;
+}
+.field input:focus,.field textarea:focus{box-shadow:0 0 0 3px rgba(229,178,76,.55)}
+.field textarea{resize:none;min-height:76px}
+.privacy{font-size:13px;color:var(--ink-soft);margin:-4px 0 12px}
+.rsvp-btns{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
+.rsvp-done{text-align:center;font-size:17px}
+.rsvp-done .big{font-family:var(--xmas);font-weight:700;font-size:34px;color:var(--green);line-height:1.1}
+.linkish{background:none;border:none;color:var(--red);text-decoration:underline wavy;text-underline-offset:4px;font-size:15px;cursor:pointer;padding:6px}
+
+/* ---------- program ---------- */
+.part{margin-bottom:26px}
+.part .tagline{display:inline-block;font-family:var(--scrawl);font-size:20px;background:var(--gold);padding:0 12px;border:2px solid var(--ink);border-radius:var(--wobble);transform:rotate(-3deg)}
+.part h3{margin:8px 0 2px;font-size:25px;line-height:1.3;font-weight:400;color:var(--red);letter-spacing:.04em}
+.part.naughty h3{color:var(--green)}
+.part p{margin:6px 0 0}
+.part-art{display:flex;align-items:center;gap:12px}
+.part-art svg{flex:0 0 96px}
+.draw{margin-top:16px;perspective:900px}
+.qcard{position:relative;height:150px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.qcard.flipped{transform:rotateY(180deg)}
+.qface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px 18px;border:2.5px solid var(--ink);border-radius:var(--wobble2);box-shadow:3px 4px 0 var(--ink)}
+.qface.front{background:repeating-linear-gradient(45deg,#fff 0 12px,#fbe9e5 12px 24px);font-size:18px;cursor:pointer}
+.qface.back{background:#fff;transform:rotateY(180deg);font-size:18px;line-height:1.5}
+.qface.back::before{content:"Q.";position:absolute;top:6px;left:12px;font-family:var(--xmas);font-weight:700;color:var(--red);font-size:24px}
+.draw-row{display:flex;justify-content:center;margin-top:14px}
+.credit{text-align:center;font-family:var(--scrawl);font-size:22px;margin-top:8px}
+.credit b{color:var(--red);font-weight:600}
+
+/* ---------- table ---------- */
+.table-wrap{position:relative;width:calc(100% + 16px);margin:0 -8px;aspect-ratio:400/198}
+.table-wrap > svg.tbl{position:absolute;inset:0;width:100%;height:100%}
+.food{position:absolute;transition:filter .6s, opacity .6s;filter:grayscale(1) contrast(.85);opacity:.38}
+.food.on{filter:none;opacity:1}
+.food.pop{animation:pop .7s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{0%{transform:scale(.6) translateY(10px)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.food .q{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-family:var(--xmas);font-weight:700;font-size:28px;color:var(--ink);opacity:.8}
+.food.on .q{display:none}
+.f-pizza1{left:3%;top:12%;width:28%}
+.f-chicken{left:36%;top:6%;width:28%}
+.f-pizza2{left:69%;top:12%;width:28%}
+.f-cake{left:0%;top:44%;width:24%}
+.f-wine{left:24.5%;top:38%;width:24%}
+.f-other{left:49%;top:46%;width:23%}
+.f-cocoa{left:73%;top:36%;width:24%;filter:none;opacity:1}
+.cocoa-tag{position:absolute;right:-2px;top:31%;font-size:12px;background:var(--cream);border:2px solid var(--ink);padding:0 6px;border-radius:var(--wobble);transform:rotate(6deg);white-space:nowrap}
+.table-legend{text-align:center;font-size:14px;color:var(--ink-soft);margin:6px 0 18px}
+
+.items{display:grid;gap:18px}
+.item{padding:16px 16px 14px;overflow:hidden}
+.item-head{display:flex;gap:12px;align-items:center;padding-right:54px}
+.item-head .icon{flex:0 0 72px}
+.item-head .nm{font-size:22px;line-height:1.2}
+.item-head .en{font-family:var(--scrawl);font-size:19px;color:var(--ink-soft);line-height:1}
+.item-head .hint{font-size:14px;color:var(--ink)}
+.item-head .slots{font-size:14px;color:var(--green);margin-top:2px}
+.claims{display:flex;flex-direction:column;gap:10px;margin:12px 0 4px 10px}
+.tag{
+  position:relative;padding:8px 12px 8px 32px;background:#fff4dc;
+  border:2px solid var(--ink);border-radius:22px 12px 12px 22px/50% 12px 12px 50%;
+}
+.tag::before{content:"";position:absolute;left:11px;top:50%;width:9px;height:9px;margin-top:-5px;border:2px solid var(--ink);border-radius:50%;background:var(--paper)}
+.tag::after{content:"";position:absolute;left:-14px;top:50%;width:16px;height:2px;background:var(--red);transform:rotate(-20deg)}
+.tag .who{font-size:16px}
+.tag .who b{color:var(--red);font-weight:400}
+.tag .note{font-size:14px;color:var(--ink-soft);word-break:break-word}
+.tag .mine{display:flex;gap:8px;margin-top:6px}
+.tag .mine button{font-size:13px;padding:2px 10px;border:1.8px solid var(--ink);border-radius:var(--wobble);background:#fff;cursor:pointer;min-height:30px}
+.tag .mine button.danger{color:var(--red-d)}
+.tag .mine button.armed{background:var(--red);color:#fff}
+.item .actions{margin-top:10px}
+.item .actions .btn{width:100%}
+.stamp{
+  position:absolute;top:8px;right:8px;width:64px;height:64px;pointer-events:none;
+  border:3px double var(--red);border-radius:50%;color:var(--red);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:13px;line-height:1.05;transform:rotate(-14deg);opacity:.8;
+  background:radial-gradient(circle, rgba(255,255,255,.0), rgba(200,66,59,.06));
+}
+.stamp small{font-family:var(--scrawl);font-size:12px;letter-spacing:.06em}
+.stamp.slam{animation:slam .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes slam{0%{transform:scale(2.6) rotate(-30deg);opacity:0}70%{opacity:1}100%{transform:scale(1) rotate(-14deg);opacity:.8}}
+.cocoa-note{margin-top:18px;display:flex;gap:12px;align-items:center;background:#fff;padding:14px 16px}
+.cocoa-note svg{flex:0 0 58px}
+
+/* ---------- footer ---------- */
+footer{position:relative;z-index:2;text-align:center;padding:10px 18px 28px;max-width:480px;margin:0 auto}
+.deer{width:130px;margin:0 auto;cursor:pointer;user-select:none;-webkit-user-select:none}
+.deer.hop{animation:hop .8s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{0%{transform:translateY(0)}30%{transform:translateY(-34px) rotate(-8deg)}60%{transform:translateY(0) rotate(4deg)}100%{transform:none}}
+.deer .antler-bulb{opacity:0;transition:opacity .3s}
+.deer.lit .antler-bulb{opacity:1}
+footer .addr{font-size:15px;color:var(--ink-soft);margin-top:10px}
+footer .madeby{font-family:var(--scrawl);font-size:14px;color:var(--ink-soft);opacity:.55;margin-top:36px}
+footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--green)}
+
+/* ---------- bulbs ---------- */
+.bulb .glow{opacity:0}
+.bulb.on .glow{animation:glow var(--d,1.6s) ease-in-out var(--dl,0s) infinite alternate}
+.bulb.on .glass{animation:glass var(--d,1.6s) ease-in-out var(--dl,0s) infinite alternate}
+.bulb.off .glass{fill:#ebe4d5}
+.bulb.off .shine{opacity:.4}
+.bulb .glass{transform-box:fill-box;transform-origin:50% 50%}
+.bulb.on.fresh .glass{animation:fresh .9s ease-out, glass var(--d,1.6s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes glow{from{opacity:.08}to{opacity:.9}}
+@keyframes glass{from{fill-opacity:.55}to{fill-opacity:1}}
+@keyframes fresh{0%{transform:scale(.6)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
+
+/* steam */
+.steam path{animation:steam 2.6s ease-in-out infinite;opacity:0}
+.steam path:nth-child(2){animation-delay:.9s}
+.steam path:nth-child(3){animation-delay:1.7s}
+@keyframes steam{0%{transform:translateY(6px);opacity:0}40%{opacity:.8}100%{transform:translateY(-10px);opacity:0}}
+
+/* ---------- opening ---------- */
+#opening{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 40%, #fbf5ea, #efe3cf);transition:opacity .8s;perspective:1400px}
+#opening.gone{opacity:0;pointer-events:none}
+.env{position:relative;width:min(78vw,330px);aspect-ratio:3/4;cursor:pointer;transform-style:preserve-3d}
+.env .inside{position:absolute;inset:0;background:var(--cream);border:2.5px solid var(--ink);border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.env .inside .mx{font-family:var(--xmas);font-weight:700;font-size:44px;line-height:1;color:var(--red)}
+.env .inside .zz{font-size:17px;margin-top:10px}
+.flap{position:absolute;top:0;bottom:0;width:50%;background:var(--green);border:2.5px solid var(--ink);
+  transition:transform 1s cubic-bezier(.5,0,.2,1);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.flap::after{content:"";position:absolute;inset:9px;border:2px dashed rgba(255,250,240,.65);border-radius:6px}
+.flap-l{left:0;border-radius:10px 2px 2px 10px;transform-origin:left center}
+.flap-r{right:0;border-radius:2px 10px 10px 2px;transform-origin:right center}
+.flap svg{position:absolute;inset:0;width:100%;height:100%}
+.rib{position:absolute;background:var(--red);border:2.2px solid var(--ink);transition:transform .6s cubic-bezier(.6,0,.3,1) .12s, opacity .6s .12s;
+  background-image:linear-gradient(90deg,transparent 0 3px, rgba(255,255,255,.25) 3px 5px, transparent 5px calc(100% - 5px), rgba(255,255,255,.25) calc(100% - 5px) calc(100% - 3px), transparent 0)}
+.rib-h{top:calc(58% - 15px);height:30px;width:51%;background-image:linear-gradient(0deg,transparent 0 3px, rgba(255,255,255,.25) 3px 5px, transparent 5px calc(100% - 5px), rgba(255,255,255,.25) calc(100% - 5px) calc(100% - 3px), transparent 0)}
+.rib-h.l{left:-1%;border-right:none}
+.rib-h.r{right:-1%;border-left:none}
+.rib-v{left:calc(50% - 15px);width:30px;height:59%}
+.rib-v.t{top:-1%;border-bottom:none}
+.rib-v.b{bottom:-1%;height:43%;border-top:none}
+.bow{position:absolute;left:50%;top:58%;width:150px;transform:translate(-50%,-52%);transition:transform .55s cubic-bezier(.6,-0.3,.6,1), opacity .5s;animation:wiggle 2.4s ease-in-out infinite}
+@keyframes wiggle{0%,80%,100%{rotate:0deg}85%{rotate:-6deg}90%{rotate:6deg}95%{rotate:-3deg}}
+.front-text{position:absolute;left:13%;right:13%;top:10%;z-index:3;text-align:center;color:var(--ink);background:var(--cream);border:2.5px solid var(--ink);border-radius:var(--wobble);box-shadow:3px 4px 0 rgba(58,42,34,.85);padding:12px 8px 8px;transform:rotate(-3deg);transition:opacity .3s, transform .4s;pointer-events:none}
+.front-text::before{content:"";position:absolute;left:50%;top:-9px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--gold);border:2.2px solid var(--ink)}
+.front-text .t1{font-family:var(--xmas);font-weight:700;font-size:31px;line-height:1.02;color:var(--red)}
+.front-text .t2{font-family:var(--scrawl);font-size:21px;margin-top:4px;color:var(--green)}
+.hint{margin-top:26px;font-size:17px;color:var(--ink-soft);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+#opening.untie .bow{transform:translate(-50%,-52%) scale(.15) rotate(220deg);opacity:0;animation:none}
+#opening.untie .rib-h.l{transform:translateX(-130%) rotate(-8deg);opacity:0}
+#opening.untie .rib-h.r{transform:translateX(130%) rotate(8deg);opacity:0}
+#opening.untie .rib-v.t{transform:translateY(-130%) rotate(6deg);opacity:0}
+#opening.untie .rib-v.b{transform:translateY(130%) rotate(-6deg);opacity:0}
+#opening.untie .front-text{opacity:0;transform:rotate(-12deg) translateY(-30px)}
+#opening.untie .hint{opacity:0}
+#opening.unfold .flap-l{transform:rotateY(-108deg)}
+#opening.unfold .flap-r{transform:rotateY(108deg)}
+
+/* ---------- sheet / toast ---------- */
+.scrim{position:fixed;inset:0;background:rgba(58,42,34,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;max-width:480px;margin:0 auto;background:var(--cream);
+  border:2.5px solid var(--ink);border-bottom:none;border-radius:26px 26px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom));
+  transform:translateY(105%);visibility:hidden;transition:transform .32s cubic-bezier(.3,1.2,.5,1), visibility 0s .32s}
+.sheet.show{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.3,1.2,.5,1)}
+.sheet h4{margin:0 0 12px;font-size:22px;font-weight:400}
+.sheet h4 small{font-family:var(--scrawl);font-size:20px;color:var(--ink-soft);margin-left:6px}
+.sheet .row{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:70;transform:translate(-50%,240%);visibility:hidden;
+  background:var(--ink);color:var(--cream);padding:10px 18px;border-radius:var(--wobble);max-width:88vw;text-align:center;font-size:15px;
+  width:max-content;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.demo-pill{position:fixed;bottom:8px;left:8px;opacity:.9;z-index:40;font-size:12px;background:var(--gold);border:2px solid var(--ink);padding:2px 10px;border-radius:var(--wobble)}
+.burst{position:fixed;z-index:65;pointer-events:none;color:#fff;font-size:18px;text-shadow:0 0 2px var(--ink),0 0 1px var(--ink)}
+.loading{opacity:.55}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- shared SVG defs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+    <pattern id="gingham" width="18" height="18" patternUnits="userSpaceOnUse">
+      <rect width="18" height="18" fill="#fff7ec"/>
+      <rect width="9" height="18" fill="#c8423b" opacity=".28"/>
+      <rect width="18" height="9" fill="#c8423b" opacity=".28"/>
+    </pattern>
+  </defs>
+</svg>
+
+<!-- ============ OPENING ============ -->
+<div id="opening" role="button" tabindex="0" aria-label="解開緞帶打開卡片">
+  <div class="env">
+    <div class="inside">
+      <div class="mx">Merry<br>Christmas!</div>
+      <div class="zz">來玩吧 ✦</div>
+    </div>
+    <div class="flap flap-l">
+      <svg viewBox="0 0 100 266" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fffaf0" stroke-width="1.6" stroke-linecap="round" opacity=".75" fill="none">
+        <path d="M24 196l0 14M17 203h14M19 198l10 10M29 198l-10 10"/><path d="M70 228l0 10M65 233h10"/><path d="M60 150l0 8M56 154h8"/><path d="M22 120l0 8M18 124h8"/>
+      </g></svg>
+    </div>
+    <div class="flap flap-r">
+      <svg viewBox="0 0 100 266" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fffaf0" stroke-width="1.6" stroke-linecap="round" opacity=".75" fill="none">
+        <path d="M74 210l0 14M67 217h14M69 212l10 10M79 212l-10 10"/><path d="M32 236l0 10M27 241h10"/><path d="M80 140l0 8M76 144h8"/><path d="M40 118l0 8M36 122h8"/>
+      </g></svg>
+    </div>
+    <div class="front-text"><div class="t1">Christmas<br>Game Night</div><div class="t2">To: 我的朋友</div></div>
+    <div class="rib rib-v t"></div><div class="rib rib-v b"></div>
+    <div class="rib rib-h l"></div><div class="rib rib-h r"></div>
+    <svg class="bow sk" viewBox="0 0 160 125" aria-hidden="true">
+      <g class="ink" fill="#c8423b">
+        <path d="M76 66 L48 116 L60 110 L66 122 L86 70 Z" fill="#b13a34"/>
+        <path d="M84 66 L112 116 L100 110 L94 122 L74 70 Z" fill="#b13a34"/>
+        <path d="M80 60 C50 16 8 22 16 54 C22 82 60 78 80 60 Z"/>
+        <path d="M80 60 C110 16 152 22 144 54 C138 82 100 78 80 60 Z"/>
+        <path d="M80 60 C62 40 36 36 30 50" fill="none" stroke-width="2"/>
+        <path d="M80 60 C98 40 124 36 130 50" fill="none" stroke-width="2"/>
+        <rect x="69" y="48" width="22" height="25" rx="7" fill="#d9544c"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hint">輕點緞帶，拆開卡片 ↑</div>
+</div>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <svg class="lights-top" id="lightsTop" viewBox="0 0 400 64" aria-hidden="true"></svg>
+    <div class="invite">You're invited to…</div>
+    <h1><span>Christmas</span><span>Game Night</span></h1>
+    <div class="zh-title">聖誕遊戲夜</div>
+
+    <svg class="hero-tree sk" viewBox="0 0 220 236" aria-hidden="true">
+      <path class="ink" d="M10 226 Q60 220 110 226 T210 224" fill="none" stroke-width="2"/>
+      <rect class="ink" x="99" y="186" width="22" height="26" rx="3" fill="#8a5a3b"/>
+      <g class="ink">
+        <path d="M110 104 L40 190 Q58 180 76 190 Q94 178 112 190 Q130 178 148 190 Q164 180 180 190 Z" fill="#2f6a4d"/>
+        <path d="M110 66 L56 140 Q72 132 88 140 Q104 130 120 140 Q136 132 150 140 Q158 136 164 140 Z" fill="#3b7d59"/>
+        <path d="M110 30 L72 92 Q84 86 96 92 Q110 84 124 92 Q136 86 148 92 Z" fill="#4a8e66"/>
+      </g>
+      <g fill="none" stroke="#e5b24c" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7">
+        <path d="M84 78 Q110 92 138 76"/><path d="M68 124 Q110 146 154 120"/><path d="M54 170 Q110 194 168 166"/>
+      </g>
+      <g class="ink" stroke-width="2">
+        <circle cx="92" cy="104" r="7" fill="#c8423b"/><circle cx="134" cy="112" r="6" fill="#6aa7c9"/>
+        <circle cx="76" cy="156" r="7" fill="#e5b24c"/><circle cx="120" cy="164" r="7" fill="#c8423b"/>
+        <circle cx="156" cy="176" r="6" fill="#f1b6a6"/><circle cx="110" cy="70" r="5" fill="#f1b6a6"/>
+        <circle cx="62" cy="182" r="5" fill="#6aa7c9"/>
+      </g>
+      <g id="treeLights"></g>
+      <path class="ink" d="M110 6 L115 20 L130 20 L118 29 L123 43 L110 34 L97 43 L102 29 L90 20 L105 20 Z" fill="#e5b24c"/>
+      <g class="ink" stroke-width="2.2">
+        <rect x="30" y="196" width="46" height="34" rx="3" fill="#c8423b"/><path d="M53 196 V230 M30 212 H76" stroke="#2f6a4d" stroke-width="5"/>
+        <path d="M53 196 C44 184 38 192 53 196 C62 184 68 192 53 196" fill="#2f6a4d"/>
+        <rect x="140" y="202" width="48" height="28" rx="3" fill="#e5b24c"/><path d="M164 202 V230" stroke="#c8423b" stroke-width="5"/>
+        <path d="M164 202 C156 190 148 198 164 202 C172 190 180 198 164 202" fill="#c8423b"/>
+      </g>
+      <g stroke="#e5b24c" stroke-width="2" stroke-linecap="round"><path d="M28 60v12M22 66h12"/><path d="M192 44v10M187 49h10"/><path d="M184 120v8M180 124h8"/><path d="M34 128v8M30 132h8"/></g>
+    </svg>
+
+    <div class="dates-strip"><span><b>12/26</b>（六）</span><span><b>18:00</b> 開始</span></div>
+    <div class="countdown" id="countdown">
+      <div class="cd"><div class="n" id="cdD">--</div><div class="l">天</div></div>
+      <div class="cd"><div class="n" id="cdH">--</div><div class="l">時</div></div>
+      <div class="cd"><div class="n" id="cdM">--</div><div class="l">分</div></div>
+      <div class="cd"><div class="n" id="cdS">--</div><div class="l">秒</div></div>
+    </div>
+    <div class="cd-note" id="cdNote">距離派對開始</div>
+  </section>
+
+  <!-- ============ DETAILS ============ -->
+  <section>
+    <div class="sec-head"><div class="en">The Details</div><div class="zh">派對資訊</div></div>
+    <div class="card details">
+      <div class="drow">
+        <svg class="ic sk" viewBox="0 0 44 44"><g class="ink" stroke-width="2.2"><rect x="5" y="9" width="34" height="30" rx="4" fill="#fff"/><path d="M5 18h34" /><rect x="5" y="9" width="34" height="9" rx="4" fill="#c8423b"/><path d="M14 5v8M30 5v8"/></g><text x="22" y="34" text-anchor="middle" font-size="14" fill="#3a2a22" font-family="Iansui">26</text></svg>
+        <div><div class="k">When</div><div class="v">12 月 26 日（六）晚上 6 點<small>吃飽、聊天、玩到盡興</small></div></div>
+      </div>
+      <div class="drow">
+        <svg class="ic sk" viewBox="0 0 44 44"><g class="ink" stroke-width="2.2"><path d="M22 40 C10 26 8 20 8 16 a14 14 0 0 1 28 0 c0 4 -2 10 -14 24z" fill="#2f6a4d"/><circle cx="22" cy="16" r="5" fill="#fffaf0"/></g></svg>
+        <div><div class="k">Where</div><div class="v">地址會在聚會前用 LINE 傳給你<small>保護主人隱私，連結被轉傳也不會外流</small></div></div>
+      </div>
+      <div class="drow">
+        <svg class="ic sk" viewBox="0 0 44 44"><g class="ink" stroke-width="2.2"><path d="M14 6 L6 12 L10 20 L13 18 L13 38 L31 38 L31 18 L34 20 L38 12 L30 6 Q22 12 14 6Z" fill="#c8423b"/><path d="M13 24h18M13 30h18" stroke="#fffaf0" stroke-width="3"/><path d="M17 27l2-2 2 2 2-2 2 2 2-2" stroke="#fffaf0" stroke-width="1.5" fill="none"/></g></svg>
+        <div><div class="k">Dress Code</div><div class="v">聖誕風<small>紅綠配色、聖誕毛衣、麋鹿角、整套聖誕老人都歡迎</small></div></div>
+      </div>
+      <div class="drow">
+        <svg class="ic sk" viewBox="0 0 44 44"><g class="ink" stroke-width="2.2"><path d="M8 16 h24 l-2 22 h-20z" fill="#fffaf0"/><path d="M32 20 q8 0 6 8 q-2 5 -7 5" fill="none"/><ellipse cx="20" cy="16" rx="12" ry="3" fill="#6b4226"/></g><g class="steam" stroke="#6b5a50" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M15 10 q-3 -3 0 -6"/><path d="M21 10 q-3 -3 0 -6"/><path d="M27 10 q-3 -3 0 -6"/></g></svg>
+        <div><div class="k">Not drinking?</div><div class="v">我們會現煮熱巧克力<small>不喝酒的朋友也有熱飲喝</small></div></div>
+      </div>
+      <div class="cal-btns">
+        <a class="btn green" id="gcal" target="_blank" rel="noopener">＋ Google 日曆</a>
+        <a class="btn ghost" id="ics" download="christmas-game-night.ics">＋ Apple／其他日曆</a>
+      </div>
+      <div class="tip">在 LINE 裡加不進去的話，點右上角「⋯」→ 用瀏覽器開啟</div>
+    </div>
+  </section>
+
+  <!-- ============ RSVP ============ -->
+  <section id="rsvp">
+    <div class="sec-head"><div class="en">RSVP</div><div class="zh">你會來嗎？每多一個人，燈串就多亮一顆</div></div>
+    <svg class="garland" id="garland" viewBox="0 0 400 118" aria-hidden="true"></svg>
+    <div class="stats">
+      <div class="stat"><div class="num" id="nGoing">–</div><div class="lab">人出席</div></div>
+      <div class="stat pending"><div class="num" id="nPending">–</div><div class="lab">人還在 RSVP</div></div>
+    </div>
+    <div class="card alt" id="rsvpBox"></div>
+  </section>
+
+  <!-- ============ PROGRAM ============ -->
+  <section>
+    <div class="sec-head"><div class="en">Tonight's Plan</div><div class="zh">今晚兩個主題</div></div>
+
+    <div class="card part">
+      <div class="part-art">
+        <div>
+          <span class="tagline">Part 1 · Nice List</span>
+          <h3 id="t1name">好孩子告白時間</h3>
+          <p>年終回顧分享。從聖誕襪裡抽一題，聊聊你的 2026。抽到什麼就說什麼，想說多少都可以。</p>
+        </div>
+        <svg class="sk" viewBox="0 0 120 150" aria-hidden="true">
+          <path class="ink" d="M62 4 Q70 -2 74 8 L72 18" fill="none" stroke-width="2"/>
+          <g class="ink" stroke-width="2">
+            <rect x="40" y="2" width="18" height="26" rx="2" fill="#fff" transform="rotate(-14 49 15)"/>
+            <rect x="58" y="0" width="18" height="26" rx="2" fill="#fbe9a8" transform="rotate(10 67 13)"/>
+            <rect x="48" y="4" width="18" height="24" rx="2" fill="#fff"/>
+          </g>
+          <text x="57" y="21" text-anchor="middle" font-family="Caveat" font-size="16" fill="#c8423b">?</text>
+          <path class="ink" d="M38 32 L38 92 Q38 104 28 110 L16 118 Q4 128 12 140 Q20 150 36 142 L74 122 Q86 114 86 100 L86 32 Z" fill="#c8423b"/>
+          <path d="M38 62 L86 62 M38 84 L86 84" stroke="#fffaf0" stroke-width="5" stroke-dasharray="7 5"/>
+          <path class="ink" d="M14 126 Q20 140 34 138" fill="none" stroke-width="2"/>
+          <rect class="ink" x="32" y="20" width="60" height="18" rx="7" fill="#fffaf0"/>
+        </svg>
+      </div>
+      <div class="draw">
+        <div class="qcard" id="qcard">
+          <div class="qface front" id="qfront">🧦 點我，從襪子抽一題</div>
+          <div class="qface back" id="qback"></div>
+        </div>
+        <div class="draw-row"><button class="btn small ghost" id="qagain" hidden>再抽一題 ↻</button></div>
+      </div>
+    </div>
+
+    <div class="card alt part naughty">
+      <div class="part-art">
+        <svg class="sk" viewBox="0 0 130 150" aria-hidden="true">
+          <g class="ink" stroke-width="2.3">
+            <rect x="22" y="22" width="84" height="108" fill="#fffaf0"/>
+            <rect x="14" y="10" width="100" height="16" rx="8" fill="#e8dcc4"/>
+            <rect x="14" y="124" width="100" height="16" rx="8" fill="#e8dcc4"/>
+          </g>
+          <text x="64" y="48" text-anchor="middle" font-family="Caveat" font-weight="600" font-size="19" fill="#2f6a4d">NAUGHTY</text>
+          <g stroke="#3a2a22" stroke-width="2" stroke-linecap="round" fill="none">
+            <path d="M34 64h40M34 80h44M34 96h36M34 112h42"/>
+            <path d="M82 60l4 5 8-10M86 76l4 5 8-10M78 92l4 5 8-10M84 108l4 5 8-10" stroke="#c8423b" stroke-width="2.6"/>
+          </g>
+          <g class="ink" stroke-width="2"><rect x="92" y="104" width="30" height="30" rx="6" fill="#e5b24c" transform="rotate(14 107 119)"/></g>
+          <g fill="#3a2a22"><circle cx="100" cy="114" r="2.4"/><circle cx="112" cy="124" r="2.4"/><circle cx="106" cy="119" r="2.4"/></g>
+        </svg>
+        <div>
+          <span class="tagline" style="background:#a9d3b5">Part 2 · Naughty List</span>
+          <h3 id="t2name">壞孩子遊戲場</h3>
+          <p>多半是搞笑團體遊戲。不用會玩，只要放得開。輸了不會怎樣，只會很好笑。</p>
+        </div>
+      </div>
+    </div>
+    <div class="credit">遊戲設計：<b>Issabel &amp; Evie</b></div>
+  </section>
+
+  <!-- ============ TABLE ============ -->
+  <section id="table">
+    <div class="sec-head"><div class="en">The Table</div><div class="zh">聖誕餐桌 · 認領一道帶來</div></div>
+    <div class="table-wrap" id="tableWrap">
+      <svg class="tbl sk" viewBox="0 64 400 198" aria-hidden="true">
+        <g class="ink" stroke-width="2.4">
+          <rect x="34" y="226" width="16" height="34" fill="#8a5a3b"/><rect x="350" y="226" width="16" height="34" fill="#8a5a3b"/>
+          <path d="M20 96 L380 96 L396 206 L4 206 Z" fill="url(#gingham)"/>
+          <path id="drape" fill="#c8423b"/>
+        </g>
+        <g class="ink" stroke-width="2"><path d="M14 214 q8 -10 16 -2 q-2 -10 8 -12 q-2 10 6 14 q-10 4 -14 -2 q-6 8 -16 2z" fill="#2f6a4d"/><circle cx="30" cy="222" r="3.4" fill="#c8423b"/><circle cx="37" cy="220" r="3.4" fill="#c8423b"/></g>
+      </svg>
+      <div class="food f-pizza1" data-k="pizza1"></div>
+      <div class="food f-chicken" data-k="chicken"></div>
+      <div class="food f-pizza2" data-k="pizza2"></div>
+      <div class="food f-cake" data-k="cake"></div>
+      <div class="food f-wine" data-k="wine"></div>
+      <div class="food f-other" data-k="other"></div>
+      <div class="food f-cocoa on" data-k="cocoa"><span class="cocoa-tag">主人現煮</span></div>
+    </div>
+    <div class="table-legend">灰色的還沒人認領，認領後就會在桌上亮起來</div>
+    <div class="items" id="items"></div>
+    <div class="card cocoa-note">
+      <svg viewBox="0 0 110 100" class="sk" id="cocoaMini" aria-hidden="true"></svg>
+      <div>不喝酒的朋友看這裡：<b style="font-weight:400;color:var(--red)">我們會現煮熱巧克力</b>，不用帶，人來就好。</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <svg class="deer sk" id="deer" viewBox="0 0 130 140" aria-hidden="true">
+    <g class="ink" stroke-width="2.4" fill="none">
+      <path d="M46 34 L38 8 M42 22 L28 16 M40 14 L34 4"/>
+      <path d="M84 34 L92 8 M88 22 L102 16 M90 14 L96 4"/>
+    </g>
+    <g class="antler-bulb">
+      <circle cx="38" cy="8" r="4" fill="#e5b24c"/><circle cx="28" cy="16" r="4" fill="#c8423b"/><circle cx="34" cy="4" r="3.5" fill="#6aa7c9"/>
+      <circle cx="92" cy="8" r="4" fill="#c8423b"/><circle cx="102" cy="16" r="4" fill="#e5b24c"/><circle cx="96" cy="4" r="3.5" fill="#5f9b6e"/>
+    </g>
+    <g class="ink" stroke-width="2.4">
+      <path d="M40 120 L40 136 M56 122 L56 136 M76 122 L76 136 M92 120 L92 136"/>
+      <ellipse cx="66" cy="106" rx="34" ry="22" fill="#a86b3c"/>
+      <path d="M36 38 Q24 34 26 46 Q32 48 40 44Z" fill="#a86b3c"/>
+      <path d="M94 38 Q106 34 104 46 Q98 48 90 44Z" fill="#a86b3c"/>
+      <ellipse cx="65" cy="54" rx="28" ry="26" fill="#b87a48"/>
+      <ellipse cx="65" cy="68" rx="15" ry="11" fill="#e8c9a0"/>
+      <ellipse cx="65" cy="62" rx="7" ry="5" fill="#4a2e22"/>
+      <path d="M38 80 Q65 94 92 80 L94 90 Q65 104 36 90 Z" fill="#2f6a4d"/>
+      <path d="M78 92 L84 112 L92 108" fill="#2f6a4d"/>
+    </g>
+    <circle cx="54" cy="48" r="3.2" fill="#3a2a22"/><circle cx="76" cy="48" r="3.2" fill="#3a2a22"/>
+    <circle cx="47" cy="60" r="4" fill="#f1b6a6" opacity=".8"/><circle cx="83" cy="60" r="4" fill="#f1b6a6" opacity=".8"/>
+  </svg>
+  <div class="bye">See you on 12/26!</div>
+  <div class="credit" style="margin-top:2px">遊戲設計：<b>Issabel &amp; Evie</b></div>
+  <div class="addr">地址會在聚會前用 LINE 傳給你 📍</div>
+  <div class="madeby">Made by Issabel Oh</div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <h4 id="sheetTitle"></h4>
+  <label class="field"><span>你的名字 <small style="color:var(--ink-soft)">（會顯示在卡片上，大家都看得到）</small></span><input id="fName" maxlength="20" autocomplete="nickname" placeholder="朋友們認得的名字"></label>
+  <label class="field"><span>留言：打算帶什麼、帶多少（選填）</span><textarea id="fNote" maxlength="80"></textarea></label>
+  <div class="row"><button class="btn ghost" id="sheetCancel">先不要</button><button class="btn" id="sheetOk">蓋章認領！</button></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   設定區：只需要改這裡
+   ========================================================= */
+const CONFIG = {
+  API_URL: "https://script.google.com/macros/s/AKfycby61qSfI1FmUKQsj9iSr67twqodEwjJ8ghipdc_mwYDudbfyGRyYRwOWtcvnCyQc_hw/exec",                       // 貼上 Google Apps Script 的 /exec 網址；空白 = 示範模式
+  INVITED: 10,                       // 邀請人數
+  START: "2026-12-26T18:00:00+08:00",
+  END:   "2026-12-26T22:00:00+08:00",
+  EGG_MSG: "你找到彩蛋了！🦌 恭喜成為今晚第一位好孩子候選人",
+};
+
+const ITEMS = [
+  {key:"pizza",   zh:"Pizza",        en:"Pizza",           limit:2, ph:"例如：瑪格麗特 12 吋一盒"},
+  {key:"chicken", zh:"烤雞",          en:"Roast Chicken",   limit:0, ph:"例如：全雞一隻，切好帶來"},
+  {key:"cake",    zh:"磅蛋糕",        en:"Pound Cake",      limit:0, ph:"例如：檸檬磅蛋糕一條"},
+  {key:"wine",    zh:"紅酒＋香料包",   en:"Mulled Wine Kit", limit:0, ph:"例如：紅酒兩瓶＋香料包一包"},
+  {key:"other",   zh:"其他",          en:"Anything Else",   limit:0, ph:"例如：沙拉、水果、甜點", hint:"沙拉、水果、甜點都歡迎"},
+];
+
+const QUESTIONS = [
+  "2026 年你最常重播的一首歌是哪首？它陪你度過了什麼時候？",
+  "今年吃過最難忘的一餐是什麼？跟誰一起吃的？",
+  "今年手機相簿裡你最喜歡的一張照片是哪張？直接秀給大家看！",
+  "今年你學會的一件新技能是什麼？再小都算。",
+  "今年哪一筆錢花得最值得？",
+  "今年你終於對什麼事說了「不」？",
+  "今年認識的新朋友裡，誰讓你印象最深？為什麼？",
+  "今年哪一天讓你覺得「活著真好」？那天發生了什麼？",
+  "今年你做過最勇敢的一個決定是什麼？",
+  "今年有沒有一句別人對你說的話，你到現在還記得？",
+  "今年最常去的一家店是哪家？推薦一道必點。",
+  "今年你放下了什麼，結果反而更輕鬆？",
+  "今年最上癮的一部劇、一本書或一個頻道是什麼？",
+  "今年出門或旅行時，最出乎意料的一刻是什麼？",
+  "今年你養成的一個小習慣是什麼？現在還有在做嗎？",
+  "今年做過最「不像自己」的一件事是什麼？",
+  "今年誰幫了你一個大忙？還沒道謝的話，現在說！",
+  "明年你最想約在場的誰，一起做什麼？",
+];
+
+/* ---------- food artwork ---------- */
+const ART = {
+pizza:`<svg viewBox="0 0 120 72" class="sk"><g class="ink" stroke-width="2.4">
+  <ellipse cx="60" cy="40" rx="56" ry="28" fill="#c9915a"/>
+  <ellipse cx="60" cy="36" rx="52" ry="26" fill="#e2a95a"/>
+  <ellipse cx="60" cy="35" rx="43" ry="20" fill="#f5cf63" stroke-width="1.6"/></g>
+  <g fill="#d9543f" opacity=".45"><circle cx="30" cy="30" r="5"/><circle cx="88" cy="42" r="6"/><circle cx="64" cy="48" r="4"/></g>
+  <g stroke="#3a2a22" stroke-width="1.6" fill="#c8423b"><ellipse cx="44" cy="28" rx="6.5" ry="4"/><ellipse cx="74" cy="24" rx="6.5" ry="4"/><ellipse cx="80" cy="42" rx="6.5" ry="4"/><ellipse cx="50" cy="44" rx="6.5" ry="4"/><ellipse cx="62" cy="34" rx="5.5" ry="3.4"/></g>
+  <g fill="#5f9b6e" stroke="#3a2a22" stroke-width="1.2"><path d="M34 38 q4 -6 8 0 q-4 4 -8 0z"/><path d="M88 30 q4 -6 8 0 q-4 4 -8 0z"/><path d="M64 46 q4 -6 8 0 q-4 4 -8 0z"/></g>
+  <g stroke="#b3833f" stroke-width="1.4" stroke-dasharray="3 3"><path d="M60 35 L22 26"/><path d="M60 35 L98 44"/><path d="M60 35 L84 18"/><path d="M60 35 L36 52"/></g></svg>`,
+chicken:`<svg viewBox="0 0 120 82" class="sk"><g class="ink" stroke-width="2.4">
+  <ellipse cx="60" cy="60" rx="57" ry="18" fill="#fffaf0"/><ellipse cx="60" cy="58" rx="44" ry="12" fill="none" stroke-width="1.2"/>
+  <path d="M30 46 Q16 52 10 42 Q8 33 18 34 Q26 36 32 42 Z" fill="#b86a30"/>
+  <path d="M90 46 Q104 52 110 42 Q112 33 102 34 Q94 36 88 42 Z" fill="#b86a30"/>
+  <path d="M24 54 Q18 26 52 20 Q86 16 98 40 Q102 58 80 62 Q50 68 24 54 Z" fill="#c97a3d"/>
+  <circle cx="10" cy="40" r="4" fill="#fffaf0" stroke-width="1.8"/><circle cx="110" cy="40" r="4" fill="#fffaf0" stroke-width="1.8"/></g>
+  <path d="M40 30 Q60 22 80 30" stroke="#eaa868" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/>
+  <g fill="#5f9b6e" stroke="#3a2a22" stroke-width="1.2"><circle cx="26" cy="64" r="4"/><circle cx="32" cy="67" r="3.5"/><circle cx="92" cy="66" r="4"/></g>
+  <g stroke="#3a2a22" stroke-width="1.4"><circle cx="86" cy="66" r="6" fill="#f6d95b"/><path d="M86 60v12M80 66h12" stroke-width="1"/></g></svg>`,
+cake:`<svg viewBox="0 0 120 82" class="sk"><g class="ink" stroke-width="2.4">
+  <ellipse cx="58" cy="66" rx="54" ry="14" fill="#fffaf0"/>
+  <path d="M18 44 L84 44 L84 66 L18 66 Z" fill="#e9b66b"/>
+  <path d="M84 44 L102 38 L102 60 L84 66 Z" fill="#f7dc8f"/>
+  <path d="M18 44 Q20 26 52 24 Q84 26 84 44 Z" fill="#c98b3b"/>
+  <path d="M84 44 Q88 32 102 38" fill="#c98b3b"/>
+  <path d="M90 68 L112 62 L114 72 L94 78 Z" fill="#f7dc8f" stroke-width="2"/></g>
+  <path d="M34 34 Q50 28 66 34" stroke="#3a2a22" stroke-width="1.6" fill="none"/>
+  <g fill="#fff"><circle cx="30" cy="38" r="1.6"/><circle cx="44" cy="31" r="1.6"/><circle cx="58" cy="36" r="1.6"/><circle cx="72" cy="32" r="1.6"/><circle cx="78" cy="40" r="1.6"/></g>
+  <g fill="#e2a95a"><circle cx="92" cy="48" r="1.3"/><circle cx="96" cy="54" r="1.3"/><circle cx="90" cy="58" r="1.3"/></g></svg>`,
+wine:`<svg viewBox="0 0 130 100" class="sk"><g class="ink" stroke-width="2.4">
+  <rect x="25" y="4" width="10" height="9" rx="2" fill="#d4a373"/>
+  <path d="M20 42 Q20 32 26 30 L26 12 L34 12 L34 30 Q40 32 40 42 L40 94 L20 94 Z" fill="#6e1d2a"/>
+  <rect x="22" y="58" width="16" height="20" rx="2" fill="#fffaf0" stroke-width="1.6"/>
+  <path d="M92 50 L120 50 L123 94 L89 94 Z" fill="#d4a373"/>
+  <path d="M92 50 L96 42 L116 42 L120 50" fill="#c08a58" stroke-width="2"/>
+  <path d="M74 40 L66 70" stroke="#8a5a3b" stroke-width="5"/>
+  <path d="M52 52 L84 52 L81 90 L55 90 Z" fill="#a8323a"/>
+  <path d="M84 60 Q94 62 92 72 Q90 80 82 80" fill="none"/>
+  <circle cx="54" cy="52" r="9" fill="#f29a3a"/></g>
+  <ellipse cx="68" cy="53" rx="15" ry="3" fill="#c94b4b"/>
+  <path d="M54 45v14M47 52h14M49 47l10 10M59 47l-10 10" stroke="#fbd28a" stroke-width="1.2"/>
+  <g fill="#7a4a2a" stroke="#3a2a22" stroke-width="1.2"><path d="M106 62 l3 7 7 0 -6 4 2 7 -6 -4 -6 4 2 -7 -6 -4 7 0z"/></g>
+  <text x="30" y="71" text-anchor="middle" font-family="Caveat" font-size="9" fill="#6e1d2a">VINO</text>
+  <text x="106" y="89" text-anchor="middle" font-family="Caveat" font-size="9" fill="#3a2a22">SPICE</text></svg>`,
+other:`<svg viewBox="0 0 120 80" class="sk"><g class="ink" stroke-width="2">
+  <path d="M22 40 q6 -18 20 -14 q4 -12 18 -8 q10 -12 22 -2 q14 -4 18 10 q8 4 2 16z" fill="#5f9b6e"/>
+  <circle cx="40" cy="30" r="7" fill="#c8423b"/><circle cx="76" cy="26" r="6" fill="#c8423b"/>
+  <circle cx="58" cy="28" r="9" fill="#f29a3a"/>
+  <circle cx="90" cy="34" r="4.5" fill="#7b4b94"/><circle cx="96" cy="30" r="4.5" fill="#7b4b94"/><circle cx="94" cy="38" r="4.5" fill="#7b4b94"/>
+  <path d="M28 34 q4 -10 10 -2 q-2 8 -10 2z" fill="#e8d36b"/></g>
+  <path d="M58 21v14M51 28h14M53 23l10 10M63 23l-10 10" stroke="#fbd28a" stroke-width="1.2"/>
+  <g class="ink" stroke-width="2.4"><path d="M8 40 Q60 100 112 40 Z" fill="#6aa7c9"/><ellipse cx="60" cy="40" rx="52" ry="5" fill="none"/></g>
+  <path d="M26 56 q6 4 12 0 q6 -4 12 0 q6 4 12 0 q6 -4 12 0 q6 4 12 0" stroke="#fffaf0" stroke-width="2.4" fill="none"/></svg>`,
+cocoa:`<svg viewBox="0 0 110 100" class="sk"><g class="steam" stroke="#9a8a80" stroke-width="2.4" fill="none" stroke-linecap="round">
+  <path d="M40 30 q-6 -6 0 -12 q6 -6 0 -12"/><path d="M54 30 q-6 -6 0 -12 q6 -6 0 -12"/><path d="M68 30 q-6 -6 0 -12 q6 -6 0 -12"/></g>
+  <g class="ink" stroke-width="2.4">
+  <ellipse cx="54" cy="92" rx="40" ry="6" fill="#fffaf0"/>
+  <path d="M24 40 L84 40 L80 90 L28 90 Z" fill="#f4ead8"/>
+  <path d="M84 50 Q100 50 98 64 Q96 78 81 78" fill="none" stroke-width="3"/>
+  <ellipse cx="54" cy="40" rx="30" ry="6" fill="#6b4226"/></g>
+  <path d="M26 60 L82 60 M27 70 L81 70" stroke="#c8423b" stroke-width="4"/>
+  <g fill="#fff" stroke="#3a2a22" stroke-width="1.2"><rect x="38" y="35" width="8" height="7" rx="2"/><rect x="52" y="33" width="8" height="7" rx="2" transform="rotate(14 56 36)"/><rect x="64" y="36" width="8" height="7" rx="2"/></g></svg>`,
+};
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+};
+const DEMO = !CONFIG.API_URL;
+let MINE = store.get("xgn-mine", {});   // claimId -> token (claims made on this device)
+let ME = store.get("xgn-me", {});       // {name, rsvp}
+let STATE = null;
+let prevLit = new Set();
+let toastTimer;
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 2800);
+}
+function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+const COLORS = ["#c8423b","#e5b24c","#5f9b6e","#6aa7c9","#f1b6a6"];
+
+/* ---------- bulbs ---------- */
+function bulbMarkup(x, y, color, angle, i, on){
+  const d = (1.1 + (i*37 % 10)/10).toFixed(2), dl = ((i*53 % 17)/10).toFixed(2);
+  return `<g class="bulb ${on?'on':'off'}" data-i="${i}" style="--d:${d}s;--dl:-${dl}s" transform="rotate(${angle} ${x} ${y})">
+    <circle class="glow" cx="${x}" cy="${y+14}" r="15" fill="${color}" filter="url(#blur)"/>
+    <rect x="${x-4}" y="${y-2}" width="8" height="8" rx="1.5" fill="#55634f" stroke="#3a2a22" stroke-width="1.6"/>
+    <ellipse class="glass" cx="${x}" cy="${y+15}" rx="6.5" ry="9.5" fill="${color}" stroke="#3a2a22" stroke-width="2"/>
+    <ellipse class="shine" cx="${x-2.2}" cy="${y+11}" rx="1.6" ry="3" fill="#fff" opacity=".7"/></g>`;
+}
+function drawTopLights(){
+  const segs = 4, per = 3, w = 400, top = 6, sag = 30;
+  let wire = `M0 ${top}`, bulbs = "", i = 0;
+  for(let s=0; s<segs; s++){
+    const x0 = s*w/segs, x1 = (s+1)*w/segs;
+    wire += ` Q${(x0+x1)/2} ${top+sag*2} ${x1} ${top}`;
+    for(let k=1; k<=per; k++){
+      const t = k/(per+1), x = x0 + (x1-x0)*t;
+      const y = top*(1-t)*(1-t) + 2*(top+sag*2)*t*(1-t) + top*t*t;
+      const slope = (2*(1-t)*(sag*2) - 2*t*(sag*2)) / (x1-x0);
+      bulbs += bulbMarkup(x, y, COLORS[i % COLORS.length], Math.atan(slope)*57*.5, i, false); i++;
+    }
+  }
+  $("#lightsTop").innerHTML = `<path d="${wire}" fill="none" stroke="#3a3a2a" stroke-width="2.2" class="sk"/>${bulbs}`;
+}
+function drawTreeLights(){
+  const pts = [[96,84],[124,82],[82,128],[104,135],[140,126],[66,176],[96,184],[146,178],[170,170],[60,128]];
+  $("#treeLights").innerHTML = pts.map(([x,y],i)=>{
+    const d = (1+(i%4)*.35).toFixed(2), c = COLORS[(i+2)%COLORS.length];
+    return `<g class="bulb on" style="--d:${d}s;--dl:-${(i*.4).toFixed(1)}s"><circle class="glow" cx="${x}" cy="${y}" r="9" fill="${c}" filter="url(#blur)"/><circle class="glass" cx="${x}" cy="${y}" r="3.6" fill="${c}" stroke="#3a2a22" stroke-width="1.2"/></g>`;
+  }).join("");
+}
+function drawGarland(lit, freshIndex){
+  const n = CONFIG.INVITED, w = 400, top = 10, ctrl = 118;
+  let bulbs = "";
+  for(let i=0; i<n; i++){
+    const t = (i+.5)/n, x = w*t;
+    const y = top*(1-t)*(1-t) + 2*ctrl*t*(1-t) + top*t*t;
+    const slope = (2*(1-t)*(ctrl-top) - 2*t*(ctrl-top))/w;
+    bulbs += bulbMarkup(x, y, COLORS[i % COLORS.length], Math.atan(slope)*57*.6, i, i < lit);
+  }
+  let extra = "";
+  if(lit > n) extra = `<text x="392" y="30" text-anchor="end" font-family="Caveat" font-size="22" fill="#c8423b">+${lit-n}</text>`;
+  $("#garland").innerHTML = `<path d="M0 ${top} Q200 ${ctrl} 400 ${top}" fill="none" stroke="#3a3a2a" stroke-width="2.2" class="sk"/>${bulbs}${extra}`;
+  if(freshIndex != null){ const b = $(`#garland .bulb[data-i="${freshIndex}"]`); if(b) b.classList.add("fresh"); }
+}
+function lightsOn(){
+  const bs = document.querySelectorAll("#lightsTop .bulb");
+  bs.forEach((b, i) => setTimeout(()=>{ b.classList.remove("off"); b.classList.add("on"); }, 120*i));
+}
+
+/* ---------- drape ---------- */
+(function(){
+  let d = "M4 206 L396 206 L392 238", x = 392;
+  const n = 12, step = (392-8)/n;
+  for(let i=0; i<n; i++){ const nx = x - step; d += ` Q${x - step/2} ${250} ${nx} 238`; x = nx; }
+  d += " Z";
+  document.getElementById("drape").setAttribute("d", d);
+})();
+
+/* ---------- opening ---------- */
+function openCard(){
+  const o = $("#opening"); if(o.dataset.opened) return; o.dataset.opened = 1;
+  o.classList.add("untie");
+  setTimeout(()=>o.classList.add("unfold"), 620);
+  setTimeout(()=>{ o.classList.add("gone"); document.documentElement.classList.remove("locked"); lightsOn(); }, 1750);
+  setTimeout(()=>o.remove(), 2700);
+  try{ sessionStorage.setItem("xgn-opened","1"); }catch(e){}
+}
+(function(){
+  const o = $("#opening");
+  let skip = false; try{ skip = sessionStorage.getItem("xgn-opened") === "1"; }catch(e){}
+  if(skip){ o.remove(); document.documentElement.classList.remove("locked"); setTimeout(lightsOn, 200); return; }
+  o.addEventListener("click", openCard);
+  o.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " ") openCard(); });
+})();
+
+/* ---------- countdown ---------- */
+function tick(){
+  const now = Date.now(), s = Date.parse(CONFIG.START), e = Date.parse(CONFIG.END);
+  if(now >= e){ $("#countdown").style.display = "none"; $("#cdNote").textContent = "派對結束了，明年見！"; return; }
+  if(now >= s){ $("#countdown").style.display = "none"; $("#cdNote").textContent = "派對進行中！快來 🎉"; return; }
+  let r = Math.floor((s-now)/1000);
+  const d = Math.floor(r/86400); r %= 86400; const h = Math.floor(r/3600); r %= 3600; const m = Math.floor(r/60), sec = r%60;
+  $("#cdD").textContent = d; $("#cdH").textContent = String(h).padStart(2,"0");
+  $("#cdM").textContent = String(m).padStart(2,"0"); $("#cdS").textContent = String(sec).padStart(2,"0");
+}
+
+/* ---------- calendar ---------- */
+(function(){
+  const fmt = iso => new Date(iso).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  const title = "Christmas Game Night 聖誕遊戲夜";
+  const desc = "Dress code：聖誕風。地址會在聚會前用 LINE 傳給你。認領餐點／RSVP：" + location.href.split("#")[0];
+  $("#gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title) +
+    "&dates=" + fmt(CONFIG.START) + "/" + fmt(CONFIG.END) + "&details=" + encodeURIComponent(desc);
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Christmas Game Night//ZH","CALSCALE:GREGORIAN","BEGIN:VEVENT",
+    "UID:christmas-game-night-20261226@party","DTSTAMP:" + fmt(new Date().toISOString()),
+    "DTSTART:" + fmt(CONFIG.START),"DTEND:" + fmt(CONFIG.END),"SUMMARY:" + title,
+    "DESCRIPTION:" + desc.replace(/[,;]/g, m => "\\" + m),
+    "BEGIN:VALARM","TRIGGER:-PT3H","ACTION:DISPLAY","DESCRIPTION:" + title,"END:VALARM",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  $("#ics").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+})();
+
+/* ---------- question draw ---------- */
+let lastQ = -1;
+function drawQ(){
+  let i; do{ i = Math.floor(Math.random()*QUESTIONS.length); } while(i === lastQ && QUESTIONS.length > 1);
+  lastQ = i;
+  const card = $("#qcard");
+  if(card.classList.contains("flipped")){
+    card.classList.remove("flipped");
+    setTimeout(()=>{ $("#qback").textContent = QUESTIONS[i]; card.classList.add("flipped"); }, 380);
+  } else { $("#qback").textContent = QUESTIONS[i]; card.classList.add("flipped"); }
+  $("#qagain").hidden = false;
+}
+$("#qfront").addEventListener("click", drawQ);
+$("#qagain").addEventListener("click", drawQ);
+
+/* ---------- API (real or demo) ---------- */
+const DEMO_KEY = "xgn-demo-db";
+let demoMem = null;
+function demoDb(){ return demoMem || (demoMem = store.get(DEMO_KEY, {claims:[], rsvp:[]})); }
+function demoState(db){
+  const going = db.rsvp.filter(r=>r.status==="going").length;
+  return {ok:true, claims:db.claims.map(({id,item,name,note})=>({id,item,name,note})),
+          rsvp:{going, no:db.rsvp.length-going, responded:db.rsvp.length}};
+}
+function clean(s, max){ return String(s||"").replace(/[\u0000-\u001f]/g," ").replace(/\s+/g," ").trim().slice(0,max); }
+async function demoApi(p){
+  await new Promise(r=>setTimeout(r, 250));
+  const db = demoDb(); let extra = {};
+  if(p.action === "claim"){
+    const it = ITEMS.find(i=>i.key===p.item); const name = clean(p.name,20);
+    if(!it) return {ok:false,error:"沒有這個品項"}; if(!name) return {ok:false,error:"請填名字"};
+    if(it.limit && db.claims.filter(c=>c.item===it.key).length >= it.limit) return {ok:false,error:`${it.zh} 已經額滿了`};
+    const id = Math.random().toString(36).slice(2,10), token = Math.random().toString(36).slice(2);
+    db.claims.push({id,item:it.key,name,note:clean(p.note,80),token}); extra = {mine:{id,token}};
+  } else if(p.action === "update" || p.action === "unclaim"){
+    const idx = db.claims.findIndex(c=>c.id===p.id);
+    if(idx<0) return {ok:false,error:"找不到這筆認領"};
+    if(db.claims[idx].token !== p.token) return {ok:false,error:"只能修改自己的認領"};
+    if(p.action === "update") db.claims[idx].note = clean(p.note,80); else db.claims.splice(idx,1);
+  } else if(p.action === "rsvp"){
+    const name = clean(p.name,20); if(!name) return {ok:false,error:"請填名字"};
+    const key = name.toLowerCase(); const r = db.rsvp.find(x=>x.key===key);
+    if(r) r.status = p.status; else db.rsvp.push({key,name,status:p.status});
+  }
+  store.set(DEMO_KEY, db);
+  return Object.assign(demoState(db), extra);
+}
+async function api(payload){
+  if(DEMO) return payload ? demoApi(payload) : demoState(demoDb());
+  const res = payload
+    ? await fetch(CONFIG.API_URL, {method:"POST", body:JSON.stringify(payload)})
+    : await fetch(CONFIG.API_URL + "?t=" + Date.now());
+  if(!res.ok) throw new Error("HTTP " + res.status);
+  return res.json();
+}
+async function load(){
+  try{ const s = await api(); if(s.ok){ STATE = s; render(); } }
+  catch(e){ if(!STATE) toast("讀取失敗，稍後再試試"); }
+}
+async function act(payload){
+  try{
+    const s = await api(payload);
+    if(!s.ok){ toast(s.error || "出了點問題，再試一次"); return null; }
+    STATE = s; return s;
+  }catch(e){ toast("連線失敗，再試一次"); return null; }
+}
+
+/* ---------- render ---------- */
+function render(){ renderTable(); renderItems(); renderRsvp(); }
+
+function renderTable(justClaimed){
+  const counts = {}; ITEMS.forEach(i=>counts[i.key]=0);
+  STATE.claims.forEach(c=>{ if(counts[c.item] != null) counts[c.item]++; });
+  const lit = new Set();
+  if(counts.pizza >= 1) lit.add("pizza1"); if(counts.pizza >= 2) lit.add("pizza2");
+  ["chicken","cake","wine","other"].forEach(k=>{ if(counts[k] >= 1) lit.add(k); });
+  document.querySelectorAll("#tableWrap .food").forEach(f=>{
+    const k = f.dataset.k; if(k === "cocoa") return;
+    const on = lit.has(k);
+    f.classList.toggle("on", on);
+    if(on && !prevLit.has(k) && STATE._seen){ f.classList.remove("pop"); void f.offsetWidth; f.classList.add("pop"); }
+  });
+  prevLit = lit; STATE._seen = true;
+}
+
+function renderItems(slamKey){
+  const wrap = $("#items"); wrap.textContent = "";
+  ITEMS.forEach((it, idx)=>{
+    const claims = STATE.claims.filter(c=>c.item===it.key);
+    const card = el("div", "card item" + (idx%2 ? " alt" : ""));
+    const head = el("div","item-head");
+    const icon = el("div","icon"); icon.innerHTML = ART[it.key];
+    const txt = el("div");
+    txt.append(el("div","nm",it.zh));
+    if(it.en !== it.zh) txt.append(el("div","en",it.en));
+    if(it.hint) txt.append(el("div","hint",it.hint));
+    txt.append(el("div","slots", it.limit ? `名額 ${claims.length} / ${it.limit}` : (claims.length ? `已有 ${claims.length} 人認領 · 名額不限` : "名額不限")));
+    head.append(icon, txt); card.append(head);
+
+    if(claims.length){
+      const st = el("div","stamp" + (slamKey===it.key ? " slam" : ""));
+      st.append(el("span",null,"已認領"), el("small",null,"CLAIMED"));
+      card.append(st);
+      const list = el("div","claims");
+      claims.forEach(c=>{
+        const tag = el("div","tag");
+        const who = el("div","who"); const b = el("b",null,c.name); who.append(b, document.createTextNode(" 認領了"));
+        tag.append(who);
+        if(c.note) tag.append(el("div","note","「" + c.note + "」"));
+        if(MINE[c.id]){
+          const m = el("div","mine");
+          const e1 = el("button",null,"改留言"); e1.onclick = ()=>openSheet(it, c);
+          const e2 = el("button","danger","取消認領");
+          e2.onclick = async ()=>{
+            if(!e2.classList.contains("armed")){ e2.classList.add("armed"); e2.textContent = "確定取消？"; setTimeout(()=>{ e2.classList.remove("armed"); e2.textContent = "取消認領"; }, 3000); return; }
+            e2.disabled = true;
+            const s = await act({action:"unclaim", id:c.id, token:MINE[c.id]});
+            if(s){ delete MINE[c.id]; store.set("xgn-mine", MINE); render(); toast("已取消，名額釋出了"); }
+            else e2.disabled = false;
+          };
+          m.append(e1, e2); tag.append(m);
+        }
+        list.append(tag);
+      });
+      card.append(list);
+    }
+    const actions = el("div","actions");
+    const full = it.limit && claims.length >= it.limit;
+    const btn = el("button","btn" + (idx%2 ? " green" : ""), full ? "已額滿，謝謝大家 ♥" : (claims.length ? "我也帶一份！" : "我來帶！"));
+    btn.disabled = !!full; btn.onclick = ()=>openSheet(it);
+    actions.append(btn); card.append(actions);
+    wrap.append(card);
+  });
+}
+
+function renderRsvp(fresh){
+  const r = STATE.rsvp;
+  $("#nGoing").textContent = r.going;
+  $("#nPending").textContent = Math.max(0, CONFIG.INVITED - r.responded);
+  drawGarland(r.going, fresh ? r.going - 1 : null);
+  const box = $("#rsvpBox"); box.textContent = "";
+  if(ME.rsvp && !box.dataset.edit){
+    const d = el("div","rsvp-done");
+    d.append(el("div","big", ME.rsvp === "going" ? "See you there!" : "下次見！"));
+    const who = ME.rsvpName || ME.name;
+    d.append(el("div",null, ME.rsvp === "going" ? `${who}，你的燈已經亮了 ✨` : `${who}，收到！我們會想你的`));
+    const ch = el("button","linkish","改回覆"); ch.onclick = ()=>{ box.dataset.edit = 1; renderRsvp(); };
+    d.append(ch); box.append(d); return;
+  }
+  const f = el("label","field"); f.append(el("span",null,"你的名字"));
+  const inp = el("input"); inp.maxLength = 20; inp.placeholder = "朋友們認得的名字"; inp.autocomplete = "nickname"; inp.value = ME.rsvpName || ME.name || "";
+  f.append(inp); box.append(f);
+  box.append(el("div","privacy","🔒 名字只有主人看得到，卡片上只顯示人數"));
+  const row = el("div","rsvp-btns");
+  const yes = el("button","btn","我會到！🎄"), no = el("button","btn ghost","這次不行 QQ");
+  const send = async (status, b)=>{
+    const name = clean(inp.value,20);
+    if(!name){ toast("先寫名字喔"); inp.focus(); return; }
+    yes.disabled = no.disabled = true; b.classList.add("loading");
+    const wasGoing = ME.rsvp === "going";
+    const s = await act({action:"rsvp", name, status});
+    yes.disabled = no.disabled = false; b.classList.remove("loading");
+    if(!s) return;
+    ME = Object.assign(ME, {name, rsvpName:name, rsvp:status}); store.set("xgn-me", ME); delete box.dataset.edit;
+    renderRsvp(status === "going" && !wasGoing);
+    toast(status === "going" ? "燈串為你亮了一顆！" : "收到，謝謝你回覆");
+  };
+  yes.onclick = ()=>send("going", yes); no.onclick = ()=>send("no", no);
+  row.append(yes, no); box.append(row);
+}
+
+/* ---------- claim sheet ---------- */
+let sheetCtx = null;
+function openSheet(it, claim){
+  sheetCtx = {it, claim};
+  $("#sheetTitle").textContent = claim ? `修改留言：${it.zh}` : `認領：${it.zh}`;
+  const nm = $("#fName"), nt = $("#fNote");
+  nm.value = claim ? claim.name : (ME.name || ""); nm.disabled = !!claim;
+  nt.value = claim ? (claim.note || "") : ""; nt.placeholder = it.ph;
+  $("#sheetOk").textContent = claim ? "更新留言" : "蓋章認領！";
+  $("#scrim").classList.add("show"); $("#sheet").classList.add("show");
+  setTimeout(()=> (claim ? nt : (nm.value ? nt : nm)).focus({preventScroll:true}), 320);
+}
+function closeSheet(){ $("#scrim").classList.remove("show"); $("#sheet").classList.remove("show"); sheetCtx = null; }
+$("#scrim").onclick = closeSheet; $("#sheetCancel").onclick = closeSheet;
+$("#sheetOk").onclick = async ()=>{
+  if(!sheetCtx) return;
+  const {it, claim} = sheetCtx, ok = $("#sheetOk");
+  const name = clean($("#fName").value,20), note = clean($("#fNote").value,80);
+  if(!claim && !name){ toast("先寫名字喔"); $("#fName").focus(); return; }
+  ok.disabled = true;
+  let s;
+  if(claim){ s = await act({action:"update", id:claim.id, token:MINE[claim.id], note}); }
+  else { s = await act({action:"claim", item:it.key, name, note}); }
+  ok.disabled = false;
+  if(!s) return;
+  if(s.mine){ MINE[s.mine.id] = s.mine.token; store.set("xgn-mine", MINE); }
+  if(!claim){ ME.name = name; store.set("xgn-me", ME); }
+  closeSheet();
+  renderTable(); renderItems(claim ? null : it.key); renderRsvp();
+  toast(claim ? "留言更新了" : `蓋章！「${it.zh}」交給你了`);
+};
+
+/* ---------- easter egg ---------- */
+let taps = 0, tapTimer;
+$("#deer").addEventListener("click", e=>{
+  taps++; clearTimeout(tapTimer); tapTimer = setTimeout(()=>taps=0, 1200);
+  if(taps < 3) return; taps = 0;
+  const d = $("#deer"); d.classList.remove("hop"); void d.getBoundingClientRect(); d.classList.add("hop","lit");
+  const r = d.getBoundingClientRect(); const cx = r.left + r.width/2, cy = r.top + r.height/3;
+  for(let i=0;i<34;i++){
+    const s = el("div","burst", i%3 ? "❄" : "✦"); s.style.left = cx+"px"; s.style.top = cy+"px";
+    if(i%3===0) s.style.color = COLORS[i%COLORS.length];
+    document.body.append(s);
+    const a = Math.random()*Math.PI*2, v = 70 + Math.random()*130;
+    const dx = Math.cos(a)*v, dy = Math.sin(a)*v - 40;
+    s.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:1},
+               {transform:`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.1)`,opacity:0}],
+              {duration:1200+Math.random()*600, easing:"cubic-bezier(.2,.8,.4,1)"}).onfinish = ()=>s.remove();
+  }
+  toast(CONFIG.EGG_MSG);
+});
+
+/* ---------- snow ---------- */
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = $("#snow"), x = c.getContext("2d"); let W, H, flakes = [];
+  const size = ()=>{ const dpr = Math.min(devicePixelRatio||1, 2); W = innerWidth; H = innerHeight; c.width = W*dpr; c.height = H*dpr; x.setTransform(dpr,0,0,dpr,0,0); };
+  size(); addEventListener("resize", size);
+  for(let i=0;i<38;i++) flakes.push({x:Math.random()*W, y:Math.random()*H, r:1+Math.random()*2.6, s:.3+Math.random()*.7, w:Math.random()*6});
+  (function loop(){
+    x.clearRect(0,0,W,H); x.fillStyle = "rgba(255,255,255,.95)"; x.strokeStyle = "rgba(58,42,34,.25)"; x.lineWidth = .8;
+    for(const f of flakes){ f.y += f.s; f.w += .01; f.x += Math.sin(f.w)*.35;
+      if(f.y > H+5){ f.y = -5; f.x = Math.random()*W; }
+      x.beginPath(); x.arc(f.x, f.y, f.r, 0, 7); x.fill(); x.stroke(); }
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ---------- init ---------- */
+$("#tableWrap").querySelectorAll(".food").forEach(f=>{
+  const k = f.dataset.k, art = ART[k.replace(/\d/,"")];
+  f.insertAdjacentHTML("afterbegin", art);
+  if(k !== "cocoa"){ const q = el("span","q","?"); f.append(q); }
+});
+$("#cocoaMini").outerHTML = ART.cocoa.replace("<svg ", '<svg style="width:58px" ');
+drawTopLights(); drawTreeLights(); drawGarland(0);
+tick(); setInterval(tick, 1000);
+if(DEMO){ document.body.append(el("div","demo-pill","示範模式 · 資料只存在這台裝置")); }
+load();
+setInterval(()=>{ if(document.visibilityState === "visible" && !sheetCtx) load(); }, 20000);
+document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "visible") load(); });
+</script>
+</body>
+</html>
