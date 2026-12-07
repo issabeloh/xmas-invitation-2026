@@ -126,11 +126,11 @@ section{margin:0 0 54px}
 /* ---------- program ---------- */
 .part{margin-bottom:26px}
 .part .tagline{display:inline-block;font-family:var(--scrawl);font-size:20px;background:var(--gold);padding:0 12px;border:2px solid var(--ink);border-radius:var(--wobble);transform:rotate(-3deg)}
-.part h3{margin:8px 0 2px;font-size:25px;line-height:1.3;font-weight:400;color:var(--red);letter-spacing:.04em}
+.part h3{margin:8px 0 2px;font-size:24px;line-height:1.3;font-weight:400;color:var(--red);letter-spacing:.04em}
 .part.naughty h3{color:var(--green)}
 .part p{margin:6px 0 0}
 .part-art{display:flex;align-items:center;gap:12px}
-.part-art svg{flex:0 0 96px}
+.part-art svg{flex:0 0 80px}
 .draw{margin-top:16px;perspective:900px}
 .qcard{position:relative;height:196px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
 .qcard.flipped{transform:rotateY(180deg)}
@@ -401,8 +401,8 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
     <div class="card part">
       <div class="part-art">
         <div>
-          <span class="tagline">Part 1 · Nice List</span>
-          <h3 id="t1name">好孩子告白時間</h3>
+          <span class="tagline">Part 1 · Year in Review</span>
+          <h3 id="t1name">盲盒抽題年度回顧</h3>
           <p>年終回顧分享。從聖誕襪裡抽一題，聊聊你的 2026。自由分享！</p>
         </div>
         <svg class="sk" viewBox="0 0 120 150" aria-hidden="true">
@@ -436,7 +436,7 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
             <rect x="14" y="10" width="100" height="16" rx="8" fill="#e8dcc4"/>
             <rect x="14" y="124" width="100" height="16" rx="8" fill="#e8dcc4"/>
           </g>
-          <text x="64" y="48" text-anchor="middle" font-family="Caveat" font-weight="600" font-size="19" fill="#2f6a4d">NAUGHTY</text>
+          <text x="64" y="48" text-anchor="middle" font-family="Caveat" font-weight="600" font-size="19" fill="#2f6a4d">GAME ON</text>
           <g stroke="#3a2a22" stroke-width="2" stroke-linecap="round" fill="none">
             <path d="M34 64h40M34 80h44M34 96h36M34 112h42"/>
             <path d="M82 60l4 5 8-10M86 76l4 5 8-10M78 92l4 5 8-10M84 108l4 5 8-10" stroke="#c8423b" stroke-width="2.6"/>
@@ -445,8 +445,8 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
           <g fill="#3a2a22"><circle cx="100" cy="114" r="2.4"/><circle cx="112" cy="124" r="2.4"/><circle cx="106" cy="119" r="2.4"/></g>
         </svg>
         <div>
-          <span class="tagline" style="background:#a9d3b5">Part 2 · Naughty List</span>
-          <h3 id="t2name">壞孩子遊戲場</h3>
+          <span class="tagline" style="background:#a9d3b5">Part 2 · Brain Off</span>
+          <h3 id="t2name">集體降智挑戰賽</h3>
           <p>多半是搞笑團體遊戲，有推薦的也可以發給我們！</p>
         </div>
       </div>
@@ -568,7 +568,7 @@ const CONFIG = {
   INVITED: 10,                       // 邀請人數
   START: "2026-12-26T18:00:00+08:00",
   END:   "2026-12-26T22:00:00+08:00",
-  EGG_MSG: "你找到彩蛋了！🦌 恭喜成為今晚第一位好孩子候選人",
+  EGG_MSG: "你找到彩蛋了！🦌 今晚的遊戲你先贏一半",
 };
 
 const ITEMS = [
