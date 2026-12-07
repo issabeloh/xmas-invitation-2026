@@ -168,6 +168,7 @@ section{margin:0 0 54px}
 .item-head .nm{font-size:22px;line-height:1.2}
 .item-head .en{font-family:var(--scrawl);font-size:19px;color:var(--ink-soft);line-height:1}
 .item-head .hint{font-size:14px;color:var(--ink)}
+.kitchen{font-size:14px;color:var(--ink-soft);background:#fff4dc;border:1.5px dashed var(--ink-soft);border-radius:12px;padding:6px 12px;margin:10px 0 0;line-height:1.45}
 .item-head .slots{font-size:14px;color:var(--green);margin-top:2px}
 .claims{display:flex;flex-direction:column;gap:10px;margin:12px 0 4px 10px}
 .tag{
@@ -573,28 +574,26 @@ const ITEMS = [
   {key:"chicken", zh:"烤雞",          en:"Roast Chicken",   limit:1, ph:"例如：全雞一隻，切好帶來"},
   {key:"cake",    zh:"磅蛋糕",        en:"Pound Cake",      limit:1, ph:"例如：檸檬磅蛋糕一條"},
   {key:"wine",    zh:"紅酒＋香料包",   en:"Mulled Wine Kit", limit:0, ph:"例如：紅酒兩瓶＋香料包一包"},
-  {key:"other",   zh:"其他",          en:"Anything Else",   limit:0, ph:"例如：沙拉、水果、甜點", hint:"沙拉、水果、甜點都歡迎"},
+  {key:"other",   zh:"其他",          en:"Anything Else",   limit:0, ph:"例如：沙拉、水果、甜點", hint:"沙拉、水果、甜點都歡迎", note:"🍳 我們有完整的廚房，需要簡單下廚可以用"},
 ];
 
 const QUESTIONS = [
-  "2026 年你最常重播的一首歌是哪首？它陪你度過了什麼時候？",
-  "今年吃過最難忘的一餐是什麼？跟誰一起吃的？",
+  "2026 年你最常重播的一首歌是哪首？現場哼一段！",
+  "今年吃過最難忘的一餐是什麼？在哪裡吃的？",
   "今年手機相簿裡你最喜歡的一張照片是哪張？直接秀給大家看！",
   "今年你學會的一件新技能是什麼？再小都算。",
   "今年哪一筆錢花得最值得？",
-  "今年你終於對什麼事說了「不」？",
-  "今年認識的新朋友裡，誰讓你印象最深？為什麼？",
-  "今年哪一天讓你覺得「活著真好」？那天發生了什麼？",
-  "今年你做過最勇敢的一個決定是什麼？",
-  "今年有沒有一句別人對你說的話，你到現在還記得？",
+  "今年買過最沒用、但很開心的東西是什麼？",
   "今年最常去的一家店是哪家？推薦一道必點。",
-  "今年你放下了什麼，結果反而更輕鬆？",
   "今年最上癮的一部劇、一本書或一個頻道是什麼？",
   "今年出門或旅行時，最出乎意料的一刻是什麼？",
   "今年你養成的一個小習慣是什麼？現在還有在做嗎？",
   "今年做過最「不像自己」的一件事是什麼？",
-  "今年誰幫了你一個大忙？還沒道謝的話，現在說！",
-  "明年你最想約在場的誰，一起做什麼？",
+  "今年最好笑的一次出糗是什麼？",
+  "打開手機的螢幕使用時間，你最常用的 App 是哪個？",
+  "用三個 emoji 形容你的 2026。",
+  "今年最常講的一句口頭禪是什麼？",
+  "今年最常點的外送是什麼？",
 ];
 
 /* ---------- food artwork ---------- */
@@ -883,6 +882,7 @@ function renderItems(slamKey){
     if(it.hint) txt.append(el("div","hint",it.hint));
     txt.append(el("div","slots", it.limit ? `名額 ${claims.length} / ${it.limit}` : (claims.length ? `已有 ${claims.length} 人認領 · 名額不限` : "名額不限")));
     head.append(icon, txt); card.append(head);
+    if(it.note) card.append(el("div","kitchen",it.note));
 
     if(claims.length){
       const st = el("div","stamp" + (slamKey===it.key ? " slam" : ""));
