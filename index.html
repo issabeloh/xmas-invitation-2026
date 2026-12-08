@@ -1006,7 +1006,6 @@ function renderRsvp(fresh){
     const who = ME.rsvpName || ME.name;
     if(ME.rsvp === "going"){
       d.append(ticket(who, ME.ticketNo, fresh));
-      d.append(el("div","tk-tip","截圖存起來，當天憑票入場 😉"));
     } else {
       d.append(el("div","big","下次見！"));
       d.append(el("div",null, `${who}，收到！我們會想你的`));
