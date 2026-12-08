@@ -587,7 +587,7 @@ const CONFIG = {
   START: "2026-12-26T18:00:00+08:00",
   END:   "2026-12-26T22:00:00+08:00",
   EGG_MSG: "恭喜找到彩蛋！🦌",
-  MUSIC: "jingle",                   // jingle / wish / deck / joy / all（四首輪播）
+  MUSIC: "all",                      // jingle / wish / deck / joy / all（四首輪播）
 };
 
 const ITEMS = [
@@ -1034,7 +1034,7 @@ $("#deer").addEventListener("click", e=>{
   const c = $("#snow"), x = c.getContext("2d"); let W, H, flakes = [];
   const size = ()=>{ const dpr = Math.min(devicePixelRatio||1, 2); W = innerWidth; H = innerHeight; c.width = W*dpr; c.height = H*dpr; x.setTransform(dpr,0,0,dpr,0,0); };
   size(); addEventListener("resize", size);
-  const N = Math.min(110, Math.max(70, Math.round(W*H/4500)));
+  const N = Math.min(70, Math.max(45, Math.round(W*H/7000)));
   for(let i=0;i<N;i++){
     const big = i % 8 === 0;
     flakes.push({x:Math.random()*W, y:Math.random()*H, r: big ? 6+Math.random()*4 : 1.4+Math.random()*2.6,
