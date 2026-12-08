@@ -90,6 +90,7 @@ section{margin:0 0 54px}
 .cd:nth-child(2n){transform:rotate(2deg)} .cd:nth-child(2n+1){transform:rotate(-2deg)}
 .cd .n{font-size:24px;line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
 .cd .l{font-size:12px;color:var(--ink-soft)}
+.cd-note.big{font-family:var(--hand);font-size:24px;color:var(--red);margin-top:10px;animation:bob 1.6s ease-in-out infinite}
 .cd-note{font-family:var(--scrawl);font-size:17px;color:var(--ink-soft)}
 
 /* details */
@@ -121,6 +122,20 @@ section{margin:0 0 54px}
 .rsvp-btns{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
 .rsvp-done{text-align:center;font-size:17px}
 .rsvp-done .big{font-family:var(--xmas);font-weight:700;font-size:34px;color:var(--green);line-height:1.1}
+.ticket{display:flex;margin:4px auto 6px;max-width:300px;text-align:left;filter:drop-shadow(3px 4px 0 rgba(58,42,34,.9));transform:rotate(-2deg)}
+.ticket.fresh{animation:tkin .8s cubic-bezier(.2,1.4,.4,1)}
+@keyframes tkin{0%{transform:translateY(40px) rotate(-12deg) scale(.6);opacity:0}100%{transform:rotate(-2deg);opacity:1}}
+.tk-main{flex:1;background:#fffaf0;border:2.5px solid var(--ink);border-right:none;border-radius:12px 0 0 12px;padding:10px 14px;
+  background-image:radial-gradient(circle at 0 50%, var(--cream) 0 9px, transparent 10px)}
+.tk-top{font-family:var(--scrawl);font-size:15px;color:var(--red);letter-spacing:.04em}
+.tk-name{font-size:24px;line-height:1.2;margin:2px 0;word-break:break-all}
+.tk-ev{font-family:var(--xmas);font-weight:700;font-size:18px;color:var(--green);line-height:1.1}
+.tk-date{font-size:14px;color:var(--ink-soft)}
+.tk-stub{flex:0 0 78px;background:var(--red);color:#fff;border:2.5px solid var(--ink);border-left:2.5px dashed #fffaf0;border-radius:0 12px 12px 0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tk-no-l{font-family:var(--scrawl);font-size:16px;line-height:1}
+.tk-no{font-family:var(--xmas);font-weight:700;font-size:30px;line-height:1}
+.tk-tip{font-size:13px;color:var(--ink-soft);margin-top:8px}
 .linkish{background:none;border:none;color:var(--red);text-decoration:underline wavy;text-underline-offset:4px;font-size:15px;cursor:pointer;padding:6px}
 
 /* ---------- program ---------- */
@@ -135,6 +150,9 @@ section{margin:0 0 54px}
 .part-art{display:flex;align-items:center;gap:12px}
 .part-art svg{flex:0 0 80px}
 .draw{margin-top:16px;perspective:900px}
+.stocking{transform-origin:62px 6px}
+.stocking.shake{animation:shake .55s ease-in-out}
+@keyframes shake{15%{transform:rotate(-12deg)}35%{transform:rotate(10deg)}55%{transform:rotate(-8deg)}75%{transform:rotate(5deg)}100%{transform:none}}
 .qcard{position:relative;height:158px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
 .qcard.flipped{transform:rotateY(180deg)}
 .qface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 16px;border:2.5px solid var(--ink);border-radius:var(--wobble2);box-shadow:3px 4px 0 var(--ink)}
@@ -155,6 +173,13 @@ section{margin:0 0 54px}
 .food.on{filter:none;opacity:1}
 .food.pop{animation:pop .7s cubic-bezier(.3,1.8,.5,1)}
 @keyframes pop{0%{transform:scale(.6) translateY(10px)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.flag{position:absolute;left:46%;bottom:62%;height:34px;pointer-events:none;z-index:2}
+.flag::before{content:"";position:absolute;left:0;bottom:0;width:2px;height:34px;background:#8a5a3b;border-radius:1px}
+.flag span{position:absolute;left:2px;top:0;white-space:nowrap;font-size:11px;line-height:1;color:var(--ink);background:#fffaf0;
+  border:1.6px solid var(--ink);border-left:none;padding:3px 8px 3px 5px;border-radius:0 8px 8px 0}
+.flag.in{animation:flagin .6s cubic-bezier(.3,1.7,.5,1)}
+@keyframes flagin{0%{transform:translateY(14px) scaleY(.3);opacity:0}100%{transform:none;opacity:1}}
+.f-wine .flag{left:20%}
 .food .q{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-family:var(--xmas);font-weight:700;font-size:28px;color:var(--ink);opacity:.8}
 .food.on .q{display:none}
 .f-pizza1{left:3%;top:12%;width:28%}
@@ -220,6 +245,7 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
 /* ---------- bulbs ---------- */
 .bulb .glow{opacity:0}
 .bulb.on .glow{animation:glow var(--d,1.6s) ease-in-out var(--dl,0s) infinite alternate}
+.party-day .lights-top .bulb.on .glow,.party-day .lights-top .bulb.on .glass{animation-duration:.55s!important;animation-delay:0s!important}
 .bulb.on .glass{animation:glass var(--d,1.6s) ease-in-out var(--dl,0s) infinite alternate}
 .bulb.off .glass{fill:#ebe4d5}
 .bulb.off .shine{opacity:.4}
@@ -416,7 +442,7 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
           <h3 id="t1name">盲盒抽題年度回顧</h3>
           <p>年終回顧分享。從聖誕襪裡抽一題，聊聊你的 2026。自由分享！</p>
         </div>
-        <svg class="sk" viewBox="0 0 120 150" aria-hidden="true">
+        <svg class="sk stocking" id="stocking" viewBox="0 0 120 150" aria-hidden="true">
           <path class="ink" d="M62 4 Q70 -2 74 8 L72 18" fill="none" stroke-width="2"/>
           <g class="ink" stroke-width="2">
             <rect x="40" y="2" width="18" height="26" rx="2" fill="#fff" transform="rotate(-14 49 15)"/>
@@ -529,7 +555,7 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
         </g>
       </svg>
     </div>
-    <div class="table-legend">灰色的還沒人認領，認領後就會在桌上亮起來</div>
+    <div class="table-legend">灰色的還沒人認領。認領後那道菜會亮起來，還會插上寫著你名字的小旗子</div>
     <div class="items" id="items"></div>
   </section>
 </main>
@@ -571,7 +597,7 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <h4 id="sheetTitle"></h4>
-  <label class="field"><span>你的名字 <small style="color:var(--ink-soft)">（會顯示在卡片上，大家都看得到）</small></span><input id="fName" maxlength="20" autocomplete="nickname" placeholder="朋友們認得的名字"></label>
+  <label class="field"><span>你的名字 <small style="color:var(--ink-soft)">（會顯示在卡片和桌上的小旗子，大家都看得到）</small></span><input id="fName" maxlength="20" autocomplete="nickname" placeholder="朋友們認得的名字"></label>
   <label class="field"><span>留言：打算帶什麼、帶多少（選填）</span><textarea id="fNote" maxlength="80"></textarea></label>
   <div class="row"><button class="btn ghost" id="sheetCancel">先不要</button><button class="btn" id="sheetOk">蓋章認領！</button></div>
 </div>
@@ -776,9 +802,13 @@ function openCard(){
 
 /* ---------- countdown ---------- */
 function tick(){
-  const now = Date.now(), s = Date.parse(CONFIG.START), e = Date.parse(CONFIG.END);
-  if(now >= e){ $("#countdown").style.display = "none"; $("#cdNote").textContent = "派對結束了，明年見！"; return; }
-  if(now >= s){ $("#countdown").style.display = "none"; $("#cdNote").textContent = "派對進行中！快來 🎉"; return; }
+  const now = Date.now(), s = Date.parse(CONFIG.START), e = Date.parse(CONFIG.END), day = Date.parse(CONFIG.START.slice(0,10) + "T00:00:00+08:00");
+  const note = $("#cdNote"), cd = $("#countdown");
+  document.body.classList.toggle("party-day", now >= day && now < e);
+  if(now >= e){ cd.style.display = "none"; note.className = "cd-note big"; note.textContent = "謝謝你來 ✨ 明年見";
+    $(".bye").textContent = "Thanks for coming!"; return; }
+  if(now >= s){ cd.style.display = "none"; note.className = "cd-note big"; note.textContent = "派對進行中！快來 🎉"; return; }
+  if(now >= day){ note.className = "cd-note big"; note.textContent = "就是今天！🎄 晚上 6 點見"; }
   let r = Math.floor((s-now)/1000);
   const d = Math.floor(r/86400); r %= 86400; const h = Math.floor(r/3600); r %= 3600; const m = Math.floor(r/60), sec = r%60;
   $("#cdD").textContent = d; $("#cdH").textContent = String(h).padStart(2,"0");
@@ -807,14 +837,16 @@ function fillQ(i){
   const b = $("#qback"), [m, f] = QUESTIONS[i]; b.textContent = "";
   const w = el("div"); w.append(el("div","qm",m)); if(f) w.append(el("div","qf",f)); b.append(w);
 }
+let drawing = false;
 function drawQ(){
+  if(drawing) return; drawing = true;
   let i; do{ i = Math.floor(Math.random()*QUESTIONS.length); } while(i === lastQ && QUESTIONS.length > 1);
   lastQ = i;
-  const card = $("#qcard");
-  if(card.classList.contains("flipped")){
-    card.classList.remove("flipped");
-    setTimeout(()=>{ fillQ(i); card.classList.add("flipped"); }, 380);
-  } else { fillQ(i); card.classList.add("flipped"); }
+  const card = $("#qcard"), st = $("#stocking");
+  const wasFlipped = card.classList.contains("flipped");
+  if(wasFlipped) card.classList.remove("flipped");
+  st.classList.remove("shake"); void st.getBoundingClientRect(); st.classList.add("shake");
+  setTimeout(()=>{ fillQ(i); Music.sfx("flip"); card.classList.add("flipped"); drawing = false; st.classList.remove("shake"); }, wasFlipped ? 650 : 560);
   $("#qagain").hidden = false;
 }
 $("#qfront").addEventListener("click", drawQ);
@@ -887,6 +919,17 @@ function renderTable(justClaimed){
     f.classList.toggle("on", on);
     if(on && !prevLit.has(k) && STATE._seen){ f.classList.remove("pop"); void f.offsetWidth; f.classList.add("pop"); }
   });
+  const names = {}; STATE.claims.forEach(c=>{ (names[c.item] = names[c.item] || []).push(c.name); });
+  const flagFor = {pizza1:(names.pizza||[])[0], pizza2:(names.pizza||[])[1]};
+  ["chicken","cake","wine","other"].forEach(k=>{ const n = names[k]||[]; if(n.length) flagFor[k] = n[0] + (n.length > 1 ? ` +${n.length-1}` : ""); });
+  document.querySelectorAll("#tableWrap .food").forEach(f=>{
+    const k = f.dataset.k; if(k === "cocoa") return;
+    let fl = f.querySelector(".flag"); const txt = flagFor[k];
+    if(!txt){ if(fl) fl.remove(); return; }
+    const short = txt.length > 8 ? txt.slice(0,7) + "…" : txt;
+    if(!fl){ fl = el("div","flag"); fl.append(el("span")); f.append(fl); if(STATE._seen){ fl.classList.add("in"); } }
+    fl.firstChild.textContent = short;
+  });
   prevLit = lit; STATE._seen = true;
 }
 
@@ -941,6 +984,17 @@ function renderItems(slamKey){
   });
 }
 
+function ticket(name, no, fresh){
+  const t = el("div","ticket" + (fresh ? " fresh" : ""));
+  const main = el("div","tk-main");
+  main.append(el("div","tk-top","ADMIT ONE · 入場券"));
+  main.append(el("div","tk-name", name));
+  main.append(el("div","tk-ev","Christmas Game Night"));
+  main.append(el("div","tk-date","12/26（六）18:00"));
+  const stub = el("div","tk-stub");
+  stub.append(el("div","tk-no-l","No."), el("div","tk-no", String(no || 1).padStart(3,"0")));
+  t.append(main, stub); return t;
+}
 function renderRsvp(fresh){
   const r = STATE.rsvp;
   $("#nGoing").textContent = r.going;
@@ -949,9 +1003,14 @@ function renderRsvp(fresh){
   const box = $("#rsvpBox"); box.textContent = "";
   if(ME.rsvp && !box.dataset.edit){
     const d = el("div","rsvp-done");
-    d.append(el("div","big", ME.rsvp === "going" ? "See you there!" : "下次見！"));
     const who = ME.rsvpName || ME.name;
-    d.append(el("div",null, ME.rsvp === "going" ? `${who}，你的燈已經亮了 ✨` : `${who}，收到！我們會想你的`));
+    if(ME.rsvp === "going"){
+      d.append(ticket(who, ME.ticketNo, fresh));
+      d.append(el("div","tk-tip","截圖存起來，當天憑票入場 😉"));
+    } else {
+      d.append(el("div","big","下次見！"));
+      d.append(el("div",null, `${who}，收到！我們會想你的`));
+    }
     const ch = el("button","linkish","改回覆"); ch.onclick = ()=>{ box.dataset.edit = 1; renderRsvp(); };
     d.append(ch); box.append(d); return;
   }
@@ -969,7 +1028,10 @@ function renderRsvp(fresh){
     const s = await act({action:"rsvp", name, status});
     yes.disabled = no.disabled = false; b.classList.remove("loading");
     if(!s) return;
-    ME = Object.assign(ME, {name, rsvpName:name, rsvp:status}); store.set("xgn-me", ME); delete box.dataset.edit;
+    ME = Object.assign(ME, {name, rsvpName:name, rsvp:status});
+    if(status === "going" && (!wasGoing || !ME.ticketNo)) ME.ticketNo = s.rsvp.going;
+    store.set("xgn-me", ME); delete box.dataset.edit;
+    if(status === "going" && !wasGoing) Music.sfx("ding");
     renderRsvp(status === "going" && !wasGoing);
     toast(status === "going" ? "燈串為你亮了一顆！" : "收到，謝謝你回覆");
   };
@@ -1005,6 +1067,7 @@ $("#sheetOk").onclick = async ()=>{
   if(s.mine){ MINE[s.mine.id] = s.mine.token; store.set("xgn-mine", MINE); }
   if(!claim){ ME.name = name; store.set("xgn-me", ME); }
   closeSheet();
+  if(!claim) Music.sfx("stamp");
   renderTable(); renderItems(claim ? null : it.key); renderRsvp();
   toast(claim ? "留言更新了" : `蓋章！「${it.zh}」交給你了`);
 };
@@ -1153,7 +1216,34 @@ const Music = (function(){
     try{ master.gain.setTargetAtTime(0, ctx.currentTime, .08); setTimeout(()=>{ if(!on && ctx) ctx.suspend(); }, 400); }catch(e){}
   }
   function setMode(m){ mode = m; songIdx = 0; if(on){ stop(); setTimeout(start, 450); } }
-  return {start, stop, setMode, get on(){ return on; }, SONGS, ORDER};
+  function sfx(kind){
+    try{
+      if(store.get("xgn-music","on") === "off") return;
+      if(!ctx){ const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+        ctx = new AC(); master = ctx.createGain(); master.connect(ctx.destination); master.gain.value = .7; }
+      if(ctx.state === "suspended") ctx.resume();
+      const now = ctx.currentTime + .02, out = ctx.createGain(); out.gain.value = 1; out.connect(ctx.destination);
+      const ping = (f, at, v, len)=>{ const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(v, at+.006); g.gain.exponentialRampToValueAtTime(.0001, at+len);
+        o.connect(g); g.connect(out); o.start(at); o.stop(at+len+.05); };
+      if(kind === "ding"){ ping(1318.5, now, .14, .7); ping(1975.5, now+.09, .1, .9); ping(2637, now+.09, .03, .5); }
+      else if(kind === "stamp"){
+        const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine";
+        o.frequency.setValueAtTime(180, now); o.frequency.exponentialRampToValueAtTime(55, now+.18);
+        g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(.45, now+.005); g.gain.exponentialRampToValueAtTime(.0001, now+.25);
+        o.connect(g); g.connect(out); o.start(now); o.stop(now+.3);
+      } else if(kind === "flip"){
+        const len = .28, buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate*len), ctx.sampleRate), d = buf.getChannelData(0);
+        for(let i=0;i<d.length;i++) d[i] = (Math.random()*2-1);
+        const src = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+        src.buffer = buf; bp.type = "bandpass"; bp.Q.value = 1.2;
+        bp.frequency.setValueAtTime(900, now); bp.frequency.exponentialRampToValueAtTime(3800, now+len);
+        g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(.22, now+.05); g.gain.exponentialRampToValueAtTime(.0001, now+len);
+        src.connect(bp); bp.connect(g); g.connect(out); src.start(now); src.stop(now+len);
+      }
+    }catch(e){}
+  }
+  return {start, stop, setMode, sfx, get on(){ return on; }, SONGS, ORDER};
 })();
 const musicBtn = $("#musicBtn");
 function setMusicUI(){ musicBtn.classList.toggle("playing", Music.on); musicBtn.setAttribute("aria-label", Music.on ? "關掉音樂" : "播放音樂"); }
