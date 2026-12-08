@@ -45,7 +45,7 @@ svg{display:block}
 .sk{filter:url(#rough)}
 
 /* ---------- snow ---------- */
-#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:30}
 
 /* ---------- page ---------- */
 main{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:0 18px 40px}
@@ -292,6 +292,12 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
 .demo-pill{position:fixed;bottom:8px;left:8px;opacity:.9;z-index:40;font-size:12px;background:var(--gold);border:2px solid var(--ink);padding:2px 10px;border-radius:var(--wobble)}
 .burst{position:fixed;z-index:65;pointer-events:none;color:#fff;font-size:18px;text-shadow:0 0 2px var(--ink),0 0 1px var(--ink)}
 .loading{opacity:.55}
+.music-btn{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;width:50px;height:50px;padding:0;border:none;background:none;cursor:pointer;filter:drop-shadow(2px 3px 0 rgba(58,42,34,.85))}
+.music-btn svg{width:100%;height:100%}
+.music-btn.playing .slash{display:none}
+.music-btn.playing .note{animation:bounce .72s ease-in-out infinite;transform-origin:24px 24px}
+.music-btn:not(.playing) .note{opacity:.45}
+@keyframes bounce{50%{transform:translateY(-2px) rotate(-6deg)}}
 
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -555,6 +561,12 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
   <div class="madeby">Made by Issabel Oh</div>
 </footer>
 
+<button class="music-btn" id="musicBtn" aria-label="播放音樂">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fffaf0" stroke="#3a2a22" stroke-width="2.6"/>
+    <g class="note"><path d="M20 31 V15 L32 12 V28" fill="none" stroke="#c8423b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="17" cy="31" rx="4" ry="3.2" fill="#c8423b"/><ellipse cx="29" cy="28" rx="4" ry="3.2" fill="#c8423b"/></g>
+    <path class="slash" d="M12 12 L36 36" stroke="#3a2a22" stroke-width="2.6" stroke-linecap="round"/></svg>
+</button>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <h4 id="sheetTitle"></h4>
@@ -746,6 +758,7 @@ function lightsOn(){
 function openCard(){
   const o = $("#opening"); if(o.dataset.opened) return; o.dataset.opened = 1;
   o.classList.add("untie");
+  if(store.get("xgn-music","on") !== "off"){ Music.start(); setMusicUI(); }
   setTimeout(()=>o.classList.add("unfold"), 620);
   setTimeout(()=>{ o.classList.add("gone"); document.documentElement.classList.remove("locked"); lightsOn(); }, 1750);
   setTimeout(()=>o.remove(), 2700);
@@ -1020,15 +1033,102 @@ $("#deer").addEventListener("click", e=>{
   const c = $("#snow"), x = c.getContext("2d"); let W, H, flakes = [];
   const size = ()=>{ const dpr = Math.min(devicePixelRatio||1, 2); W = innerWidth; H = innerHeight; c.width = W*dpr; c.height = H*dpr; x.setTransform(dpr,0,0,dpr,0,0); };
   size(); addEventListener("resize", size);
-  for(let i=0;i<38;i++) flakes.push({x:Math.random()*W, y:Math.random()*H, r:1+Math.random()*2.6, s:.3+Math.random()*.7, w:Math.random()*6});
+  const N = Math.min(200, Math.max(140, Math.round(W*H/2300)));
+  for(let i=0;i<N;i++){
+    const big = i % 7 === 0;
+    flakes.push({x:Math.random()*W, y:Math.random()*H, r: big ? 6+Math.random()*4 : 1.4+Math.random()*2.6,
+      s: big ? .5+Math.random()*.4 : .35+Math.random()*.9, w:Math.random()*6, rot:Math.random()*6, big});
+  }
+  function star(f){
+    x.save(); x.translate(f.x, f.y); x.rotate(f.rot); x.beginPath();
+    for(let k=0;k<6;k++){ const a = k*Math.PI/3; x.moveTo(0,0); x.lineTo(Math.cos(a)*f.r, Math.sin(a)*f.r);
+      x.moveTo(Math.cos(a)*f.r*.55, Math.sin(a)*f.r*.55); x.lineTo(Math.cos(a+.5)*f.r*.8, Math.sin(a+.5)*f.r*.8); }
+    x.strokeStyle = "rgba(255,255,255,.95)"; x.lineWidth = 2.2; x.stroke();
+    x.strokeStyle = "rgba(106,167,201,.55)"; x.lineWidth = 1; x.stroke(); x.restore();
+  }
   (function loop(){
-    x.clearRect(0,0,W,H); x.fillStyle = "rgba(255,255,255,.95)"; x.strokeStyle = "rgba(58,42,34,.25)"; x.lineWidth = .8;
-    for(const f of flakes){ f.y += f.s; f.w += .01; f.x += Math.sin(f.w)*.35;
-      if(f.y > H+5){ f.y = -5; f.x = Math.random()*W; }
-      x.beginPath(); x.arc(f.x, f.y, f.r, 0, 7); x.fill(); x.stroke(); }
+    x.clearRect(0,0,W,H);
+    for(const f of flakes){
+      f.y += f.s; f.w += .012; f.x += Math.sin(f.w)*.45; f.rot += .004;
+      if(f.y > H+12){ f.y = -12; f.x = Math.random()*W; }
+      if(f.big){ star(f); continue; }
+      x.beginPath(); x.arc(f.x, f.y, f.r, 0, 7);
+      x.fillStyle = "rgba(255,255,255,.95)"; x.fill();
+      x.strokeStyle = "rgba(58,42,34,.3)"; x.lineWidth = .9; x.stroke();
+    }
     requestAnimationFrame(loop);
   })();
 })();
+
+/* ---------- music box: Jingle Bells (1857, public domain) ---------- */
+const Music = (function(){
+  const F = {C3:130.81,D3:146.83,F3:174.61,G3:196,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
+  const bars = [
+    ["C3",[["E5",1],["E5",1],["E5",2]]], ["C3",[["E5",1],["E5",1],["E5",2]]],
+    ["C3",[["E5",1],["G5",1],["C5",1.5],["D5",.5]]], ["C3",[["E5",4]]],
+    ["F3",[["F5",1],["F5",1],["F5",1.5],["F5",.5]]], ["C3",[["F5",1],["E5",1],["E5",1],["E5",.5],["E5",.5]]],
+    ["D3",[["E5",1],["D5",1],["D5",1],["E5",1]]], ["G3",[["D5",2],["G5",2]]],
+    ["C3",[["E5",1],["E5",1],["E5",2]]], ["C3",[["E5",1],["E5",1],["E5",2]]],
+    ["C3",[["E5",1],["G5",1],["C5",1.5],["D5",.5]]], ["C3",[["E5",4]]],
+    ["F3",[["F5",1],["F5",1],["F5",1],["F5",1]]], ["C3",[["F5",1],["E5",1],["E5",1],["E5",.5],["E5",.5]]],
+    ["G3",[["G5",1],["G5",1],["F5",1],["D5",1]]], ["C3",[["C5",4]]],
+  ];
+  const BEAT = .36, LOOP_REST = 4;
+  const events = []; let t = 0;
+  bars.forEach(([bass, mel])=>{
+    events.push({t, f:F[bass], d:BEAT*2, v:.05, bass:true});
+    events.push({t:t+2*BEAT, f:F[bass]*1.5, d:BEAT*2, v:.035, bass:true});
+    mel.forEach(([n,b])=>{ events.push({t, f:F[n], d:b*BEAT, v:.11}); t += b*BEAT; });
+  });
+  events.sort((a,b)=>a.t-b.t);
+  const LEN = t + LOOP_REST*BEAT;
+  let ctx = null, master = null, on = false, timer = null, loopStart = 0, ei = 0;
+  function tone(e, at){
+    const parts = e.bass ? [[1,"triangle",1]] : [[1,"sine",1],[2,"sine",.35],[3,"triangle",.12]];
+    parts.forEach(([mul,type,amp])=>{
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.value = e.f*mul;
+      const peak = e.v*amp, len = Math.min(e.d + .5, 1.6);
+      g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(peak, at+.008);
+      g.gain.exponentialRampToValueAtTime(.0001, at+len);
+      o.connect(g); g.connect(master); o.start(at); o.stop(at+len+.05);
+    });
+  }
+  function pump(){
+    const ahead = ctx.currentTime + .4;
+    for(;;){
+      if(ei >= events.length){ ei = 0; loopStart += LEN; }
+      const at = loopStart + events[ei].t;
+      if(at > ahead) break;
+      if(at >= ctx.currentTime - .05) tone(events[ei], at);
+      ei++;
+    }
+  }
+  function start(){
+    try{
+      if(!ctx){ const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return false;
+        ctx = new AC(); master = ctx.createGain(); master.connect(ctx.destination); }
+      if(ctx.state === "suspended") ctx.resume();
+      if(on) return true;
+      on = true; ei = 0; loopStart = ctx.currentTime + .15;
+      master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(.7, ctx.currentTime);
+      timer = setInterval(pump, 90); pump(); return true;
+    }catch(e){ on = false; return false; }
+  }
+  function stop(){
+    if(!on) return; on = false; clearInterval(timer);
+    try{ master.gain.setTargetAtTime(0, ctx.currentTime, .08); setTimeout(()=>{ if(!on && ctx) ctx.suspend(); }, 400); }catch(e){}
+  }
+  return {start, stop, get on(){ return on; }};
+})();
+const musicBtn = $("#musicBtn");
+function setMusicUI(){ musicBtn.classList.toggle("playing", Music.on); musicBtn.setAttribute("aria-label", Music.on ? "關掉音樂" : "播放音樂"); }
+musicBtn.addEventListener("click", ()=>{
+  if(Music.on){ Music.stop(); store.set("xgn-music","off"); }
+  else { Music.start(); store.set("xgn-music","on"); }
+  setMusicUI();
+});
+document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "hidden" && Music.on){ Music.stop(); setMusicUI(); } });
 
 /* ---------- init ---------- */
 $("#tableWrap").querySelectorAll(".food").forEach(f=>{
