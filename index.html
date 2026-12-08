@@ -319,6 +319,15 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
 .demo-pill{position:fixed;bottom:8px;left:8px;opacity:.9;z-index:40;font-size:12px;background:var(--gold);border:2px solid var(--ink);padding:2px 10px;border-radius:var(--wobble)}
 .burst{position:fixed;z-index:65;pointer-events:none;color:#fff;font-size:18px;text-shadow:0 0 2px var(--ink),0 0 1px var(--ink)}
 .loading{opacity:.55}
+.loader{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(247,240,227,.55);opacity:0;pointer-events:none;transition:opacity .2s}
+.loader.show{opacity:1;pointer-events:auto}
+.loader-card{background:var(--cream);border:2.5px solid var(--ink);border-radius:var(--wobble);box-shadow:4px 5px 0 var(--ink);padding:16px 26px 14px;text-align:center;transform:rotate(-2deg)}
+.loader-card svg,.items-loading svg{width:120px;margin:0 auto}
+.loader-msg{font-size:17px;margin-top:4px}
+.items-loading{text-align:center;color:var(--ink-soft);padding:20px 0}
+.lb{animation:lbOn 1.2s ease-in-out infinite;opacity:.25}
+.lb2{animation-delay:.2s}.lb3{animation-delay:.4s}
+@keyframes lbOn{0%,100%{opacity:.25}30%,50%{opacity:1}}
 .music-btn{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;width:50px;height:50px;padding:0;border:none;background:none;cursor:pointer;filter:drop-shadow(2px 3px 0 rgba(58,42,34,.85))}
 .music-btn svg{width:100%;height:100%}
 .music-btn.playing .slash{display:none}
@@ -421,7 +430,7 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
       <g stroke="#e5b24c" stroke-width="2" stroke-linecap="round"><path d="M28 60v12M22 66h12"/><path d="M192 44v10M187 49h10"/><path d="M184 120v8M180 124h8"/><path d="M34 128v8M30 132h8"/></g>
     </svg>
 
-    <div class="dates-strip"><span><b>12/26</b>（六）</span><span><b>18:00</b> 開始</span></div>
+    <div class="dates-strip"><span><b>12/26</b> Saturday</span><span><b>18:00</b> 開始</span></div>
     <div class="countdown" id="countdown">
       <div class="cd"><div class="n" id="cdD">--</div><div class="l">天</div></div>
       <div class="cd"><div class="n" id="cdH">--</div><div class="l">時</div></div>
@@ -498,7 +507,7 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
     <div class="card details">
       <div class="drow">
         <svg class="ic sk" viewBox="0 0 44 44"><g class="ink" stroke-width="2.2"><rect x="5" y="9" width="34" height="30" rx="4" fill="#fff"/><path d="M5 18h34" /><rect x="5" y="9" width="34" height="9" rx="4" fill="#c8423b"/><path d="M14 5v8M30 5v8"/></g><text x="22" y="34" text-anchor="middle" font-size="14" fill="#3a2a22" font-family="Iansui">26</text></svg>
-        <div><div class="k">When</div><div class="v">12 月 26 日（六）晚上 6 點<small>吃吃喝喝、年度回顧、遊戲時間</small></div></div>
+        <div><div class="k">When</div><div class="v">12 月 26 日 Saturday，晚上 6 點<small>吃吃喝喝、年度回顧、遊戲時間</small></div></div>
       </div>
       <div class="drow">
         <svg class="ic sk" viewBox="0 0 44 44"><g class="ink" stroke-width="2.2"><path d="M22 40 C10 26 8 20 8 16 a14 14 0 0 1 28 0 c0 4 -2 10 -14 24z" fill="#2f6a4d"/><circle cx="22" cy="16" r="5" fill="#fffaf0"/></g></svg>
@@ -556,7 +565,10 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
       </svg>
     </div>
     <div class="table-legend">灰色的還沒人認領。認領後那道菜會亮起來，還會插上寫著你名字的小旗子</div>
-    <div class="items" id="items"></div>
+    <div class="items" id="items"><div class="items-loading"><svg viewBox="0 0 120 56" aria-hidden="true"><path d="M4 8 Q60 34 116 8" fill="none" stroke="#3a3a2a" stroke-width="2"/>
+      <g class="lb lb1"><rect x="26" y="14" width="8" height="7" rx="1.5" fill="#55634f" stroke="#3a2a22" stroke-width="1.5"/><ellipse cx="30" cy="31" rx="7" ry="10" fill="#c8423b" stroke="#3a2a22" stroke-width="2"/></g>
+      <g class="lb lb2"><rect x="56" y="19" width="8" height="7" rx="1.5" fill="#55634f" stroke="#3a2a22" stroke-width="1.5"/><ellipse cx="60" cy="36" rx="7" ry="10" fill="#e5b24c" stroke="#3a2a22" stroke-width="2"/></g>
+      <g class="lb lb3"><rect x="86" y="14" width="8" height="7" rx="1.5" fill="#55634f" stroke="#3a2a22" stroke-width="1.5"/><ellipse cx="90" cy="31" rx="7" ry="10" fill="#5f9b6e" stroke="#3a2a22" stroke-width="2"/></g></svg><div>餐桌佈置中…</div></div></div>
   </section>
 </main>
 
@@ -602,6 +614,12 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
   <div class="row"><button class="btn ghost" id="sheetCancel">先不要</button><button class="btn" id="sheetOk">蓋章認領！</button></div>
 </div>
 <div class="toast" id="toast"></div>
+<div class="loader" id="loader" role="status" aria-live="polite"><div class="loader-card">
+    <svg viewBox="0 0 120 56" aria-hidden="true"><path d="M4 8 Q60 34 116 8" fill="none" stroke="#3a3a2a" stroke-width="2"/>
+      <g class="lb lb1"><rect x="26" y="14" width="8" height="7" rx="1.5" fill="#55634f" stroke="#3a2a22" stroke-width="1.5"/><ellipse cx="30" cy="31" rx="7" ry="10" fill="#c8423b" stroke="#3a2a22" stroke-width="2"/></g>
+      <g class="lb lb2"><rect x="56" y="19" width="8" height="7" rx="1.5" fill="#55634f" stroke="#3a2a22" stroke-width="1.5"/><ellipse cx="60" cy="36" rx="7" ry="10" fill="#e5b24c" stroke="#3a2a22" stroke-width="2"/></g>
+      <g class="lb lb3"><rect x="86" y="14" width="8" height="7" rx="1.5" fill="#55634f" stroke="#3a2a22" stroke-width="1.5"/><ellipse cx="90" cy="31" rx="7" ry="10" fill="#5f9b6e" stroke="#3a2a22" stroke-width="2"/></g></svg>
+    <div class="loader-msg" id="loaderMsg">傳送中…</div></div></div>
 
 <script>
 /* =========================================================
@@ -896,12 +914,18 @@ async function load(){
   try{ const s = await api(); if(s.ok){ STATE = s; render(); } }
   catch(e){ if(!STATE) toast("讀取失敗，稍後再試試"); }
 }
+const LOADER_MSG = {claim:"蓋章中…", update:"更新留言中…", unclaim:"取消中…", rsvp:"幫你點燈中…"};
+let loaderTimer = null;
+function showLoader(msg){ $("#loaderMsg").textContent = msg; clearTimeout(loaderTimer); loaderTimer = setTimeout(()=>$("#loader").classList.add("show"), 120); }
+function hideLoader(){ clearTimeout(loaderTimer); $("#loader").classList.remove("show"); }
 async function act(payload){
+  showLoader(LOADER_MSG[payload.action] || "傳送中…");
   try{
     const s = await api(payload);
     if(!s.ok){ toast(s.error || "出了點問題，再試一次"); return null; }
     STATE = s; return s;
   }catch(e){ toast("連線失敗，再試一次"); return null; }
+  finally{ hideLoader(); }
 }
 
 /* ---------- render ---------- */
@@ -990,7 +1014,7 @@ function ticket(name, no, fresh){
   main.append(el("div","tk-top","ADMIT ONE · 入場券"));
   main.append(el("div","tk-name", name));
   main.append(el("div","tk-ev","Christmas Game Night"));
-  main.append(el("div","tk-date","12/26（六）18:00"));
+  main.append(el("div","tk-date","12/26 Saturday · 18:00"));
   const stub = el("div","tk-stub");
   stub.append(el("div","tk-no-l","No."), el("div","tk-no", String(no || 1).padStart(3,"0")));
   t.append(main, stub); return t;
