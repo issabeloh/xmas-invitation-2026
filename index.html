@@ -207,7 +207,8 @@ section{margin:0 0 54px}
 
 /* ---------- footer ---------- */
 footer{position:relative;z-index:2;text-align:center;padding:10px 18px 28px;max-width:480px;margin:0 auto}
-.deer{width:130px;margin:0 auto;cursor:pointer;user-select:none;-webkit-user-select:none}
+.deer{width:130px;margin:0 auto;cursor:pointer;user-select:none;-webkit-user-select:none;transform-origin:50% 100%;animation:nudge 5s ease-in-out 2s infinite}
+@keyframes nudge{0%,80%,100%{transform:none}84%{transform:rotate(-7deg)}88%{transform:rotate(6deg)}92%{transform:rotate(-4deg) translateY(-3px)}96%{transform:rotate(2deg)}}
 .deer.hop{animation:hop .8s cubic-bezier(.3,1.6,.5,1)}
 @keyframes hop{0%{transform:translateY(0)}30%{transform:translateY(-34px) rotate(-8deg)}60%{transform:translateY(0) rotate(4deg)}100%{transform:none}}
 .deer .antler-bulb{opacity:0;transition:opacity .3s}
@@ -586,6 +587,7 @@ const CONFIG = {
   START: "2026-12-26T18:00:00+08:00",
   END:   "2026-12-26T22:00:00+08:00",
   EGG_MSG: "恭喜找到彩蛋！🦌",
+  MUSIC: "jingle",                   // jingle / wish / deck / joy / all（四首輪播）
 };
 
 const ITEMS = [
@@ -1010,9 +1012,8 @@ $("#sheetOk").onclick = async ()=>{
 /* ---------- easter egg ---------- */
 let taps = 0, tapTimer;
 $("#deer").addEventListener("click", e=>{
-  taps++; clearTimeout(tapTimer); tapTimer = setTimeout(()=>taps=0, 1200);
-  if(taps < 3) return; taps = 0;
   const d = $("#deer"); d.classList.remove("hop"); void d.getBoundingClientRect(); d.classList.add("hop","lit");
+  clearTimeout(tapTimer); tapTimer = setTimeout(()=>d.classList.remove("hop"), 850);
   const r = d.getBoundingClientRect(); const cx = r.left + r.width/2, cy = r.top + r.height/3;
   for(let i=0;i<34;i++){
     const s = el("div","burst", i%3 ? "❄" : "✦"); s.style.left = cx+"px"; s.style.top = cy+"px";
@@ -1033,9 +1034,9 @@ $("#deer").addEventListener("click", e=>{
   const c = $("#snow"), x = c.getContext("2d"); let W, H, flakes = [];
   const size = ()=>{ const dpr = Math.min(devicePixelRatio||1, 2); W = innerWidth; H = innerHeight; c.width = W*dpr; c.height = H*dpr; x.setTransform(dpr,0,0,dpr,0,0); };
   size(); addEventListener("resize", size);
-  const N = Math.min(200, Math.max(140, Math.round(W*H/2300)));
+  const N = Math.min(110, Math.max(70, Math.round(W*H/4500)));
   for(let i=0;i<N;i++){
-    const big = i % 7 === 0;
+    const big = i % 8 === 0;
     flakes.push({x:Math.random()*W, y:Math.random()*H, r: big ? 6+Math.random()*4 : 1.4+Math.random()*2.6,
       s: big ? .5+Math.random()*.4 : .35+Math.random()*.9, w:Math.random()*6, rot:Math.random()*6, big});
   }
@@ -1062,27 +1063,59 @@ $("#deer").addEventListener("click", e=>{
 
 /* ---------- music box: Jingle Bells (1857, public domain) ---------- */
 const Music = (function(){
-  const F = {C3:130.81,D3:146.83,F3:174.61,G3:196,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
-  const bars = [
-    ["C3",[["E5",1],["E5",1],["E5",2]]], ["C3",[["E5",1],["E5",1],["E5",2]]],
-    ["C3",[["E5",1],["G5",1],["C5",1.5],["D5",.5]]], ["C3",[["E5",4]]],
-    ["F3",[["F5",1],["F5",1],["F5",1.5],["F5",.5]]], ["C3",[["F5",1],["E5",1],["E5",1],["E5",.5],["E5",.5]]],
-    ["D3",[["E5",1],["D5",1],["D5",1],["E5",1]]], ["G3",[["D5",2],["G5",2]]],
-    ["C3",[["E5",1],["E5",1],["E5",2]]], ["C3",[["E5",1],["E5",1],["E5",2]]],
-    ["C3",[["E5",1],["G5",1],["C5",1.5],["D5",.5]]], ["C3",[["E5",4]]],
-    ["F3",[["F5",1],["F5",1],["F5",1],["F5",1]]], ["C3",[["F5",1],["E5",1],["E5",1],["E5",.5],["E5",.5]]],
-    ["G3",[["G5",1],["G5",1],["F5",1],["D5",1]]], ["C3",[["C5",4]]],
-  ];
-  const BEAT = .36, LOOP_REST = 4;
-  const events = []; let t = 0;
-  bars.forEach(([bass, mel])=>{
-    events.push({t, f:F[bass], d:BEAT*2, v:.05, bass:true});
-    events.push({t:t+2*BEAT, f:F[bass]*1.5, d:BEAT*2, v:.035, bass:true});
-    mel.forEach(([n,b])=>{ events.push({t, f:F[n], d:b*BEAT, v:.11}); t += b*BEAT; });
-  });
-  events.sort((a,b)=>a.t-b.t);
-  const LEN = t + LOOP_REST*BEAT;
+  const F = {A3:220,C3:130.81,D3:146.83,E3:164.81,F3:174.61,G3:196,
+    G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,"F#5":739.99,G5:783.99,A5:880,B5:987.77,C6:1046.5};
+  // 每首：[名稱, 每拍秒數, 每小節拍數, [[低音, [[音, 拍], ...]], ...]]（全部為公有領域的傳統聖誕歌）
+  const SONGS = {
+    jingle: ["Jingle Bells", .36, 4, [
+      ["C3",[["E5",1],["E5",1],["E5",2]]], ["C3",[["E5",1],["E5",1],["E5",2]]],
+      ["C3",[["E5",1],["G5",1],["C5",1.5],["D5",.5]]], ["C3",[["E5",4]]],
+      ["F3",[["F5",1],["F5",1],["F5",1.5],["F5",.5]]], ["C3",[["F5",1],["E5",1],["E5",1],["E5",.5],["E5",.5]]],
+      ["D3",[["E5",1],["D5",1],["D5",1],["E5",1]]], ["G3",[["D5",2],["G5",2]]],
+      ["C3",[["E5",1],["E5",1],["E5",2]]], ["C3",[["E5",1],["E5",1],["E5",2]]],
+      ["C3",[["E5",1],["G5",1],["C5",1.5],["D5",.5]]], ["C3",[["E5",4]]],
+      ["F3",[["F5",1],["F5",1],["F5",1],["F5",1]]], ["C3",[["F5",1],["E5",1],["E5",1],["E5",.5],["E5",.5]]],
+      ["G3",[["G5",1],["G5",1],["F5",1],["D5",1]]], ["C3",[["C5",4]]] ]],
+    wish: ["We Wish You a Merry Christmas", .4, 3, [
+      [null,[["G4",1]]],
+      ["C3",[["C5",1],["C5",.5],["D5",.5],["C5",.5],["B4",.5]]], ["F3",[["A4",1],["A4",1],["A4",1]]],
+      ["D3",[["D5",1],["D5",.5],["E5",.5],["D5",.5],["C5",.5]]], ["G3",[["B4",1],["G4",1],["G4",1]]],
+      ["E3",[["E5",1],["E5",.5],["F5",.5],["E5",.5],["D5",.5]]], ["F3",[["C5",1],["A4",1],["G4",.5],["G4",.5]]],
+      ["G3",[["A4",1],["D5",1],["B4",1]]], ["C3",[["C5",3]]] ]],
+    deck: ["Deck the Halls", .3, 4, [
+      ["C3",[["G5",1.5],["F5",.5],["E5",1],["D5",1]]], ["C3",[["C5",1],["D5",1],["E5",1],["C5",1]]],
+      ["G3",[["D5",.5],["E5",.5],["F5",.5],["D5",.5],["E5",1.5],["D5",.5]]], ["C3",[["C5",1],["B4",1],["C5",2]]],
+      ["C3",[["G5",1.5],["F5",.5],["E5",1],["D5",1]]], ["C3",[["C5",1],["D5",1],["E5",1],["C5",1]]],
+      ["G3",[["D5",.5],["E5",.5],["F5",.5],["D5",.5],["E5",1.5],["D5",.5]]], ["C3",[["C5",1],["B4",1],["C5",2]]],
+      ["G3",[["D5",1.5],["E5",.5],["F5",1],["D5",1]]], ["C3",[["E5",1.5],["F5",.5],["G5",1],["D5",1]]],
+      ["D3",[["E5",.5],["F#5",.5],["G5",1],["A5",.5],["B5",.5],["C6",1]]], ["G3",[["B5",1],["A5",1],["G5",2]]],
+      ["C3",[["G5",1.5],["F5",.5],["E5",1],["D5",1]]], ["C3",[["C5",1],["D5",1],["E5",1],["C5",1]]],
+      ["F3",[["A5",.5],["A5",.5],["A5",.5],["A5",.5],["G5",1.5],["F5",.5]]], ["G3",[["E5",1],["D5",1],["C5",2]]] ]],
+    joy: ["Joy to the World", .42, 4, [
+      ["C3",[["C6",1],["B5",.75],["A5",.25],["G5",1.5],["F5",.5]]], ["G3",[["E5",1],["D5",1],["C5",1.5],["G5",.5]]],
+      ["F3",[["A5",1.5],["A5",.5],["B5",1.5],["B5",.5]]], ["C3",[["C6",3],["C6",1]]],
+      ["C3",[["C6",1],["B5",1],["A5",1],["G5",1]]], ["G3",[["G5",1.5],["F5",.5],["E5",1],["C6",1]]],
+      ["C3",[["C6",1],["B5",1],["A5",1],["G5",1]]], ["G3",[["G5",1.5],["F5",.5],["E5",2]]],
+      ["C3",[["C6",1],["A5",.5],["G5",1.5],["F5",.5],["E5",.5]]], ["G3",[["F5",1],["E5",1],["D5",2]]],
+      ["C3",[["C5",3],["C5",1]]] ]],
+  };
+  const ORDER = ["jingle","wish","deck","joy"];
+  function build(key){
+    const [, BEAT, per, bars] = SONGS[key]; const ev = []; let t = 0;
+    bars.forEach(([bass, mel])=>{
+      const beats = mel.reduce((a,[,b])=>a+b, 0);
+      if(bass){
+        ev.push({t, f:F[bass], d:BEAT*2, v:.05, bass:true});
+        if(beats >= 3) ev.push({t:t+(per===3?1:2)*BEAT, f:F[bass]*1.5, d:BEAT*1.5, v:.035, bass:true});
+      }
+      mel.forEach(([n,b])=>{ ev.push({t, f:F[n], d:b*BEAT, v:.11}); t += b*BEAT; });
+    });
+    ev.sort((a,b)=>a.t-b.t);
+    return {ev, len: t + 4*BEAT};
+  }
   let ctx = null, master = null, on = false, timer = null, loopStart = 0, ei = 0;
+  let mode = CONFIG.MUSIC || "jingle", songIdx = 0, cur = null;
+  function pick(){ const key = mode === "all" ? ORDER[songIdx % ORDER.length] : mode; cur = build(SONGS[key] ? key : "jingle"); }
   function tone(e, at){
     const parts = e.bass ? [[1,"triangle",1]] : [[1,"sine",1],[2,"sine",.35],[3,"triangle",.12]];
     parts.forEach(([mul,type,amp])=>{
@@ -1097,10 +1130,10 @@ const Music = (function(){
   function pump(){
     const ahead = ctx.currentTime + .4;
     for(;;){
-      if(ei >= events.length){ ei = 0; loopStart += LEN; }
-      const at = loopStart + events[ei].t;
+      if(ei >= cur.ev.length){ loopStart += cur.len; ei = 0; songIdx++; pick(); }
+      const at = loopStart + cur.ev[ei].t;
       if(at > ahead) break;
-      if(at >= ctx.currentTime - .05) tone(events[ei], at);
+      if(at >= ctx.currentTime - .05) tone(cur.ev[ei], at);
       ei++;
     }
   }
@@ -1110,7 +1143,7 @@ const Music = (function(){
         ctx = new AC(); master = ctx.createGain(); master.connect(ctx.destination); }
       if(ctx.state === "suspended") ctx.resume();
       if(on) return true;
-      on = true; ei = 0; loopStart = ctx.currentTime + .15;
+      on = true; ei = 0; pick(); loopStart = ctx.currentTime + .15;
       master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(.7, ctx.currentTime);
       timer = setInterval(pump, 90); pump(); return true;
     }catch(e){ on = false; return false; }
@@ -1119,7 +1152,8 @@ const Music = (function(){
     if(!on) return; on = false; clearInterval(timer);
     try{ master.gain.setTargetAtTime(0, ctx.currentTime, .08); setTimeout(()=>{ if(!on && ctx) ctx.suspend(); }, 400); }catch(e){}
   }
-  return {start, stop, get on(){ return on; }};
+  function setMode(m){ mode = m; songIdx = 0; if(on){ stop(); setTimeout(start, 450); } }
+  return {start, stop, setMode, get on(){ return on; }, SONGS, ORDER};
 })();
 const musicBtn = $("#musicBtn");
 function setMusicUI(){ musicBtn.classList.toggle("playing", Music.on); musicBtn.setAttribute("aria-label", Music.on ? "關掉音樂" : "播放音樂"); }
