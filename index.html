@@ -105,7 +105,8 @@ section{margin:0 0 54px}
 
 /* ---------- RSVP ---------- */
 .garland{width:100%;margin:-6px 0 4px}
-.stats{display:flex;justify-content:center;gap:12px;margin:6px 0 18px}
+.stats{display:flex;justify-content:center;gap:12px;margin:6px 0 12px}
+.rsvp-note{text-align:center;font-size:15px;color:var(--red);margin:0 0 14px}
 .stat{flex:1;max-width:170px;text-align:center;padding:10px 6px;border:2.5px dashed var(--ink);border-radius:var(--wobble)}
 .stat .num{font-size:40px;line-height:1;color:var(--green)}
 .stat.pending .num{color:var(--gold)}
@@ -533,6 +534,7 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
       <div class="stat"><div class="num" id="nGoing">–</div><div class="lab">人出席</div></div>
       <div class="stat pending"><div class="num" id="nPending">–</div><div class="lab">人還在 RSVP</div></div>
     </div>
+    <div class="rsvp-note">有帶朋友也要填 RSVP 哦！讓我們統計人數</div>
     <div class="card alt" id="rsvpBox"></div>
   </section>
 
