@@ -200,6 +200,7 @@ section{margin:0 0 54px}
 .item-head .nm{font-size:22px;line-height:1.2}
 .item-head .en{font-family:var(--scrawl);font-size:19px;color:var(--ink-soft);line-height:1}
 .item-head .hint{font-size:14px;color:var(--ink)}
+.kitchen.veg{color:var(--green);background:#eaf4ec;border-color:var(--green-l)}
 .kitchen{font-size:14px;color:var(--ink-soft);background:#fff4dc;border:1.5px dashed var(--ink-soft);border-radius:12px;padding:6px 12px;margin:10px 0 0;line-height:1.45}
 .item-head .slots{font-size:14px;color:var(--green);margin-top:2px}
 .claims{display:flex;flex-direction:column;gap:10px;margin:12px 0 4px 10px}
@@ -637,7 +638,7 @@ const CONFIG = {
 };
 
 const ITEMS = [
-  {key:"pizza",   zh:"Pizza",        en:"Pizza",           limit:2, ph:"例如：瑪格麗特 12 吋一盒"},
+  {key:"pizza",   zh:"Pizza",        en:"Pizza",           limit:2, ph:"例如：瑪格麗特 12 吋一盒", ph2:"例如：蔬食瑪格麗特 12 吋一盒", note2:"🥬 第二個 Pizza 建議蔬食口味，有蔬食朋友喔！"},
   {key:"chicken", zh:"烤雞",          en:"Roast Chicken",   limit:1, ph:"例如：全雞一隻，切好帶來"},
   {key:"cake",    zh:"磅蛋糕",        en:"Pound Cake",      limit:1, ph:"例如：檸檬磅蛋糕一條"},
   {key:"wine",    zh:"紅酒＋香料包",   en:"Mulled Wine Kit", limit:0, ph:"例如：紅酒兩瓶＋香料包一包"},
@@ -1001,6 +1002,7 @@ function renderItems(slamKey){
       });
       card.append(list);
     }
+    if(it.note2 && claims.length === 1) card.append(el("div","kitchen veg",it.note2));
     const actions = el("div","actions");
     const full = it.limit && claims.length >= it.limit;
     const btn = el("button","btn" + (idx%2 ? " green" : ""), full ? "已額滿，謝謝大家 ♥" : (claims.length ? "我也帶一份！" : "我來帶！"));
@@ -1071,7 +1073,8 @@ function openSheet(it, claim){
   $("#sheetTitle").textContent = claim ? `修改留言：${it.zh}` : `認領：${it.zh}`;
   const nm = $("#fName"), nt = $("#fNote");
   nm.value = claim ? claim.name : (ME.name || TO); nm.disabled = !!claim;
-  nt.value = claim ? (claim.note || "") : ""; nt.placeholder = it.ph;
+  nt.value = claim ? (claim.note || "") : "";
+  nt.placeholder = (!claim && it.ph2 && STATE.claims.filter(c=>c.item===it.key).length === 1) ? it.ph2 : it.ph;
   $("#sheetOk").textContent = claim ? "更新留言" : "蓋章認領！";
   $("#scrim").classList.add("show"); $("#sheet").classList.add("show");
   setTimeout(()=> (claim ? nt : (nm.value ? nt : nm)).focus({preventScroll:true}), 320);
