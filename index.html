@@ -145,9 +145,11 @@ section{margin:0 0 54px}
 .part h3{margin:8px 0 2px;font-size:24px;line-height:1.3;font-weight:400;color:var(--red);letter-spacing:.04em}
 .part.naughty h3{color:var(--green)}
 .part p{margin:6px 0 0}
-.games{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.games span{font-size:14px;padding:2px 10px;background:#eaf4ec;border:1.8px solid var(--ink);border-radius:var(--wobble)}
-.games span:last-child{background:none;border-style:dashed;color:var(--ink-soft)}
+.games{display:grid;gap:10px;margin-top:16px;padding-top:14px;border-top:2px dashed rgba(58,42,34,.3)}
+.g{display:flex;gap:10px;align-items:flex-start}
+.gi{font-size:22px;line-height:1.3}
+.g b{display:block;font-weight:400;font-size:18px;color:var(--green);line-height:1.5}
+.g small{display:block;font-size:14px;color:var(--ink-soft);line-height:1.5}
 .part-art{display:flex;align-items:center;gap:12px}
 .part-art svg{flex:0 0 80px}
 .draw{margin-top:16px;perspective:900px}
@@ -168,7 +170,7 @@ section{margin:0 0 54px}
 .credit b{color:var(--red);font-weight:600}
 
 /* ---------- table ---------- */
-.table-wrap{position:relative;width:calc(100% + 16px);margin:0 -8px;aspect-ratio:400/198}
+.table-wrap{position:relative;width:calc(100% + 16px);margin:0 -8px;aspect-ratio:400/310}
 .table-wrap > svg.tbl{position:absolute;inset:0;width:100%;height:100%}
 .food{position:absolute;transition:filter .6s, opacity .6s;filter:grayscale(1) contrast(.85);opacity:.38}
 .food.on{filter:none;opacity:1}
@@ -183,13 +185,16 @@ section{margin:0 0 54px}
 .f-wine .flag{left:20%}
 .food .q{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-family:var(--xmas);font-weight:700;font-size:28px;color:var(--ink);opacity:.8}
 .food.on .q{display:none}
-.f-pizza1{left:3%;top:12%;width:28%}
-.f-chicken{left:36%;top:6%;width:28%}
-.f-pizza2{left:69%;top:12%;width:28%}
-.f-cake{left:0%;top:46%;width:21%}
-.f-wine{left:20%;top:40%;width:22%}
-.f-other{left:42%;top:38%;width:32%}
-.f-cocoa{left:75%;top:38%;width:22%;filter:none;opacity:1}
+.f-pizza1{left:7%;top:15%;width:29%}
+.f-pizza2{left:64%;top:15%;width:29%}
+.f-cake{left:3%;top:42%;width:23%}
+.f-other{left:32%;top:38%;width:35%}
+.f-misc{left:72%;top:37%;width:23%}
+.f-wine{left:27%;top:61%;width:25%}
+.f-cocoa{left:75%;top:57%;width:22%;filter:none;opacity:1}
+.candles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flame 1.3s ease-in-out infinite alternate}
+@keyframes flame{0%{transform:scale(1) rotate(-3deg)}50%{transform:scale(.92,1.08) rotate(3deg)}100%{transform:scale(1.05,.94) rotate(-1deg)}}
 .tag-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .table-legend{text-align:center;font-size:14px;color:var(--ink-soft);margin:6px 0 18px}
 
@@ -199,8 +204,7 @@ section{margin:0 0 54px}
 .item-head .icon{flex:0 0 72px}
 .item-head .nm{font-size:22px;line-height:1.2}
 .item-head .en{font-family:var(--scrawl);font-size:19px;color:var(--ink-soft);line-height:1}
-.item-head .hint{font-size:14px;color:var(--ink)}
-.kitchen.veg{color:var(--green);background:#eaf4ec;border-color:var(--green-l)}
+.item-head .hint{margin-top:2px;animation:none;font-size:14px;color:var(--ink)}
 .kitchen{font-size:14px;color:var(--ink-soft);background:#fff4dc;border:1.5px dashed var(--ink-soft);border-radius:12px;padding:6px 12px;margin:10px 0 0;line-height:1.45}
 .item-head .slots{font-size:14px;color:var(--green);margin-top:2px}
 .claims{display:flex;flex-direction:column;gap:10px;margin:12px 0 4px 10px}
@@ -496,8 +500,12 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
           <span class="tagline" style="background:#a9d3b5">Part 2 · Brain Off</span>
           <h3 id="t2name">集體降智挑戰賽</h3>
           <p>智商統一寄放門口，離場才能領回。</p>
-          <div class="games"><span>🙉 聾啞盲猜謎</span><span>🎵 猜歌</span><span>…還有更多</span></div>
         </div>
+      </div>
+      <div class="games">
+        <div class="g"><span class="gi">🍓</span><div><b>水果心臟病</b><small>開場暖身，贏的人拿餐具</small></div></div>
+        <div class="g"><span class="gi">🦈</span><div><b>鯊魚審判：這誰幹的？</b><small>匿名寫下自己最瘋狂的故事，抽一張念出來，猜是誰。猜錯的人，按鯊魚牙齒</small></div></div>
+        <div class="g"><span class="gi">🙉</span><div><b>聾啞盲猜謎</b></div></div>
       </div>
     </div>
     <div class="credit">遊戲設計：<b>Issabel &amp; Evie</b></div>
@@ -543,31 +551,35 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
   <section id="table">
     <div class="sec-head"><div class="en">The Table</div><div class="zh">聖誕餐桌 · 認領一道帶來</div></div>
     <div class="table-wrap" id="tableWrap">
-      <svg class="tbl sk" viewBox="0 64 400 198" aria-hidden="true">
+      <svg class="tbl sk" viewBox="0 0 400 310" aria-hidden="true">
         <g class="ink" stroke-width="2.4">
-          <rect x="34" y="226" width="16" height="34" fill="#8a5a3b"/><rect x="350" y="226" width="16" height="34" fill="#8a5a3b"/>
-          <path d="M20 96 L380 96 L396 206 L4 206 Z" fill="url(#gingham)"/>
+          <rect x="34" y="262" width="16" height="42" fill="#8a5a3b"/><rect x="350" y="262" width="16" height="42" fill="#8a5a3b"/>
+          <path d="M24 50 L376 50 L396 242 L4 242 Z" fill="url(#gingham)"/>
           <path id="drape" fill="#c8423b"/>
         </g>
-        <g class="ink" stroke-width="2"><path d="M14 214 q8 -10 16 -2 q-2 -10 8 -12 q-2 10 6 14 q-10 4 -14 -2 q-6 8 -16 2z" fill="#2f6a4d"/><circle cx="30" cy="222" r="3.4" fill="#c8423b"/><circle cx="37" cy="220" r="3.4" fill="#c8423b"/></g>
+        <g class="ink" stroke-width="2" transform="translate(0 36)"><path d="M14 214 q8 -10 16 -2 q-2 -10 8 -12 q-2 10 6 14 q-10 4 -14 -2 q-6 8 -16 2z" fill="#2f6a4d"/><circle cx="30" cy="222" r="3.4" fill="#c8423b"/><circle cx="37" cy="220" r="3.4" fill="#c8423b"/></g>
       </svg>
       <div class="food f-pizza1" data-k="pizza1"></div>
-      <div class="food f-chicken" data-k="chicken"></div>
+      <svg class="candles" viewBox="0 0 400 310" aria-hidden="true"><g class="ink" stroke-width="1.8"><ellipse cx="184" cy="96" rx="11" ry="3.6" fill="#e5b24c"/><path d="M179 70 V95 Q184 98 189 95 V70 Z" fill="#c8423b"/><ellipse cx="184" cy="70" rx="5" ry="1.8" fill="#fffaf0"/><path d="M184 70 v-4"/></g>
+          <g class="flame" style="animation-delay:-0s"><circle cx="184" cy="61" r="11" fill="#f7c948" opacity=".45" filter="url(#blur)"/><path d="M184 53 q5 7 3 11 q-3 4 -6 0 q-2 -4 3 -11z" fill="#f29a3a" stroke="#3a2a22" stroke-width="1.4"/></g><g class="ink" stroke-width="1.8"><ellipse cx="203" cy="102" rx="11" ry="3.6" fill="#e5b24c"/><path d="M198 84 V101 Q203 104 208 101 V84 Z" fill="#fffaf0"/><ellipse cx="203" cy="84" rx="5" ry="1.8" fill="#fffaf0"/><path d="M203 84 v-4"/></g>
+          <g class="flame" style="animation-delay:-0.5s"><circle cx="203" cy="75" r="11" fill="#f7c948" opacity=".45" filter="url(#blur)"/><path d="M203 67 q5 7 3 11 q-3 4 -6 0 q-2 -4 3 -11z" fill="#f29a3a" stroke="#3a2a22" stroke-width="1.4"/></g><g class="ink" stroke-width="1.8"><ellipse cx="221" cy="96" rx="11" ry="3.6" fill="#e5b24c"/><path d="M216 64 V95 Q221 98 226 95 V64 Z" fill="#2f6a4d"/><ellipse cx="221" cy="64" rx="5" ry="1.8" fill="#fffaf0"/><path d="M221 64 v-4"/></g>
+          <g class="flame" style="animation-delay:-0.9s"><circle cx="221" cy="55" r="11" fill="#f7c948" opacity=".45" filter="url(#blur)"/><path d="M221 47 q5 7 3 11 q-3 4 -6 0 q-2 -4 3 -11z" fill="#f29a3a" stroke="#3a2a22" stroke-width="1.4"/></g></svg>
       <div class="food f-pizza2" data-k="pizza2"></div>
       <div class="food f-cake" data-k="cake"></div>
       <div class="food f-wine" data-k="wine"></div>
       <div class="food f-other" data-k="other"></div>
+      <div class="food f-misc" data-k="misc"></div>
       <div class="food f-cocoa on" data-k="cocoa"></div>
-      <svg class="tag-ov" viewBox="0 64 400 198" aria-hidden="true">
-        <path class="sk" d="M386 236 Q396 214 378 191" fill="none" stroke="#3a2a22" stroke-width="1.6" stroke-linecap="round"/>
+      <svg class="tag-ov" viewBox="0 0 400 310" aria-hidden="true">
+        <g transform="translate(0 36)"><path class="sk" d="M386 236 Q396 214 378 191" fill="none" stroke="#3a2a22" stroke-width="1.6" stroke-linecap="round"/>
         <g transform="rotate(-7 386 237)">
           <path class="sk" d="M316 226 H374 L392 237 L374 248 H316 a3 3 0 0 1 -3 -3 V229 a3 3 0 0 1 3 -3 Z" fill="#fffaf0" stroke="#3a2a22" stroke-width="2"/>
           <circle cx="384" cy="237" r="2.8" fill="#f7f0e3" stroke="#3a2a22" stroke-width="1.5"/>
           <text x="344" y="241.5" text-anchor="middle" font-size="12.5" fill="#3a2a22" style="font-family:var(--hand)">主人現煮</text>
-        </g>
+        </g></g>
       </svg>
     </div>
-    <div class="table-legend">🥤 我們會準備汽水</div>
+    <div class="table-legend">🥤 我們會準備汽水、小零食<br>🥬 有蔬食朋友，歡迎帶蔬食口味</div>
     <div class="items" id="items"><div class="items-loading"><svg viewBox="0 0 120 56" aria-hidden="true"><path d="M4 8 Q60 34 116 8" fill="none" stroke="#3a3a2a" stroke-width="2"/>
       <g class="lb lb1"><rect x="26" y="14" width="8" height="7" rx="1.5" fill="#55634f" stroke="#3a2a22" stroke-width="1.5"/><ellipse cx="30" cy="31" rx="7" ry="10" fill="#c8423b" stroke="#3a2a22" stroke-width="2"/></g>
       <g class="lb lb2"><rect x="56" y="19" width="8" height="7" rx="1.5" fill="#55634f" stroke="#3a2a22" stroke-width="1.5"/><ellipse cx="60" cy="36" rx="7" ry="10" fill="#e5b24c" stroke="#3a2a22" stroke-width="2"/></g>
@@ -638,11 +650,11 @@ const CONFIG = {
 };
 
 const ITEMS = [
-  {key:"pizza",   zh:"Pizza",        en:"Pizza",           limit:2, ph:"例如：瑪格麗特 12 吋一盒", ph2:"例如：蔬食瑪格麗特 12 吋一盒", note2:"🥬 第二個 Pizza 建議蔬食口味，有蔬食朋友喔！"},
-  {key:"chicken", zh:"烤雞",          en:"Roast Chicken",   limit:1, ph:"例如：全雞一隻，切好帶來"},
+  {key:"pizza",   zh:"Pizza",        en:"Pizza",           limit:2, ph:"例如：瑪格麗特 12 吋一盒"},
+  {key:"other",   zh:"主餐配菜",      en:"Sides",           limit:0, ph:"例如：沙拉一大盆、炸雞一桶"},
   {key:"cake",    zh:"磅蛋糕",        en:"Pound Cake",      limit:1, ph:"例如：檸檬磅蛋糕一條"},
   {key:"wine",    zh:"紅酒＋香料包",   en:"Mulled Wine Kit", limit:0, ph:"例如：紅酒兩瓶＋香料包一包"},
-  {key:"other",   zh:"其他",          en:"Anything Else",   limit:0, ph:"例如：沙拉、水果、甜點", hint:"沙拉、水果、甜點都歡迎", note:"🍳 我們有完整的廚房，需要簡單下廚可以用"},
+  {key:"misc",    zh:"其他",          en:"Anything Else",   limit:0, ph:"例如：水果、甜點", hint:"水果、甜點都歡迎", note:"🍳 我們有完整的廚房，需要簡單下廚可以用"},
 ];
 
 const QUESTIONS = [   // [主題目, 追問]；沒有追問就留空字串
@@ -669,15 +681,6 @@ pizza:`<svg viewBox="0 0 120 72" class="sk"><g class="ink" stroke-width="2.4">
   <g stroke="#3a2a22" stroke-width="1.6" fill="#c8423b"><ellipse cx="44" cy="28" rx="6.5" ry="4"/><ellipse cx="74" cy="24" rx="6.5" ry="4"/><ellipse cx="80" cy="42" rx="6.5" ry="4"/><ellipse cx="50" cy="44" rx="6.5" ry="4"/><ellipse cx="62" cy="34" rx="5.5" ry="3.4"/></g>
   <g fill="#5f9b6e" stroke="#3a2a22" stroke-width="1.2"><path d="M34 38 q4 -6 8 0 q-4 4 -8 0z"/><path d="M88 30 q4 -6 8 0 q-4 4 -8 0z"/><path d="M64 46 q4 -6 8 0 q-4 4 -8 0z"/></g>
   <g stroke="#b3833f" stroke-width="1.4" stroke-dasharray="3 3"><path d="M60 35 L22 26"/><path d="M60 35 L98 44"/><path d="M60 35 L84 18"/><path d="M60 35 L36 52"/></g></svg>`,
-chicken:`<svg viewBox="0 0 120 82" class="sk"><g class="ink" stroke-width="2.4">
-  <ellipse cx="60" cy="60" rx="57" ry="18" fill="#fffaf0"/><ellipse cx="60" cy="58" rx="44" ry="12" fill="none" stroke-width="1.2"/>
-  <path d="M30 46 Q16 52 10 42 Q8 33 18 34 Q26 36 32 42 Z" fill="#b86a30"/>
-  <path d="M90 46 Q104 52 110 42 Q112 33 102 34 Q94 36 88 42 Z" fill="#b86a30"/>
-  <path d="M24 54 Q18 26 52 20 Q86 16 98 40 Q102 58 80 62 Q50 68 24 54 Z" fill="#c97a3d"/>
-  <circle cx="10" cy="40" r="4" fill="#fffaf0" stroke-width="1.8"/><circle cx="110" cy="40" r="4" fill="#fffaf0" stroke-width="1.8"/></g>
-  <path d="M40 30 Q60 22 80 30" stroke="#eaa868" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/>
-  <g fill="#5f9b6e" stroke="#3a2a22" stroke-width="1.2"><circle cx="26" cy="64" r="4"/><circle cx="32" cy="67" r="3.5"/><circle cx="92" cy="66" r="4"/></g>
-  <g stroke="#3a2a22" stroke-width="1.4"><circle cx="86" cy="66" r="6" fill="#f6d95b"/><path d="M86 60v12M80 66h12" stroke-width="1"/></g></svg>`,
 cake:`<svg viewBox="0 0 120 82" class="sk"><g class="ink" stroke-width="2.4">
   <ellipse cx="58" cy="66" rx="54" ry="14" fill="#fffaf0"/>
   <path d="M18 44 L84 44 L84 66 L18 66 Z" fill="#e9b66b"/>
@@ -723,6 +726,17 @@ other:`<svg viewBox="0 0 170 92" class="sk">
     <circle cx="92" cy="58" r="5.6"/><circle cx="103" cy="57" r="5.6"/><circle cx="97" cy="66" r="5.6"/><circle cx="108" cy="65" r="5.6"/>
     <circle cx="87" cy="67" r="5.6"/><circle cx="102" cy="74" r="5.6"/><circle cx="92" cy="76" r="5.6"/><circle cx="97" cy="83" r="5.4"/></g>
   <g fill="#fff" opacity=".7"><circle cx="90" cy="56" r="1.4"/><circle cx="101" cy="55" r="1.4"/><circle cx="95" cy="64" r="1.4"/><circle cx="106" cy="63" r="1.4"/></g></svg>`,
+misc:`<svg viewBox="0 0 120 84" class="sk"><g class="ink" stroke-width="2">
+  <path d="M20 40 l12 -13 14 9 -9 14z" fill="#e4574f"/><path d="M24 36 l10 -11" stroke="#5f9b6e" stroke-width="4"/>
+  <rect x="42" y="21" width="17" height="17" rx="3" fill="#f5b83d" transform="rotate(14 50 29)"/>
+  <rect x="62" y="17" width="17" height="17" rx="3" fill="#a9d3a0" transform="rotate(-12 70 25)"/>
+  <path d="M80 40 l5 -17 16 6 -3 15z" fill="#e4574f"/>
+  <rect x="32" y="34" width="16" height="16" rx="3" fill="#a9d3a0" transform="rotate(-10 40 42)"/>
+  <circle cx="60" cy="41" r="9" fill="#f29a3a"/><rect x="72" y="33" width="16" height="16" rx="3" fill="#f5b83d" transform="rotate(10 80 41)"/>
+  <circle cx="54" cy="19" r="4.5" fill="#55509a"/><circle cx="84" cy="20" r="4.5" fill="#55509a"/></g>
+  <path d="M60 33v16M52 41h16" stroke="#fbd28a" stroke-width="1.3"/><g fill="#3a2a22"><circle cx="32" cy="37" r="1.2"/><circle cx="37" cy="40" r="1.2"/><circle cx="91" cy="33" r="1.2"/><circle cx="93" cy="38" r="1.2"/></g>
+  <g class="ink" stroke-width="2.4"><path d="M10 46 Q14 78 44 79 L76 79 Q106 78 110 46 Z" fill="#f1b6a6"/><ellipse cx="60" cy="46" rx="50" ry="4" fill="none"/></g>
+  <path d="M22 60 q6 5 12 0 q6 -5 12 0 q6 5 12 0 q6 -5 12 0 q6 5 12 0 q6 -5 12 0" stroke="#fffaf0" stroke-width="2.6" fill="none"/></svg>`,
 cocoa:`<svg viewBox="0 0 110 100" class="sk"><g class="steam" stroke="#9a8a80" stroke-width="2.4" fill="none" stroke-linecap="round">
   <path d="M40 30 q-6 -6 0 -12 q6 -6 0 -12"/><path d="M54 30 q-6 -6 0 -12 q6 -6 0 -12"/><path d="M68 30 q-6 -6 0 -12 q6 -6 0 -12"/></g>
   <g class="ink" stroke-width="2.4">
@@ -807,9 +821,9 @@ function lightsOn(){
 
 /* ---------- drape ---------- */
 (function(){
-  let d = "M4 206 L396 206 L392 238", x = 392;
+  let d = "M4 242 L396 242 L392 274", x = 392;
   const n = 12, step = (392-8)/n;
-  for(let i=0; i<n; i++){ const nx = x - step; d += ` Q${x - step/2} ${250} ${nx} 238`; x = nx; }
+  for(let i=0; i<n; i++){ const nx = x - step; d += ` Q${x - step/2} ${286} ${nx} 274`; x = nx; }
   d += " Z";
   document.getElementById("drape").setAttribute("d", d);
 })();
@@ -950,7 +964,7 @@ function renderTable(justClaimed){
   STATE.claims.forEach(c=>{ if(counts[c.item] != null) counts[c.item]++; });
   const lit = new Set();
   if(counts.pizza >= 1) lit.add("pizza1"); if(counts.pizza >= 2) lit.add("pizza2");
-  ["chicken","cake","wine","other"].forEach(k=>{ if(counts[k] >= 1) lit.add(k); });
+  ["cake","wine","other","misc"].forEach(k=>{ if(counts[k] >= 1) lit.add(k); });
   document.querySelectorAll("#tableWrap .food").forEach(f=>{
     const k = f.dataset.k; if(k === "cocoa") return;
     const on = lit.has(k);
@@ -959,7 +973,7 @@ function renderTable(justClaimed){
   });
   const names = {}; STATE.claims.forEach(c=>{ (names[c.item] = names[c.item] || []).push(c.name); });
   const flagFor = {pizza1:(names.pizza||[])[0], pizza2:(names.pizza||[])[1]};
-  ["chicken","cake","wine","other"].forEach(k=>{ const n = names[k]||[]; if(n.length) flagFor[k] = n[0] + (n.length > 1 ? ` +${n.length-1}` : ""); });
+  ["cake","wine","other","misc"].forEach(k=>{ const n = names[k]||[]; if(n.length) flagFor[k] = n[0] + (n.length > 1 ? ` +${n.length-1}` : ""); });
   document.querySelectorAll("#tableWrap .food").forEach(f=>{
     const k = f.dataset.k; if(k === "cocoa") return;
     let fl = f.querySelector(".flag"); const txt = flagFor[k];
@@ -1013,7 +1027,6 @@ function renderItems(slamKey){
       });
       card.append(list);
     }
-    if(it.note2 && claims.length === 1) card.append(el("div","kitchen veg",it.note2));
     const actions = el("div","actions");
     const full = it.limit && claims.length >= it.limit;
     const btn = el("button","btn" + (idx%2 ? " green" : ""), full ? "已額滿，謝謝大家 ♥" : (claims.length ? "我也帶一份！" : "我來帶！"));
@@ -1085,7 +1098,7 @@ function openSheet(it, claim){
   const nm = $("#fName"), nt = $("#fNote");
   nm.value = claim ? claim.name : (ME.name || TO); nm.disabled = !!claim;
   nt.value = claim ? (claim.note || "") : "";
-  nt.placeholder = (!claim && it.ph2 && STATE.claims.filter(c=>c.item===it.key).length === 1) ? it.ph2 : it.ph;
+  nt.placeholder = it.ph;
   $("#sheetOk").textContent = claim ? "更新留言" : "蓋章認領！";
   $("#scrim").classList.add("show"); $("#sheet").classList.add("show");
   setTimeout(()=> (claim ? nt : (nm.value ? nt : nm)).focus({preventScroll:true}), 320);
