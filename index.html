@@ -74,15 +74,17 @@ section{margin:0 0 54px}
 .btn[disabled]{background:#d9d0c2;color:#8a7c70;cursor:not-allowed;box-shadow:2px 2px 0 #8a7c70;border-color:#8a7c70}
 
 /* ---------- hero ---------- */
-.hero{padding-top:6px;text-align:center}
-.lights-top{width:calc(100% + 36px);margin:0 -18px;height:auto}
+.hero{padding-top:26px;text-align:center}
 .hero .invite{font-family:var(--scrawl);font-size:24px;color:var(--green);margin-top:6px;transform:rotate(-2deg)}
 .hero h1{margin:0;font-family:var(--xmas);font-weight:700;color:var(--red);font-size:58px;line-height:.98;text-shadow:3px 3px 0 rgba(58,42,34,.22)}
 .hero h1 span{display:block}
 .hero .zh-title{font-size:24px;letter-spacing:.18em;margin-top:8px}
-.hero-tree{width:230px;margin:10px auto 0}
-.dates-strip{display:flex;justify-content:center;gap:18px;margin-top:6px;font-size:18px;align-items:baseline}
-.dates-strip b{font-size:22px;color:var(--green)}
+.hero-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:14px 0 20px}
+.hero-tree{width:100%}
+.hero-info{display:grid;gap:16px;text-align:left}
+.hero-info .v{white-space:nowrap}
+@media(max-width:374px){.hero-info .ic{flex-basis:28px;height:28px}}
+
 
 /* countdown */
 .countdown{display:flex;justify-content:center;gap:8px;margin:14px 0 4px}
@@ -94,14 +96,11 @@ section{margin:0 0 54px}
 .cd-note{font-family:var(--scrawl);font-size:17px;color:var(--ink-soft)}
 
 /* details */
-.details{display:grid;gap:14px}
-.drow{display:flex;gap:14px;align-items:flex-start}
-.drow .ic{flex:0 0 44px;height:44px}
+.drow{display:flex;gap:8px;align-items:flex-start}
+.drow .ic{flex:0 0 36px;height:36px}
 .drow .k{font-family:var(--scrawl);font-size:20px;color:var(--red);line-height:1.1}
-.drow .v{font-size:17px}
+.drow .v{font-size:16px;line-height:1.45}
 .drow .v small{display:block;color:var(--ink-soft);font-size:14px}
-.cal-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
-.tip{font-size:13px;color:var(--ink-soft);text-align:center;margin-top:10px}
 
 /* ---------- RSVP ---------- */
 .garland{width:100%;margin:-6px 0 4px;overflow:visible}
@@ -168,7 +167,7 @@ section{margin:0 0 54px}
 .credit b{color:var(--red);font-weight:600}
 
 /* ---------- table ---------- */
-.table-wrap{position:relative;width:calc(100% + 16px);margin:0 -8px;aspect-ratio:400/330}
+.table-wrap{position:relative;width:calc(100% + 16px);margin:0 -8px;aspect-ratio:400/290}
 .table-wrap > svg.tbl{position:absolute;inset:0;width:100%;height:100%}
 .food{position:absolute;transition:filter .6s, opacity .6s;filter:grayscale(1) contrast(.85);opacity:.38}
 .food.on{filter:none;opacity:1}
@@ -183,13 +182,13 @@ section{margin:0 0 54px}
 .f-wine .flag{left:20%}
 .food .q{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-family:var(--xmas);font-weight:700;font-size:28px;color:var(--ink);opacity:.8}
 .food.on .q{display:none}
-.f-pizza1{left:7%;top:14%;width:29%}
-.f-pizza2{left:64%;top:14%;width:29%}
-.f-cake{left:4%;top:36%;width:23%}
-.f-other{left:32%;top:33.5%;width:35%}
-.f-misc{left:71%;top:33%;width:23%}
-.f-wine{left:27%;top:55.5%;width:25%}
-.f-cocoa{left:75%;top:53.6%;width:22%;filter:none;opacity:1}
+.f-pizza1{left:5.5%;top:18.5%;width:28%}
+.f-pizza2{left:66.5%;top:18.5%;width:28%}
+.f-cake{left:3%;top:52.5%;width:23%}
+.f-other{left:33%;top:16%;width:34%}
+.f-misc{left:53%;top:51.5%;width:22%}
+.f-wine{left:28%;top:48.5%;width:24%}
+.f-cocoa{left:75.5%;top:49.5%;width:22%;filter:none;opacity:1}
 .tag-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .table-legend{text-align:center;font-size:14px;color:var(--ink-soft);margin:6px 0 18px}
 
@@ -246,7 +245,7 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
 /* ---------- bulbs ---------- */
 .bulb .glow{opacity:0}
 .bulb.on .glow{animation:glow var(--d,1.6s) ease-in-out var(--dl,0s) infinite alternate}
-.party-day .lights-top .bulb.on .glow,.party-day .lights-top .bulb.on .glass{animation-duration:.55s!important;animation-delay:0s!important}
+.party-day #treeLights .glow,.party-day #treeLights .glass{animation-duration:.55s!important;animation-delay:0s!important}
 .bulb.on .glass{animation:glass var(--d,1.6s) ease-in-out var(--dl,0s) infinite alternate}
 .bulb.off .glass{fill:#ebe4d5}
 .bulb.off .shine{opacity:.4}
@@ -398,11 +397,11 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
 <main>
   <!-- ============ HERO ============ -->
   <section class="hero">
-    <svg class="lights-top" id="lightsTop" viewBox="0 0 400 64" aria-hidden="true"></svg>
     <div class="invite">You're invited to…</div>
     <h1><span>Christmas</span><span>Game Night</span></h1>
     <div class="zh-title">聖誕遊戲夜</div>
 
+    <div class="hero-row">
     <svg class="hero-tree sk" viewBox="0 0 220 236" aria-hidden="true">
       <path class="ink" d="M10 226 Q60 220 110 226 T210 224" fill="none" stroke-width="2"/>
       <rect class="ink" x="99" y="186" width="22" height="26" rx="3" fill="#8a5a3b"/>
@@ -430,8 +429,13 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
       </g>
       <g stroke="#e5b24c" stroke-width="2" stroke-linecap="round"><path d="M28 60v12M22 66h12"/><path d="M192 44v10M187 49h10"/><path d="M184 120v8M180 124h8"/><path d="M34 128v8M30 132h8"/></g>
     </svg>
+      <div class="hero-info">
+        <div class="drow"><svg class="ic sk" viewBox="0 0 44 44"><g class="ink" stroke-width="2.2"><rect x="5" y="9" width="34" height="30" rx="4" fill="#fff"/><path d="M5 18h34" /><rect x="5" y="9" width="34" height="9" rx="4" fill="#c8423b"/><path d="M14 5v8M30 5v8"/></g><text x="22" y="34" text-anchor="middle" font-size="14" fill="#3a2a22" font-family="Iansui">26</text></svg><div><div class="k">When</div><div class="v">12/26 Saturday<br>18:00 開始</div></div></div>
+        <div class="drow"><svg class="ic sk" viewBox="0 0 44 44"><g class="ink" stroke-width="2.2"><path d="M22 40 C10 26 8 20 8 16 a14 14 0 0 1 28 0 c0 4 -2 10 -14 24z" fill="#2f6a4d"/><circle cx="22" cy="16" r="5" fill="#fffaf0"/></g></svg><div><div class="k">Where</div><div class="v">Evie &amp; Iss 的家</div></div></div>
+        <div class="drow"><svg class="ic sk" viewBox="0 0 44 44"><g class="ink" stroke-width="2.2"><path d="M14 6 L6 12 L10 20 L13 18 L13 38 L31 38 L31 18 L34 20 L38 12 L30 6 Q22 12 14 6Z" fill="#c8423b"/><path d="M13 24h18M13 30h18" stroke="#fffaf0" stroke-width="3"/><path d="M17 27l2-2 2 2 2-2 2 2 2-2" stroke="#fffaf0" stroke-width="1.5" fill="none"/></g></svg><div><div class="k">Dress Code</div><div class="v">聖誕風</div></div></div>
+      </div>
+    </div>
 
-    <div class="dates-strip"><span><b>12/26</b> Saturday</span><span><b>18:00</b> 開始</span></div>
     <div class="countdown" id="countdown">
       <div class="cd"><div class="n" id="cdD">--</div><div class="l">天</div></div>
       <div class="cd"><div class="n" id="cdH">--</div><div class="l">時</div></div>
@@ -505,30 +509,6 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
     <div class="credit">遊戲設計：<b>Issabel &amp; Evie</b></div>
   </section>
 
-  <!-- ============ DETAILS ============ -->
-  <section>
-    <div class="sec-head"><div class="en">The Details</div><div class="zh">派對資訊</div></div>
-    <div class="card details">
-      <div class="drow">
-        <svg class="ic sk" viewBox="0 0 44 44"><g class="ink" stroke-width="2.2"><rect x="5" y="9" width="34" height="30" rx="4" fill="#fff"/><path d="M5 18h34" /><rect x="5" y="9" width="34" height="9" rx="4" fill="#c8423b"/><path d="M14 5v8M30 5v8"/></g><text x="22" y="34" text-anchor="middle" font-size="14" fill="#3a2a22" font-family="Iansui">26</text></svg>
-        <div><div class="k">When</div><div class="v">12 月 26 日 Saturday，晚上 6 點<small>吃吃喝喝、年度回顧、遊戲時間</small></div></div>
-      </div>
-      <div class="drow">
-        <svg class="ic sk" viewBox="0 0 44 44"><g class="ink" stroke-width="2.2"><path d="M22 40 C10 26 8 20 8 16 a14 14 0 0 1 28 0 c0 4 -2 10 -14 24z" fill="#2f6a4d"/><circle cx="22" cy="16" r="5" fill="#fffaf0"/></g></svg>
-        <div><div class="k">Where</div><div class="v">Evie &amp; Iss 的家<small>地址之後再傳給你！</small></div></div>
-      </div>
-      <div class="drow">
-        <svg class="ic sk" viewBox="0 0 44 44"><g class="ink" stroke-width="2.2"><path d="M14 6 L6 12 L10 20 L13 18 L13 38 L31 38 L31 18 L34 20 L38 12 L30 6 Q22 12 14 6Z" fill="#c8423b"/><path d="M13 24h18M13 30h18" stroke="#fffaf0" stroke-width="3"/><path d="M17 27l2-2 2 2 2-2 2 2 2-2" stroke="#fffaf0" stroke-width="1.5" fill="none"/></g></svg>
-        <div><div class="k">Dress Code</div><div class="v">聖誕風<small>紅綠配色、聖誕毛衣、麋鹿角、整套聖誕老人都 OK</small></div></div>
-      </div>
-      <div class="cal-btns">
-        <a class="btn green" id="gcal" target="_blank" rel="noopener">＋ Google 日曆</a>
-        <a class="btn ghost" id="ics" download="christmas-game-night.ics">＋ Apple／其他日曆</a>
-      </div>
-      <div class="tip">在 LINE 裡加不進去的話，點右上角「⋯」→ 用瀏覽器開啟</div>
-    </div>
-  </section>
-
   <!-- ============ RSVP ============ -->
   <section id="rsvp">
     <div class="sec-head"><div class="en">RSVP</div><div class="zh">你會來嗎？每多一個人，燈串就多亮一顆</div></div>
@@ -542,13 +522,13 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
   <section id="table">
     <div class="sec-head"><div class="en">The Table</div><div class="zh">聖誕餐桌 · 認領一道帶來</div></div>
     <div class="table-wrap" id="tableWrap">
-      <svg class="tbl sk" viewBox="0 0 400 330" aria-hidden="true">
+      <svg class="tbl sk" viewBox="0 0 400 290" aria-hidden="true">
         <g class="ink" stroke-width="2.4">
-          <rect x="34" y="282" width="16" height="42" fill="#8a5a3b"/><rect x="350" y="282" width="16" height="42" fill="#8a5a3b"/>
-          <path d="M24 50 L376 50 L396 262 L4 262 Z" fill="url(#gingham)"/>
+          <rect x="34" y="244" width="16" height="42" fill="#8a5a3b"/><rect x="350" y="244" width="16" height="42" fill="#8a5a3b"/>
+          <path d="M24 50 L376 50 L396 224 L4 224 Z" fill="url(#gingham)"/>
           <path id="drape" fill="#c8423b"/>
         </g>
-        <g class="ink" stroke-width="2" transform="translate(0 56)"><path d="M14 214 q8 -10 16 -2 q-2 -10 8 -12 q-2 10 6 14 q-10 4 -14 -2 q-6 8 -16 2z" fill="#2f6a4d"/><circle cx="30" cy="222" r="3.4" fill="#c8423b"/><circle cx="37" cy="220" r="3.4" fill="#c8423b"/></g>
+        <g class="ink" stroke-width="2" transform="translate(0 18)"><path d="M14 214 q8 -10 16 -2 q-2 -10 8 -12 q-2 10 6 14 q-10 4 -14 -2 q-6 8 -16 2z" fill="#2f6a4d"/><circle cx="30" cy="222" r="3.4" fill="#c8423b"/><circle cx="37" cy="220" r="3.4" fill="#c8423b"/></g>
       </svg>
       <div class="food f-pizza1" data-k="pizza1"></div>
       <div class="food f-pizza2" data-k="pizza2"></div>
@@ -557,8 +537,8 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
       <div class="food f-other" data-k="other"></div>
       <div class="food f-misc" data-k="misc"></div>
       <div class="food f-cocoa on" data-k="cocoa"></div>
-      <svg class="tag-ov" viewBox="0 0 400 330" aria-hidden="true">
-        <g transform="translate(0 36)"><path class="sk" d="M386 236 Q396 214 378 191" fill="none" stroke="#3a2a22" stroke-width="1.6" stroke-linecap="round"/>
+      <svg class="tag-ov" viewBox="0 0 400 290" aria-hidden="true">
+        <g transform="translate(0 6)"><path class="sk" d="M386 236 Q396 214 378 191" fill="none" stroke="#3a2a22" stroke-width="1.6" stroke-linecap="round"/>
         <g transform="rotate(-7 386 237)">
           <path class="sk" d="M316 226 H374 L392 237 L374 248 H316 a3 3 0 0 1 -3 -3 V229 a3 3 0 0 1 3 -3 Z" fill="#fffaf0" stroke="#3a2a22" stroke-width="2"/>
           <circle cx="384" cy="237" r="2.8" fill="#f7f0e3" stroke="#3a2a22" stroke-width="1.5"/>
@@ -641,7 +621,7 @@ const ITEMS = [
   {key:"other",   zh:"主餐配菜",      en:"Sides",           limit:0, ph:"例如：沙拉一大盆、炸雞一桶"},
   {key:"cake",    zh:"磅蛋糕",        en:"Pound Cake",      limit:1, ph:"例如：檸檬磅蛋糕一條"},
   {key:"wine",    zh:"紅酒＋香料包",   en:"Mulled Wine Kit", limit:0, ph:"例如：紅酒兩瓶＋香料包一包"},
-  {key:"misc",    zh:"其他",          en:"Anything Else",   limit:0, ph:"例如：水果、甜點", hint:"水果、甜點都歡迎", note:"🍳 我們有完整的廚房，需要簡單下廚可以用"},
+  {key:"misc",    zh:"其他",          en:"Anything Else",   limit:0, ph:"例如：水果、甜點、下酒菜", hint:"水果、甜點、下酒菜", note:"🍳 我們有完整的廚房，需要簡單下廚可以用"},
 ];
 
 const QUESTIONS = [   // [主題目, 追問]；沒有追問就留空字串
@@ -765,21 +745,6 @@ function bulbMarkup(x, y, color, angle, i, on){
     <ellipse class="glass" cx="${x}" cy="${y+15}" rx="6.5" ry="9.5" fill="${color}" stroke="#3a2a22" stroke-width="2"/>
     <ellipse class="shine" cx="${x-2.2}" cy="${y+11}" rx="1.6" ry="3" fill="#fff" opacity=".7"/></g>`;
 }
-function drawTopLights(){
-  const segs = 4, per = 3, w = 400, top = 6, sag = 30;
-  let wire = `M0 ${top}`, bulbs = "", i = 0;
-  for(let s=0; s<segs; s++){
-    const x0 = s*w/segs, x1 = (s+1)*w/segs;
-    wire += ` Q${(x0+x1)/2} ${top+sag*2} ${x1} ${top}`;
-    for(let k=1; k<=per; k++){
-      const t = k/(per+1), x = x0 + (x1-x0)*t;
-      const y = top*(1-t)*(1-t) + 2*(top+sag*2)*t*(1-t) + top*t*t;
-      const slope = (2*(1-t)*(sag*2) - 2*t*(sag*2)) / (x1-x0);
-      bulbs += bulbMarkup(x, y, COLORS[i % COLORS.length], Math.atan(slope)*57*.5, i, false); i++;
-    }
-  }
-  $("#lightsTop").innerHTML = `<path d="${wire}" fill="none" stroke="#3a3a2a" stroke-width="2.2" class="sk"/>${bulbs}`;
-}
 function drawTreeLights(){
   const pts = [[96,84],[124,82],[82,128],[104,135],[140,126],[66,176],[96,184],[146,178],[170,170],[60,128]];
   $("#treeLights").innerHTML = pts.map(([x,y],i)=>{
@@ -801,16 +766,11 @@ function drawGarland(lit, freshIndex){
   $("#garland").innerHTML = `<path d="M0 ${top} Q200 ${ctrl} 400 ${top}" fill="none" stroke="#3a3a2a" stroke-width="2.2" class="sk"/>${bulbs}${extra}`;
   if(freshIndex != null){ const b = $(`#garland .bulb[data-i="${freshIndex}"]`); if(b) b.classList.add("fresh"); }
 }
-function lightsOn(){
-  const bs = document.querySelectorAll("#lightsTop .bulb");
-  bs.forEach((b, i) => setTimeout(()=>{ b.classList.remove("off"); b.classList.add("on"); }, 120*i));
-}
-
 /* ---------- drape ---------- */
 (function(){
-  let d = "M4 262 L396 262 L392 294", x = 392;
+  let d = "M4 224 L396 224 L392 256", x = 392;
   const n = 12, step = (392-8)/n;
-  for(let i=0; i<n; i++){ const nx = x - step; d += ` Q${x - step/2} ${306} ${nx} 294`; x = nx; }
+  for(let i=0; i<n; i++){ const nx = x - step; d += ` Q${x - step/2} ${268} ${nx} 256`; x = nx; }
   d += " Z";
   document.getElementById("drape").setAttribute("d", d);
 })();
@@ -821,14 +781,14 @@ function openCard(){
   o.classList.add("untie");
   if(store.get("xgn-music","on") !== "off"){ Music.start(); setMusicUI(); }
   setTimeout(()=>o.classList.add("unfold"), 620);
-  setTimeout(()=>{ o.classList.add("gone"); document.documentElement.classList.remove("locked"); lightsOn(); }, 1750);
+  setTimeout(()=>{ o.classList.add("gone"); document.documentElement.classList.remove("locked"); }, 1750);
   setTimeout(()=>o.remove(), 2700);
   try{ sessionStorage.setItem("xgn-opened","1"); }catch(e){}
 }
 (function(){
   const o = $("#opening");
   let skip = false; try{ skip = sessionStorage.getItem("xgn-opened") === "1"; }catch(e){}
-  if(skip){ o.remove(); document.documentElement.classList.remove("locked"); setTimeout(lightsOn, 200); return; }
+  if(skip){ o.remove(); document.documentElement.classList.remove("locked"); return; }
   o.addEventListener("click", openCard);
   o.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " ") openCard(); });
 })();
@@ -847,22 +807,6 @@ function tick(){
   $("#cdD").textContent = d; $("#cdH").textContent = String(h).padStart(2,"0");
   $("#cdM").textContent = String(m).padStart(2,"0"); $("#cdS").textContent = String(sec).padStart(2,"0");
 }
-
-/* ---------- calendar ---------- */
-(function(){
-  const fmt = iso => new Date(iso).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
-  const title = "Christmas Game Night 聖誕遊戲夜";
-  const desc = "Dress code：聖誕風。地址會在聚會前用 LINE 傳給你。認領餐點／RSVP：" + location.href.split("#")[0];
-  $("#gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title) +
-    "&dates=" + fmt(CONFIG.START) + "/" + fmt(CONFIG.END) + "&details=" + encodeURIComponent(desc);
-  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Christmas Game Night//ZH","CALSCALE:GREGORIAN","BEGIN:VEVENT",
-    "UID:christmas-game-night-20261226@party","DTSTAMP:" + fmt(new Date().toISOString()),
-    "DTSTART:" + fmt(CONFIG.START),"DTEND:" + fmt(CONFIG.END),"SUMMARY:" + title,
-    "DESCRIPTION:" + desc.replace(/[,;]/g, m => "\\" + m),
-    "BEGIN:VALARM","TRIGGER:-PT3H","ACTION:DISPLAY","DESCRIPTION:" + title,"END:VALARM",
-    "END:VEVENT","END:VCALENDAR"].join("\r\n");
-  $("#ics").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
-})();
 
 /* ---------- question draw ---------- */
 let lastQ = -1;
@@ -1299,7 +1243,7 @@ $("#tableWrap").querySelectorAll(".food").forEach(f=>{
   f.insertAdjacentHTML("afterbegin", art);
   if(k !== "cocoa"){ const q = el("span","q","?"); f.append(q); }
 });
-drawTopLights(); drawTreeLights(); drawGarland(0);
+drawTreeLights(); drawGarland(0);
 tick(); setInterval(tick, 1000);
 if(DEMO){ document.body.append(el("div","demo-pill","示範模式 · 資料只存在這台裝置")); }
 load();
