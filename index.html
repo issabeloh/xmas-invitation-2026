@@ -105,12 +105,9 @@ section{margin:0 0 54px}
 
 /* ---------- RSVP ---------- */
 .garland{width:100%;margin:-6px 0 4px;overflow:visible}
-.stats{display:flex;justify-content:center;gap:12px;margin:6px 0 12px}
+.going{text-align:center;font-size:19px;margin:2px 0 10px}
+.going b{font-weight:400;font-size:32px;color:var(--green);margin:0 5px;vertical-align:-3px}
 .rsvp-note{text-align:center;font-size:15px;color:var(--red);margin:0 0 14px}
-.stat{flex:1;max-width:170px;text-align:center;padding:10px 6px;border:2.5px dashed var(--ink);border-radius:var(--wobble)}
-.stat .num{font-size:40px;line-height:1;color:var(--green)}
-.stat.pending .num{color:var(--gold)}
-.stat .lab{font-size:14px}
 .field{display:block;margin:0 0 12px}
 .field span{display:block;font-size:15px;margin-bottom:4px}
 .field input,.field textarea{
@@ -192,9 +189,6 @@ section{margin:0 0 54px}
 .f-misc{left:71%;top:33%;width:23%}
 .f-wine{left:27%;top:55.5%;width:25%}
 .f-cocoa{left:75%;top:53.6%;width:22%;filter:none;opacity:1}
-.candles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flame 1.3s ease-in-out infinite alternate}
-@keyframes flame{0%{transform:scale(1) rotate(-3deg)}50%{transform:scale(.92,1.08) rotate(3deg)}100%{transform:scale(1.05,.94) rotate(-1deg)}}
 .tag-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .table-legend{text-align:center;font-size:14px;color:var(--ink-soft);margin:6px 0 18px}
 
@@ -539,10 +533,7 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
   <section id="rsvp">
     <div class="sec-head"><div class="en">RSVP</div><div class="zh">你會來嗎？每多一個人，燈串就多亮一顆</div></div>
     <svg class="garland" id="garland" viewBox="0 0 400 118" aria-hidden="true"></svg>
-    <div class="stats">
-      <div class="stat"><div class="num" id="nGoing">–</div><div class="lab">人出席</div></div>
-      <div class="stat pending"><div class="num" id="nPending">–</div><div class="lab">人還在 RSVP</div></div>
-    </div>
+    <div class="going" id="going" aria-live="polite"></div>
     <div class="rsvp-note">有帶朋友也要填 RSVP 哦！讓我們統計人數</div>
     <div class="card alt" id="rsvpBox"></div>
   </section>
@@ -566,7 +557,6 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
       <div class="food f-other" data-k="other"></div>
       <div class="food f-misc" data-k="misc"></div>
       <div class="food f-cocoa on" data-k="cocoa"></div>
-      <svg class="candles" viewBox="0 0 400 330" aria-hidden="true"><g transform="translate(186 86) scale(.8)"><g class="ink" stroke-width="1.8"><ellipse rx="9" ry="3" fill="#e5b24c"/><path d="M-4.5 -17 V-1 Q0 2 4.5 -1 V-17 Z" fill="#c8423b"/><ellipse cy="-17" rx="4.5" ry="1.6" fill="#fffaf0"/></g><g class="flame" style="animation-delay:-0s"><circle cy="-25" r="9" fill="#f7c948" opacity=".45" filter="url(#blur)"/><path d="M0 -32 q4.5 6 2.7 10 q-2.7 3.5 -5.4 0 q-1.8 -4 2.7 -10z" fill="#f29a3a" stroke="#3a2a22" stroke-width="1.3"/></g></g><g transform="translate(213 99) scale(.8)"><g class="ink" stroke-width="1.8"><ellipse rx="9" ry="3" fill="#e5b24c"/><path d="M-4.5 -12 V-1 Q0 2 4.5 -1 V-12 Z" fill="#fffaf0"/><ellipse cy="-12" rx="4.5" ry="1.6" fill="#fffaf0"/></g><g class="flame" style="animation-delay:-0.5s"><circle cy="-20" r="9" fill="#f7c948" opacity=".45" filter="url(#blur)"/><path d="M0 -27 q4.5 6 2.7 10 q-2.7 3.5 -5.4 0 q-1.8 -4 2.7 -10z" fill="#f29a3a" stroke="#3a2a22" stroke-width="1.3"/></g></g><g transform="translate(119 163) scale(.8)"><g class="ink" stroke-width="1.8"><ellipse rx="9" ry="3" fill="#e5b24c"/><path d="M-4.5 -15 V-1 Q0 2 4.5 -1 V-15 Z" fill="#2f6a4d"/><ellipse cy="-15" rx="4.5" ry="1.6" fill="#fffaf0"/></g><g class="flame" style="animation-delay:-0.9s"><circle cy="-23" r="9" fill="#f7c948" opacity=".45" filter="url(#blur)"/><path d="M0 -30 q4.5 6 2.7 10 q-2.7 3.5 -5.4 0 q-1.8 -4 2.7 -10z" fill="#f29a3a" stroke="#3a2a22" stroke-width="1.3"/></g></g><g transform="translate(279 172) scale(.8)"><g class="ink" stroke-width="1.8"><ellipse rx="9" ry="3" fill="#e5b24c"/><path d="M-4.5 -16 V-1 Q0 2 4.5 -1 V-16 Z" fill="#c8423b"/><ellipse cy="-16" rx="4.5" ry="1.6" fill="#fffaf0"/></g><g class="flame" style="animation-delay:-0.3s"><circle cy="-24" r="9" fill="#f7c948" opacity=".45" filter="url(#blur)"/><path d="M0 -31 q4.5 6 2.7 10 q-2.7 3.5 -5.4 0 q-1.8 -4 2.7 -10z" fill="#f29a3a" stroke="#3a2a22" stroke-width="1.3"/></g></g><g transform="translate(74 236) scale(.8)"><g class="ink" stroke-width="1.8"><ellipse rx="9" ry="3" fill="#e5b24c"/><path d="M-4.5 -13 V-1 Q0 2 4.5 -1 V-13 Z" fill="#fffaf0"/><ellipse cy="-13" rx="4.5" ry="1.6" fill="#fffaf0"/></g><g class="flame" style="animation-delay:-0.7s"><circle cy="-21" r="9" fill="#f7c948" opacity=".45" filter="url(#blur)"/><path d="M0 -28 q4.5 6 2.7 10 q-2.7 3.5 -5.4 0 q-1.8 -4 2.7 -10z" fill="#f29a3a" stroke="#3a2a22" stroke-width="1.3"/></g></g><g transform="translate(98 250) scale(.8)"><g class="ink" stroke-width="1.8"><ellipse rx="9" ry="3" fill="#e5b24c"/><path d="M-4.5 -17 V-1 Q0 2 4.5 -1 V-17 Z" fill="#c8423b"/><ellipse cy="-17" rx="4.5" ry="1.6" fill="#fffaf0"/></g><g class="flame" style="animation-delay:-1.1s"><circle cy="-25" r="9" fill="#f7c948" opacity=".45" filter="url(#blur)"/><path d="M0 -32 q4.5 6 2.7 10 q-2.7 3.5 -5.4 0 q-1.8 -4 2.7 -10z" fill="#f29a3a" stroke="#3a2a22" stroke-width="1.3"/></g></g><g transform="translate(236 246) scale(.8)"><g class="ink" stroke-width="1.8"><ellipse rx="9" ry="3" fill="#e5b24c"/><path d="M-4.5 -15 V-1 Q0 2 4.5 -1 V-15 Z" fill="#2f6a4d"/><ellipse cy="-15" rx="4.5" ry="1.6" fill="#fffaf0"/></g><g class="flame" style="animation-delay:-0.2s"><circle cy="-23" r="9" fill="#f7c948" opacity=".45" filter="url(#blur)"/><path d="M0 -30 q4.5 6 2.7 10 q-2.7 3.5 -5.4 0 q-1.8 -4 2.7 -10z" fill="#f29a3a" stroke="#3a2a22" stroke-width="1.3"/></g></g><g transform="translate(272 232) scale(.8)"><g class="ink" stroke-width="1.8"><ellipse rx="9" ry="3" fill="#e5b24c"/><path d="M-4.5 -12 V-1 Q0 2 4.5 -1 V-12 Z" fill="#fffaf0"/><ellipse cy="-12" rx="4.5" ry="1.6" fill="#fffaf0"/></g><g class="flame" style="animation-delay:-0.8s"><circle cy="-20" r="9" fill="#f7c948" opacity=".45" filter="url(#blur)"/><path d="M0 -27 q4.5 6 2.7 10 q-2.7 3.5 -5.4 0 q-1.8 -4 2.7 -10z" fill="#f29a3a" stroke="#3a2a22" stroke-width="1.3"/></g></g></svg>
       <svg class="tag-ov" viewBox="0 0 400 330" aria-hidden="true">
         <g transform="translate(0 36)"><path class="sk" d="M386 236 Q396 214 378 191" fill="none" stroke="#3a2a22" stroke-width="1.6" stroke-linecap="round"/>
         <g transform="rotate(-7 386 237)">
@@ -1046,8 +1036,8 @@ function ticket(name, no, fresh){
 }
 function renderRsvp(fresh){
   const r = STATE.rsvp;
-  $("#nGoing").textContent = r.going;
-  $("#nPending").textContent = Math.max(0, CONFIG.INVITED - r.responded);
+  const g = $("#going"); g.textContent = "";
+  if(r.going) g.append("目前有", el("b",null,r.going), "個人會來"); else g.append("來當第一個點燈的人吧");
   drawGarland(r.going, fresh ? r.going - 1 : null);
   const box = $("#rsvpBox"); box.textContent = "";
   if(ME.rsvp && !box.dataset.edit){
