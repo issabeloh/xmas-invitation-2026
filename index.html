@@ -244,23 +244,20 @@ section{margin:0 0 54px}
 .up-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(135deg,var(--red) 0 9px,#fffaf0 9px 18px);transition:width .3s}
 .up-fail{margin-top:12px;font-size:14px;color:var(--red-d)}
 .wall-tools{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px;font-size:15px}
-.wall-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
-.pola{position:relative;display:block;width:100%;padding:8px 8px 6px;background:#fff;border:2.2px solid var(--ink);border-radius:4px;box-shadow:3px 4px 0 rgba(58,42,34,.85);cursor:pointer;text-align:center;transform:rotate(var(--r,0deg))}
+.wall-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pola{position:relative;display:block;width:100%;padding:4px;background:#fff;border:none;border-radius:0;cursor:pointer}
 .pola .ph{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#efe6d6}
-.pola .nm{display:block;font-size:15px;line-height:1.3;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pola .pl{position:absolute;left:50%;top:44%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(255,250,240,.92);border:2.2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:3px}
-.pola .ck{position:absolute;right:-7px;top:-7px;width:32px;height:32px;border-radius:50%;background:#fff;border:2.2px solid var(--ink);display:none;align-items:center;justify-content:center;font-size:17px;color:#fff}
-.picking .pola .ck{display:flex}.picking .pola.sel .ck{background:var(--green)}.picking .pola.vid{opacity:.4}
+.pola .pl{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;padding-left:2px}
+.pola .ck{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.85);border:1.5px solid var(--ink);display:none;align-items:center;justify-content:center;font-size:14px;color:transparent}
+.picking .pola .ck{display:flex}.picking .pola.sel .ck{background:var(--green);color:#fff}.picking .pola.vid{opacity:.4}
 .wall-empty{text-align:center;color:var(--ink-soft);padding:18px 0}
 .wall-all{display:block;text-align:center;margin-top:22px}
 .pick-bar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:46;width:min(92vw,420px);display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--cream);border:2.5px solid var(--ink);border-radius:var(--wobble);box-shadow:3px 4px 0 var(--ink);padding:10px 16px;font-size:15px}
 html.lb-open,html.lb-open body{overflow:hidden}
-.lb{position:fixed;inset:0;z-index:66;background:rgba(40,28,22,.97);display:flex;flex-direction:column;justify-content:center;padding:56px 0 calc(18px + env(safe-area-inset-bottom))}
+.viewer{position:fixed;inset:0;z-index:66;background:#241914;display:flex;flex-direction:column;justify-content:center;padding:56px 0 calc(18px + env(safe-area-inset-bottom))}
 .lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
-.lb figure{margin:0;flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.lb img{max-width:100%;max-height:calc(100% - 40px);object-fit:contain;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
-.lb img.soft{filter:blur(5px);min-width:60%}
-.lb figcaption{color:var(--cream);font-size:17px;margin-top:10px}
+.viewer figure{margin:0;flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.viewer img{max-width:100%;max-height:100%;object-fit:contain;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
 .lb-nav{flex:0 0 44px;height:88px;background:none;border:none;color:var(--cream);font-size:40px;cursor:pointer;padding:0}
 .lb-nav[disabled]{opacity:.2}
 .lb-x{position:absolute;right:8px;top:calc(8px + env(safe-area-inset-top));width:46px;height:46px;background:none;border:none;color:var(--cream);font-size:24px;cursor:pointer}
@@ -353,8 +350,8 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
   background:var(--ink);color:var(--cream);padding:10px 18px;border-radius:var(--wobble);max-width:88vw;text-align:center;font-size:15px;
   width:max-content;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
 .toast{pointer-events:none}
-.lb:not([hidden]) ~ .toast{bottom:auto;top:calc(64px + env(safe-area-inset-top));transform:translate(-50%,-240%)}
-.lb:not([hidden]) ~ .toast.show{transform:translate(-50%,0)}
+.viewer:not([hidden]) ~ .toast{bottom:auto;top:calc(64px + env(safe-area-inset-top));transform:translate(-50%,-240%)}
+.viewer:not([hidden]) ~ .toast.show{transform:translate(-50%,0)}
 .toast.show{transform:translate(-50%,0);visibility:visible}
 .demo-pill{position:fixed;bottom:8px;left:8px;opacity:.9;z-index:40;font-size:12px;background:var(--gold);border:2px solid var(--ink);padding:2px 10px;border-radius:var(--wobble)}
 .burst{position:fixed;z-index:65;pointer-events:none;color:#fff;font-size:18px;text-shadow:0 0 2px var(--ink),0 0 1px var(--ink)}
@@ -607,7 +604,6 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
     </div>
     <div id="wallOpen" hidden>
       <div class="card alt">
-        <label class="field"><span>你的名字 <small style="color:var(--ink-soft)">（會寫在照片下面）</small></span><input id="wallName" maxlength="20" autocomplete="nickname" placeholder="朋友們認得的名字"></label>
         <label class="btn" id="wallPick" style="width:100%"><input id="wallFile" type="file" accept="image/*,video/*" multiple>📷 上傳照片或短片</label>
         <div class="wall-hint">可以一次選很多張。影片每支 100MB 以內，1080p 大約 1 分鐘。</div>
         <div class="up" id="up" hidden><div class="up-t" id="upText"></div><div class="up-bar"><i id="upFill"></i></div><div class="wall-hint">上傳中先不要關掉或切走這個頁面</div></div>
@@ -663,9 +659,9 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
   <div class="row"><button class="btn ghost" id="sheetCancel">先不要</button><button class="btn" id="sheetOk">蓋章認領！</button></div>
 </div>
 <div class="pick-bar" id="pickBar" hidden><button class="btn small ghost" id="pickCancel">取消</button><span id="pickN"></span><button class="btn small" id="pickSave" disabled>下載</button></div>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="照片" hidden>
+<div class="viewer" id="lb" role="dialog" aria-modal="true" aria-label="照片" hidden>
   <button class="lb-x" id="lbX" aria-label="關閉">✕</button>
-  <div class="lb-stage"><button class="lb-nav" id="lbPrev" aria-label="上一張">‹</button><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure><button class="lb-nav" id="lbNext" aria-label="下一張">›</button></div>
+  <div class="lb-stage"><button class="lb-nav" id="lbPrev" aria-label="上一張">‹</button><figure><img id="lbImg" alt=""></figure><button class="lb-nav" id="lbNext" aria-label="下一張">›</button></div>
   <div class="lb-tip" id="lbTip"></div>
   <div class="lb-btns"><a class="btn ghost" id="lbPlay" target="_blank" rel="noopener" hidden>▶ 播放</a><button class="btn" id="lbSave">下載</button><a class="btn" id="lbVideo" target="_blank" rel="noopener" hidden>下載影片</a><button class="btn small ghost" id="lbDel" hidden>移除我這張</button></div>
 </div>
@@ -1361,7 +1357,7 @@ document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState 
     }catch(e){ if(!quiet) toast(e.told ? e.message : "連線失敗，再試一次"); return false; }
     finally{ syncing = false; }
   }
-  function setOpen(v){ opened = v; $("#wallLock").hidden = v; $("#wallOpen").hidden = !v; if(v && !$("#wallName").value) $("#wallName").value = ME.name || TO || ""; }
+  function setOpen(v){ opened = v; $("#wallLock").hidden = v; $("#wallOpen").hidden = !v; }
   const cards = new Map();
   function draw(){
     const grid = $("#wallGrid"), live = new Set(items.map(x=>x.id));
@@ -1370,10 +1366,9 @@ document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState 
       let c = cards.get(it.id);
       if(!c){
         c = el("button","pola" + (it.kind === "video" ? " vid" : "")); c.type = "button";
-        c.style.setProperty("--r", ((it.id.charCodeAt(0) + it.id.charCodeAt(it.id.length-1)) % 7 - 3) * .6 + "deg");
-        const im = el("img","ph"); im.alt = it.name + (it.kind === "video" ? " 的影片" : " 的照片"); c.append(im);
+        const im = el("img","ph"); im.alt = it.kind === "video" ? "影片" : "照片"; c.append(im);
         if(it.kind === "video") c.append(el("span","pl","▶"));
-        c.append(el("span","nm",it.name), el("span","ck","✓"));
+        c.append(el("span","ck","✓"));
         c.onclick = ()=>{ if(picking) togglePick(it, c); else openLb(it.id); };
         cards.set(it.id, c);
       }
@@ -1431,9 +1426,7 @@ document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState 
   }
   $("#wallFile").addEventListener("change", async e=>{
     const files = Array.from(e.target.files || []); e.target.value = ""; if(!files.length || busy) return;
-    const name = clean($("#wallName").value, 20);
-    if(!name){ toast("先寫名字，再選一次照片"); $("#wallName").focus(); return; }
-    ME.name = name; store.set("xgn-me", ME);
+    const name = "聖誕遊戲夜";                       // 不記上傳者，只當檔名用
     busy = true; $("#wallPick").classList.add("busy"); $("#up").hidden = false; $("#upFail").hidden = true; $("#upFail").textContent = "";
     let lock = null; try{ lock = await navigator.wakeLock.request("screen"); }catch(err){}
     const part = files.map(()=>0), bad = []; let done = 0, next = 0;
@@ -1456,7 +1449,7 @@ document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState 
 
   /* --- view and download --- */
   function getFull(id){ if(!full.has(id)){ const p = call({action:"photoGet", id}).then(r=>{ if(!r.ok) throw fail(r); return r.data; }); p.catch(()=>full.delete(id)); full.set(id,p); if(full.size > 40) full.delete(full.keys().next().value); } return full.get(id); }
-  function toFile(d, it){ const bin = atob(d), a = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i] = bin.charCodeAt(i); return new File([a], `聖誕遊戲夜_${it.name.replace(/[\\/:*?"<>|.]/g,"")}_${it.id}.jpg`, {type:"image/jpeg"}); }
+  function toFile(d, it){ const bin = atob(d), a = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i] = bin.charCodeAt(i); return new File([a], `聖誕遊戲夜_${it.id}.jpg`, {type:"image/jpeg"}); }
   function canShare(fs){ try{ return IOS && navigator.canShare && navigator.canShare({files:fs}); }catch(e){ return false; } }
   async function saveFiles(fs){                      // iPhone 用分享選單存進相簿，其他裝置直接下載
     if(canShare(fs)){ try{ await navigator.share({files:fs}); }catch(e){ if(e.name !== "AbortError") toast("長按照片也可以儲存"); } return; }
@@ -1468,8 +1461,8 @@ document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState 
     const it = items.find(x=>x.id === id); if(!it) return closeLb();
     cur = id; curFile = null; const i = items.indexOf(it), vid = it.kind === "video", im = $("#lbImg");
     $("#lb").hidden = false; document.documentElement.classList.add("lb-open");
-    im.src = thumbs[id] ? "data:image/jpeg;base64," + thumbs[id] : ""; im.classList.toggle("soft", !vid); im.alt = it.name;
-    $("#lbCap").textContent = it.name; $("#lbPrev").disabled = !i; $("#lbNext").disabled = i === items.length-1;
+    im.src = thumbs[id] ? "data:image/jpeg;base64," + thumbs[id] : ""; im.alt = vid ? "影片" : "照片";
+    $("#lbPrev").disabled = !i; $("#lbNext").disabled = i === items.length-1;
     $("#lbSave").hidden = vid; $("#lbSave").disabled = true; $("#lbPlay").hidden = $("#lbVideo").hidden = !vid; $("#lbDel").hidden = !mineP[id]; disarm();
     if(vid){
       const f = encodeURIComponent(it.fileId); $("#lbPlay").href = `https://drive.google.com/file/d/${f}/view`; $("#lbVideo").href = `https://drive.google.com/uc?export=download&id=${f}`;
@@ -1478,7 +1471,7 @@ document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState 
     $("#lbTip").textContent = "載入大圖中…";
     try{
       const d = await getFull(id); if(cur !== id) return;
-      im.src = "data:image/jpeg;base64," + d; im.classList.remove("soft"); curFile = toFile(d, it); $("#lbSave").disabled = false;
+      im.src = "data:image/jpeg;base64," + d; curFile = toFile(d, it); $("#lbSave").disabled = false;
       $("#lbTip").textContent = IOS ? (canShare([curFile]) ? "按下載，再選「儲存影像」" : "長按照片就能儲存") : "";
       const nx = items[i+1]; if(nx && nx.kind === "photo") getFull(nx.id).catch(()=>{});
     }catch(e){ if(cur === id) $("#lbTip").textContent = e.told ? e.message : "載入失敗，關掉再點一次"; }
