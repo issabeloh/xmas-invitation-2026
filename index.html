@@ -230,6 +230,43 @@ section{margin:0 0 54px}
 .cocoa-note{margin-top:18px;display:flex;gap:12px;align-items:center;background:#fff;padding:14px 16px}
 .cocoa-note svg{flex:0 0 58px}
 
+/* ---------- photo wall ---------- */
+.wall-link{margin-top:14px}
+.wall-intro{margin-bottom:12px}
+.wall-line{display:block;text-align:center;font-size:14px;color:var(--ink);background:#fff4dc;border:1.5px dashed var(--ink-soft);border-radius:12px;padding:8px 12px;margin-bottom:14px}
+.wall-hint{font-size:13px;color:var(--ink-soft);text-align:center;margin-top:10px}
+#wallPick{position:relative;overflow:hidden}
+#wallPick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}
+#wallPick:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+#wallPick.busy{background:#d9d0c2;color:#6b5a50;pointer-events:none}
+.up{margin-top:14px}.up-t{font-size:15px;text-align:center}
+.up-bar{height:16px;margin-top:6px;background:#fff;border:2.2px solid var(--ink);border-radius:var(--wobble2);overflow:hidden}
+.up-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(135deg,var(--red) 0 9px,#fffaf0 9px 18px);transition:width .3s}
+.up-fail{margin-top:12px;font-size:14px;color:var(--red-d)}
+.wall-tools{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px;font-size:15px}
+.wall-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+.pola{position:relative;display:block;width:100%;padding:8px 8px 6px;background:#fff;border:2.2px solid var(--ink);border-radius:4px;box-shadow:3px 4px 0 rgba(58,42,34,.85);cursor:pointer;text-align:center;transform:rotate(var(--r,0deg))}
+.pola .ph{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#efe6d6}
+.pola .nm{display:block;font-size:15px;line-height:1.3;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pola .pl{position:absolute;left:50%;top:44%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(255,250,240,.92);border:2.2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:3px}
+.pola .ck{position:absolute;right:-7px;top:-7px;width:32px;height:32px;border-radius:50%;background:#fff;border:2.2px solid var(--ink);display:none;align-items:center;justify-content:center;font-size:17px;color:#fff}
+.picking .pola .ck{display:flex}.picking .pola.sel .ck{background:var(--green)}.picking .pola.vid{opacity:.4}
+.wall-empty{text-align:center;color:var(--ink-soft);padding:18px 0}
+.wall-all{display:block;text-align:center;margin-top:22px}
+.pick-bar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:46;width:min(92vw,420px);display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--cream);border:2.5px solid var(--ink);border-radius:var(--wobble);box-shadow:3px 4px 0 var(--ink);padding:10px 16px;font-size:15px}
+html.lb-open,html.lb-open body{overflow:hidden}
+.lb{position:fixed;inset:0;z-index:66;background:rgba(40,28,22,.97);display:flex;flex-direction:column;justify-content:center;padding:56px 0 calc(18px + env(safe-area-inset-bottom))}
+.lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.lb figure{margin:0;flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lb img{max-width:100%;max-height:calc(100% - 40px);object-fit:contain;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.lb img.soft{filter:blur(5px);min-width:60%}
+.lb figcaption{color:var(--cream);font-size:17px;margin-top:10px}
+.lb-nav{flex:0 0 44px;height:88px;background:none;border:none;color:var(--cream);font-size:40px;cursor:pointer;padding:0}
+.lb-nav[disabled]{opacity:.2}
+.lb-x{position:absolute;right:8px;top:calc(8px + env(safe-area-inset-top));width:46px;height:46px;background:none;border:none;color:var(--cream);font-size:24px;cursor:pointer}
+.lb-tip{color:#e9dccb;font-size:14px;text-align:center;min-height:21px;margin:6px 16px 10px}
+.lb-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+
 /* ---------- footer ---------- */
 footer{position:relative;z-index:2;text-align:center;padding:10px 18px 28px;max-width:480px;margin:0 auto}
 .deer{width:130px;margin:0 auto;cursor:pointer;user-select:none;-webkit-user-select:none;transform-origin:50% 100%;animation:nudge 5s ease-in-out 2s infinite}
@@ -315,6 +352,9 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:70;transform:translate(-50%,240%);visibility:hidden;
   background:var(--ink);color:var(--cream);padding:10px 18px;border-radius:var(--wobble);max-width:88vw;text-align:center;font-size:15px;
   width:max-content;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.toast{pointer-events:none}
+.lb:not([hidden]) ~ .toast{bottom:auto;top:calc(64px + env(safe-area-inset-top));transform:translate(-50%,-240%)}
+.lb:not([hidden]) ~ .toast.show{transform:translate(-50%,0)}
 .toast.show{transform:translate(-50%,0);visibility:visible}
 .demo-pill{position:fixed;bottom:8px;left:8px;opacity:.9;z-index:40;font-size:12px;background:var(--gold);border:2px solid var(--ink);padding:2px 10px;border-radius:var(--wobble)}
 .burst{position:fixed;z-index:65;pointer-events:none;color:#fff;font-size:18px;text-shadow:0 0 2px var(--ink),0 0 1px var(--ink)}
@@ -443,6 +483,7 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
       <div class="cd"><div class="n" id="cdS">--</div><div class="l">秒</div></div>
     </div>
     <div class="cd-note" id="cdNote">距離派對開始</div>
+    <a class="btn small wall-link" href="#wall">📸 照片牆</a>
   </section>
 
   <!-- ============ PROGRAM ============ -->
@@ -552,6 +593,32 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
       <g class="lb lb2"><rect x="56" y="19" width="8" height="7" rx="1.5" fill="#55634f" stroke="#3a2a22" stroke-width="1.5"/><ellipse cx="60" cy="36" rx="7" ry="10" fill="#e5b24c" stroke="#3a2a22" stroke-width="2"/></g>
       <g class="lb lb3"><rect x="86" y="14" width="8" height="7" rx="1.5" fill="#55634f" stroke="#3a2a22" stroke-width="1.5"/><ellipse cx="90" cy="31" rx="7" ry="10" fill="#5f9b6e" stroke="#3a2a22" stroke-width="2"/></g></svg><div>餐桌佈置中…</div></div></div>
   </section>
+
+  <!-- ============ PHOTO WALL ============ -->
+  <section id="wall">
+    <div class="sec-head"><div class="en">Photo Wall</div><div class="zh">大家的照片牆</div></div>
+    <a class="wall-line" id="wallLine" hidden>你正在 LINE 裡看，照片可能存不了。點這裡改用瀏覽器打開</a>
+    <div class="card" id="wallLock">
+      <div class="wall-intro">把今晚拍的照片和短片丟上來，每個人都能存。</div>
+      <form id="wallForm">
+        <label class="field"><span>密語</span><input id="wallCode" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" placeholder="派對現場公布"></label>
+        <button class="btn" type="submit" style="width:100%">打開照片牆</button>
+      </form>
+    </div>
+    <div id="wallOpen" hidden>
+      <div class="card alt">
+        <label class="field"><span>你的名字 <small style="color:var(--ink-soft)">（會寫在照片下面）</small></span><input id="wallName" maxlength="20" autocomplete="nickname" placeholder="朋友們認得的名字"></label>
+        <label class="btn" id="wallPick" style="width:100%"><input id="wallFile" type="file" accept="image/*,video/*" multiple>📷 上傳照片或短片</label>
+        <div class="wall-hint">可以一次選很多張。影片每支 100MB 以內，1080p 大約 1 分鐘。</div>
+        <div class="up" id="up" hidden><div class="up-t" id="upText"></div><div class="up-bar"><i id="upFill"></i></div><div class="wall-hint">上傳中先不要關掉或切走這個頁面</div></div>
+        <div class="up-fail" id="upFail" hidden></div>
+      </div>
+      <div class="wall-tools"><span id="wallCount"></span><button class="btn small ghost" id="wallSelect">選取多張</button></div>
+      <div class="wall-grid" id="wallGrid"></div>
+      <div class="wall-empty" id="wallEmpty" hidden>還沒有照片，你來貼第一張！</div>
+      <a class="linkish wall-all" id="wallAll" target="_blank" rel="noopener">用電腦整批下載全部</a>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -594,6 +661,13 @@ footer .bye{font-family:var(--xmas);font-weight:700;font-size:30px;color:var(--g
   <label class="field"><span>你的名字 <small style="color:var(--ink-soft)">（會顯示在卡片和桌上的小旗子，大家都看得到）</small></span><input id="fName" maxlength="20" autocomplete="nickname" placeholder="朋友們認得的名字"></label>
   <label class="field"><span>留言：打算帶什麼、帶多少（選填）</span><textarea id="fNote" maxlength="80"></textarea></label>
   <div class="row"><button class="btn ghost" id="sheetCancel">先不要</button><button class="btn" id="sheetOk">蓋章認領！</button></div>
+</div>
+<div class="pick-bar" id="pickBar" hidden><button class="btn small ghost" id="pickCancel">取消</button><span id="pickN"></span><button class="btn small" id="pickSave" disabled>下載</button></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="照片" hidden>
+  <button class="lb-x" id="lbX" aria-label="關閉">✕</button>
+  <div class="lb-stage"><button class="lb-nav" id="lbPrev" aria-label="上一張">‹</button><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure><button class="lb-nav" id="lbNext" aria-label="下一張">›</button></div>
+  <div class="lb-tip" id="lbTip"></div>
+  <div class="lb-btns"><a class="btn ghost" id="lbPlay" target="_blank" rel="noopener" hidden>▶ 播放</a><button class="btn" id="lbSave">下載</button><a class="btn" id="lbVideo" target="_blank" rel="noopener" hidden>下載影片</a><button class="btn small ghost" id="lbDel" hidden>移除我這張</button></div>
 </div>
 <div class="toast" id="toast"></div>
 <div class="loader" id="loader" role="status" aria-live="polite"><div class="loader-card">
@@ -1236,6 +1310,221 @@ musicBtn.addEventListener("click", ()=>{
   setMusicUI();
 });
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "hidden" && Music.on){ Music.stop(); setMusicUI(); } });
+
+/* ---------- photo wall ---------- */
+(function(){
+  const CHUNK = 8*1024*1024, MAX_VIDEO = 100*1024*1024, UA = navigator.userAgent;
+  const IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), IN_LINE = /\bLine\//i.test(UA);
+  let code = store.get("xgn-wall-code", ""), mineP = store.get("xgn-wall-mine", {});
+  let items = [], thumbs = {}, opened = false, busy = false, picking = false, syncing = false;
+  const sel = new Set(), full = new Map();           // full: id -> Promise<base64>
+  const sleep = ms => new Promise(r=>setTimeout(r, ms));
+
+  /* --- server --- */
+  let demo = null;
+  function demoWall(p){
+    if(!demo){
+      const pic = (a,b,t)=>{ const c = el("canvas"); c.width = c.height = 360; const x = c.getContext("2d"); x.fillStyle = a; x.fillRect(0,0,360,360); x.fillStyle = b;
+        for(let i=0;i<14;i++){ x.beginPath(); x.arc((i*97)%360,(i*61)%360,8+i%5*5,0,7); x.fill(); } x.font = "120px sans-serif"; x.textAlign = "center"; x.fillText(t,180,220); return c.toDataURL("image/jpeg",.8).split(",")[1]; };
+      demo = [["d1","photo","小明",pic("#2f6a4d","#fffaf0","🎄")],["d2","video","Jess",pic("#c8423b","#f7d58a","🎁")],["d3","photo","阿凱",pic("#e5b24c","#9e2f2b","🍕")]].map(([id,kind,name,t])=>({id,kind,name,t,d:t,size:1}));
+    }
+    if(p.action === "photoAdd"){ const id = "n"+Math.random().toString(36).slice(2,8); demo.unshift({id,kind:"photo",name:p.name,t:p.thumb,d:p.data,size:1}); return {ok:true,mine:{id,token:"t"}}; }
+    if(p.action === "photoGet") return {ok:true,data:demo.find(x=>x.id===p.id).d};
+    if(p.action === "photoDel"){ demo = demo.filter(x=>x.id!==p.id); return {ok:true}; }
+    if(p.action === "photoList") return {ok:true,items:demo.map(({id,kind,name,size})=>({id,kind,name,size,fileId:""})),thumbs:Object.fromEntries(demo.map(x=>[x.id,x.t])),more:false,folder:"https://drive.google.com/"};
+    return {ok:false,error:"示範模式不能傳影片"};
+  }
+  async function call(p){
+    if(DEMO){ await sleep(500); return demoWall(p); }
+    const ctl = new AbortController(), t = setTimeout(()=>ctl.abort(), 180000);
+    try{
+      const r = await fetch(CONFIG.API_URL, {method:"POST", body:JSON.stringify(Object.assign({code}, p)), signal:ctl.signal});
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return await r.json();
+    } finally { clearTimeout(t); }
+  }
+  function fail(r){ const e = new Error(r.error === "不明的動作" ? "照片牆還沒開放，等主人一下" : (r.error || "出了點問題")); e.told = true; return e; }
+
+  /* --- list --- */
+  async function sync(quiet){
+    if(syncing) return true; syncing = true;
+    try{
+      for(;;){
+        const r = await call({action:"photoList", have:Object.keys(thumbs)});
+        if(!r.ok){ if(r.badCode){ code = ""; store.set("xgn-wall-code",""); setOpen(false); } throw fail(r); }
+        items = r.items; Object.assign(thumbs, r.thumbs);
+        if(/^https:\/\/drive\.google\.com\//.test(r.folder || "")) $("#wallAll").href = r.folder;
+        setOpen(true); draw();
+        if(!r.more || !Object.keys(r.thumbs).length) break;
+      }
+      return true;
+    }catch(e){ if(!quiet) toast(e.told ? e.message : "連線失敗，再試一次"); return false; }
+    finally{ syncing = false; }
+  }
+  function setOpen(v){ opened = v; $("#wallLock").hidden = v; $("#wallOpen").hidden = !v; if(v && !$("#wallName").value) $("#wallName").value = ME.name || TO || ""; }
+  const cards = new Map();
+  function draw(){
+    const grid = $("#wallGrid"), live = new Set(items.map(x=>x.id));
+    for(const [id,c] of cards) if(!live.has(id)){ c.remove(); cards.delete(id); sel.delete(id); }
+    items.forEach((it, i)=>{
+      let c = cards.get(it.id);
+      if(!c){
+        c = el("button","pola" + (it.kind === "video" ? " vid" : "")); c.type = "button";
+        c.style.setProperty("--r", ((it.id.charCodeAt(0) + it.id.charCodeAt(it.id.length-1)) % 7 - 3) * .6 + "deg");
+        const im = el("img","ph"); im.alt = it.name + (it.kind === "video" ? " 的影片" : " 的照片"); c.append(im);
+        if(it.kind === "video") c.append(el("span","pl","▶"));
+        c.append(el("span","nm",it.name), el("span","ck","✓"));
+        c.onclick = ()=>{ if(picking) togglePick(it, c); else openLb(it.id); };
+        cards.set(it.id, c);
+      }
+      const im = c.querySelector(".ph");
+      if(!im.src && thumbs[it.id]) im.src = "data:image/jpeg;base64," + thumbs[it.id];
+      if(grid.children[i] !== c) grid.insertBefore(c, grid.children[i] || null);
+    });
+    const v = items.filter(x=>x.kind === "video").length, n = items.length - v;
+    $("#wallCount").textContent = items.length ? `${n} 張照片` + (v ? `、${v} 支影片` : "") : "";
+    $("#wallEmpty").hidden = !!items.length; $("#wallSelect").hidden = !n; $("#wallAll").hidden = !items.length;
+    updatePick();
+  }
+
+  /* --- upload --- */
+  const b64 = blob => new Promise((ok,no)=>{ const f = new FileReader(); f.onload = ()=>ok(String(f.result).split(",")[1] || ""); f.onerror = ()=>no(new Error("read")); f.readAsDataURL(blob); });
+  const jpeg = (src, w, h, max, q) => { const k = Math.min(1, max/Math.max(w,h)), c = el("canvas"); c.width = Math.max(1,Math.round(w*k)); c.height = Math.max(1,Math.round(h*k));
+    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(src,0,0,c.width,c.height); const d = c.toDataURL("image/jpeg",q).split(",")[1] || ""; c.width = c.height = 0; return d; };
+  const small = (src, w, h) => { for(const [m,q] of [[380,.68],[320,.6],[260,.5],[180,.45]]){ const d = jpeg(src,w,h,m,q); if(d.length < 47000) return d; } return ""; };
+  function loadImg(file){ return new Promise((ok,no)=>{ const u = URL.createObjectURL(file), im = new Image(); im.onload = ()=>ok([im,u]); im.onerror = ()=>{ URL.revokeObjectURL(u); no(new Error("decode")); }; im.src = u; }); }
+  function videoThumb(file){
+    return new Promise(done=>{
+      const v = document.createElement("video"), u = URL.createObjectURL(file); let over = false;
+      const end = d => { if(over) return; over = true; clearTimeout(t); v.removeAttribute("src"); v.load(); URL.revokeObjectURL(u); done(d); };
+      const t = setTimeout(()=>end(""), 6000);
+      v.muted = true; v.playsInline = true; v.preload = "auto";
+      v.onloadeddata = ()=>{ v.currentTime = Math.min(.6, (v.duration || 1)/3); };
+      v.onseeked = ()=>{ try{ end(small(v, v.videoWidth, v.videoHeight)); }catch(e){ end(""); } };
+      v.onerror = ()=>end(""); v.src = u; v.load();
+    });
+  }
+  async function retry(fn, times){ for(let i=0;;i++){ try{ return await fn(i); }catch(e){ if(e.told || i >= times) throw e; await sleep(1500*(i+1)); } } }
+  function keep(r){ if(r.mine){ mineP[r.mine.id] = r.mine.token; store.set("xgn-wall-mine", mineP); } }
+  async function sendPhoto(file, name){
+    let im, u; try{ [im,u] = await loadImg(file); }catch(e){ const x = new Error("這個檔案打不開"); x.told = true; throw x; }
+    const w = im.naturalWidth, h = im.naturalHeight, data = jpeg(im,w,h,2048,.86), thumb = small(im,w,h); URL.revokeObjectURL(u);
+    const r = await retry(()=>call({action:"photoAdd", name, data, thumb}), 1); if(!r.ok) throw fail(r); keep(r);
+  }
+  async function sendVideo(file, name, prog){
+    if(file.size > MAX_VIDEO){ const x = new Error("超過 100MB，請剪短或傳到 LINE"); x.told = true; throw x; }
+    const ext = (file.name.split(".").pop() || "").toLowerCase();
+    const mime = (file.type || {mp4:"video/mp4",mov:"video/quicktime",webm:"video/webm",m4v:"video/x-m4v","3gp":"video/3gpp"}[ext] || "").split(";")[0];
+    const thumb = await videoThumb(file);
+    const s = await retry(()=>call({action:"videoStart", name, mime, size:file.size, thumb}), 2); if(!s.ok) throw fail(s);
+    let off = 0;
+    for(;;){
+      prog(off/file.size);
+      const at = off, r = await retry(async i=>{
+        if(i){ const st = await call({action:"videoStatus", key:s.key}); if(!st.ok) throw fail(st); if(st.done || st.next !== at) return st; }
+        const x = await call({action:"videoChunk", key:s.key, offset:at, data:await b64(file.slice(at, at+CHUNK))});
+        if(!x.ok) throw new Error(x.error); return x;
+      }, 4);
+      if(r.done){ prog(1); keep(r); return; }
+      off = r.next;
+    }
+  }
+  $("#wallFile").addEventListener("change", async e=>{
+    const files = Array.from(e.target.files || []); e.target.value = ""; if(!files.length || busy) return;
+    const name = clean($("#wallName").value, 20);
+    if(!name){ toast("先寫名字，再選一次照片"); $("#wallName").focus(); return; }
+    ME.name = name; store.set("xgn-me", ME);
+    busy = true; $("#wallPick").classList.add("busy"); $("#up").hidden = false; $("#upFail").hidden = true; $("#upFail").textContent = "";
+    let lock = null; try{ lock = await navigator.wakeLock.request("screen"); }catch(err){}
+    const part = files.map(()=>0), bad = []; let done = 0, next = 0;
+    const show = ()=>{ $("#upFill").style.width = Math.round(part.reduce((a,b)=>a+b,0)/files.length*100) + "%"; $("#upText").textContent = `上傳中，完成 ${done} / ${files.length}`; };
+    show();
+    const isV = f => /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm|3gp)$/i.test(f.name);
+    const order = files.map((f,i)=>i).sort((a,b)=>isV(files[a]) - isV(files[b]));      // 照片先傳
+    const work = async ()=>{ while(next < order.length){ const i = order[next++], f = files[i];
+      try{ if(isV(f)) await sendVideo(f, name, v=>{ part[i] = v*.98; show(); }); else { part[i] = .3; show(); await sendPhoto(f, name); } done++; }
+      catch(err){ bad.push(`${f.name}：${err.told ? err.message : "網路斷了，再傳一次"}`); }
+      part[i] = 1; show(); } };
+    await Promise.all([work(), work()]);
+    try{ if(lock) await lock.release(); }catch(err){}
+    busy = false; $("#wallPick").classList.remove("busy"); $("#up").hidden = true;
+    if(bad.length){ const b = $("#upFail"); b.append(el("div",null,`${bad.length} 個沒傳成功：`)); bad.forEach(t=>b.append(el("div",null,t))); b.hidden = false; }
+    if(done){ Music.sfx("ding"); toast(`貼上 ${done} 個了！`); }
+    sync(true);
+  });
+  addEventListener("beforeunload", e=>{ if(busy){ e.preventDefault(); e.returnValue = ""; } });
+
+  /* --- view and download --- */
+  function getFull(id){ if(!full.has(id)){ const p = call({action:"photoGet", id}).then(r=>{ if(!r.ok) throw fail(r); return r.data; }); p.catch(()=>full.delete(id)); full.set(id,p); if(full.size > 40) full.delete(full.keys().next().value); } return full.get(id); }
+  function toFile(d, it){ const bin = atob(d), a = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i] = bin.charCodeAt(i); return new File([a], `聖誕遊戲夜_${it.name.replace(/[\\/:*?"<>|.]/g,"")}_${it.id}.jpg`, {type:"image/jpeg"}); }
+  function canShare(fs){ try{ return IOS && navigator.canShare && navigator.canShare({files:fs}); }catch(e){ return false; } }
+  async function saveFiles(fs){                      // iPhone 用分享選單存進相簿，其他裝置直接下載
+    if(canShare(fs)){ try{ await navigator.share({files:fs}); }catch(e){ if(e.name !== "AbortError") toast("長按照片也可以儲存"); } return; }
+    for(const f of fs){ const a = el("a"), u = URL.createObjectURL(f); a.href = u; a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u), 60000); if(fs.length > 1) await sleep(400); }
+    toast(IN_LINE ? "沒反應的話，長按照片儲存" : "下載好了");
+  }
+  let cur = null, curFile = null;
+  async function openLb(id){
+    const it = items.find(x=>x.id === id); if(!it) return closeLb();
+    cur = id; curFile = null; const i = items.indexOf(it), vid = it.kind === "video", im = $("#lbImg");
+    $("#lb").hidden = false; document.documentElement.classList.add("lb-open");
+    im.src = thumbs[id] ? "data:image/jpeg;base64," + thumbs[id] : ""; im.classList.toggle("soft", !vid); im.alt = it.name;
+    $("#lbCap").textContent = it.name; $("#lbPrev").disabled = !i; $("#lbNext").disabled = i === items.length-1;
+    $("#lbSave").hidden = vid; $("#lbSave").disabled = true; $("#lbPlay").hidden = $("#lbVideo").hidden = !vid; $("#lbDel").hidden = !mineP[id]; disarm();
+    if(vid){
+      const f = encodeURIComponent(it.fileId); $("#lbPlay").href = `https://drive.google.com/file/d/${f}/view`; $("#lbVideo").href = `https://drive.google.com/uc?export=download&id=${f}`;
+      $("#lbTip").textContent = `${Math.max(1,Math.round(it.size/1048576))}MB。剛上傳的影片要等幾分鐘才能線上播放`; return;
+    }
+    $("#lbTip").textContent = "載入大圖中…";
+    try{
+      const d = await getFull(id); if(cur !== id) return;
+      im.src = "data:image/jpeg;base64," + d; im.classList.remove("soft"); curFile = toFile(d, it); $("#lbSave").disabled = false;
+      $("#lbTip").textContent = IOS ? (canShare([curFile]) ? "按下載，再選「儲存影像」" : "長按照片就能儲存") : "";
+      const nx = items[i+1]; if(nx && nx.kind === "photo") getFull(nx.id).catch(()=>{});
+    }catch(e){ if(cur === id) $("#lbTip").textContent = e.told ? e.message : "載入失敗，關掉再點一次"; }
+  }
+  function closeLb(){ cur = null; $("#lb").hidden = true; document.documentElement.classList.remove("lb-open"); }
+  const step = d => { const i = items.findIndex(x=>x.id === cur) + d; if(cur && items[i]) openLb(items[i].id); };
+  $("#lbX").onclick = closeLb; $("#lbPrev").onclick = ()=>step(-1); $("#lbNext").onclick = ()=>step(1);
+  $("#lb").addEventListener("click", e=>{ if(e.target.classList.contains("lb-stage") || e.target.id === "lb") closeLb(); });
+  addEventListener("keydown", e=>{ if(!cur) return; if(e.key === "Escape") closeLb(); else if(e.key === "ArrowLeft") step(-1); else if(e.key === "ArrowRight") step(1); });
+  let tx = null; $("#lb").addEventListener("touchstart", e=>{ tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, {passive:true});
+  $("#lb").addEventListener("touchend", e=>{ if(tx == null) return; const d = e.changedTouches[0].clientX - tx; tx = null; if(Math.abs(d) > 60) step(d < 0 ? 1 : -1); }, {passive:true});
+  $("#lbSave").onclick = ()=>{ if(curFile) saveFiles([curFile]); };
+  const del = $("#lbDel"); let armed = 0; function disarm(){ clearTimeout(armed); armed = 0; del.textContent = "移除我這張"; }
+  del.onclick = async ()=>{
+    if(!armed){ del.textContent = "確定移除？"; armed = setTimeout(disarm, 4000); return; }
+    disarm(); const id = cur; showLoader("取下照片中…");
+    try{ const r = await call({action:"photoDel", id, token:mineP[id]}); if(!r.ok) throw fail(r); delete mineP[id]; store.set("xgn-wall-mine", mineP); items = items.filter(x=>x.id !== id); closeLb(); draw(); toast("拿下來了"); }
+    catch(e){ toast(e.told ? e.message : "連線失敗，再試一次"); } finally{ hideLoader(); }
+  };
+
+  /* --- pick many --- */
+  let ready = null;
+  function setPick(v){ picking = v; ready = null; sel.clear(); $("#wallGrid").classList.toggle("picking", v); cards.forEach(c=>c.classList.remove("sel")); $("#pickBar").hidden = !v; $("#wallSelect").textContent = v ? "結束選取" : "選取多張"; musicBtn.style.visibility = v ? "hidden" : ""; updatePick(); }
+  function togglePick(it, c){ if(it.kind === "video"){ toast("影片請點開單獨下載"); return; } if(!sel.has(it.id) && sel.size >= 20){ toast("一次最多 20 張"); return; } sel.has(it.id) ? sel.delete(it.id) : sel.add(it.id); c.classList.toggle("sel", sel.has(it.id)); ready = null; updatePick(); }
+  function updatePick(){ if(!picking) return; $("#pickN").textContent = sel.size ? `選了 ${sel.size} 張` : "點照片來選"; const b = $("#pickSave"); b.disabled = !sel.size; if(!ready) b.textContent = "下載"; }
+  $("#wallSelect").onclick = ()=>setPick(!picking); $("#pickCancel").onclick = ()=>setPick(false);
+  $("#pickSave").onclick = async ()=>{
+    if(ready){ const fs = ready; await saveFiles(fs); setPick(false); return; }
+    const list = items.filter(x=>sel.has(x.id)), out = []; showLoader(`準備照片中 0 / ${list.length}`);
+    try{ for(const it of list){ out.push(toFile(await getFull(it.id), it)); $("#loaderMsg").textContent = `準備照片中 ${out.length} / ${list.length}`; } }
+    catch(e){ hideLoader(); toast("有照片載入失敗，再試一次"); return; }
+    hideLoader();
+    if(canShare(out)){ ready = out; $("#pickSave").textContent = `存 ${out.length} 張`; toast("準備好了，再按一次就能存"); }   // iPhone 要剛點過按鈕才能開分享選單
+    else { await saveFiles(out); setPick(false); }
+  };
+
+  /* --- start --- */
+  $("#wallForm").addEventListener("submit", async e=>{
+    e.preventDefault(); const v = $("#wallCode").value.trim(); if(!v){ toast("先輸入密語"); return; }
+    code = v; showLoader("打開照片牆中…"); const ok = await sync(); hideLoader();
+    if(ok){ store.set("xgn-wall-code", v); $("#wallCode").value = ""; } else code = "";
+  });
+  if(IN_LINE){ const u = new URL(location.href); u.searchParams.set("openExternalBrowser","1"); u.hash = "wall"; const a = $("#wallLine"); a.href = u.href; a.hidden = false; }
+  if(code) sync(true);
+  setInterval(()=>{ if(opened && !busy && !cur && !picking && document.visibilityState === "visible") sync(true); }, 30000);
+})();
 
 /* ---------- init ---------- */
 $("#tableWrap").querySelectorAll(".food").forEach(f=>{
